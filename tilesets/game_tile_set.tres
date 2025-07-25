@@ -1,0 +1,13 @@
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://bpiilxvicm0w1"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qtx4p"]
+load_path = "res://.godot/imported/water-tiles.png-66aeb28bb6c23087521cb1caf2db692b.ctex"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tjtrf"]
+texture = SubResource("CompressedTexture2D_qtx4p")
+1:11/0 = 0
+16:5/animation_columns = 4
+16:5/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_tjtrf")
