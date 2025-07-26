@@ -3,11 +3,18 @@ extends CharacterBody2D
 
 const GRAVITY = 200.0
 @export var walk_speed = 100
-@export var run_multiplier = 2
-@export var inventory = {}
+@export var run_multiplier : float = 2.0
+@export var inventory = {"time" : 0, "gold": 0}
 @export var stats = {}
 var speed_multiplier = 1
-var interactable : Interactable
+var current_interactable : Interactable
+
+signal interaction_progressed(delta: float)
+signal interaction_stopped()
+
+func _ready():
+	add_to_group("player")
+	await get_tree().process_frame
 
 func _physics_process(delta):
 	velocity.y += delta * GRAVITY
@@ -22,14 +29,19 @@ func _physics_process(delta):
 		velocity.x = 0
 	# "move_and_slide" already takes delta time into account.
 	move_and_slide()
+	if current_interactable and Input.is_action_pressed("ui_accept"):
+		emit_signal("interaction_progressed", delta, inventory, stats)
+	elif Input.is_action_just_released("ui_accept"):
+		emit_signal("interaction_stopped")
 
 func _interact():
-	if !interactable:
-		print('interacted');
-		interactable.interact(inventory, stats)
+	if !current_interactable:
 		return
+	print('interacted');
+	current_interactable.interact(inventory, stats)
 	pass
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
-		_interact()
+#func _unhandled_input(event: InputEvent) -> void:
+	#if event.is_action_pressed("ui_accept"):
+		#
+		#_interact()

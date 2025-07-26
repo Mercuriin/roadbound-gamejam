@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://c3mx2hu3urhsx"]
+
+[ext_resource type="Texture2D" uid="uid://cq8hjqxgcb5u0" path="res://assets/ui/gdb-xbox-2.png" id="1_hk8em"]
+[ext_resource type="Script" uid="uid://bbnlxnf4rmly2" path="res://scenes/interaction_prompt.gd" id="1_r7526"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r7526"]
+atlas = ExtResource("1_hk8em")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udhdx"]
+atlas = ExtResource("1_hk8em")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gb7lg"]
+atlas = ExtResource("1_hk8em")
+region = Rect2(400, 400, 16, 16)
+
+[node name="ButtonPrompt" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_r7526")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 1.0
+step = 0.01
+fill_mode = 4
+texture_under = SubResource("AtlasTexture_r7526")
+texture_over = SubResource("AtlasTexture_udhdx")
+texture_progress = SubResource("AtlasTexture_gb7lg")

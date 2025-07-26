@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3 uid="uid://dhbq5rwvraicc"]
+
+[ext_resource type="Script" uid="uid://df4jjq7137rrs" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="Script" uid="uid://wwnrqqu1pbwi" path="res://look_ahead_node.gd" id="2_dqkch"]
+[ext_resource type="Script" uid="uid://w8w6o3pyeeyq" path="res://camera_2d.gd" id="3_qlg0r"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mhym6"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_g14j6"]
+size = Vector2(16, 32)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ehkex"]
+size = Vector2(8, 8)
+
+[node name="Player" type="CharacterBody2D"]
+collision_mask = 4
+platform_floor_layers = 4294967044
+script = ExtResource("1_qhqgy")
+walk_speed = 60
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_mhym6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 16)
+texture = SubResource("PlaceholderTexture2D_g14j6")
+offset = Vector2(0, -16)
+
+[node name="LookAhead" type="Node2D" parent="."]
+script = ExtResource("2_dqkch")
+smooth_speed = 2.0
+flip_threshold = 40.0
+
+[node name="Camera2D" type="Camera2D" parent="LookAhead" node_paths=PackedStringArray("player")]
+offset = Vector2(0, -48)
+process_callback = 0
+limit_left = -1280
+limit_right = 1280
+limit_smoothed = true
+position_smoothing_enabled = true
+drag_vertical_offset = -1.0
+script = ExtResource("3_qlg0r")
+player = NodePath("../..")
+smoothing_distance = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="LookAhead"]
+texture = SubResource("PlaceholderTexture2D_ehkex")

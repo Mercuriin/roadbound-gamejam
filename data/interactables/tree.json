@@ -1,0 +1,10 @@
+{
+	"id": "tree",
+	"description": "A simple tree, can be chopped for wood",
+	"cost": {
+		"time": 3
+	},
+	"rewards": {
+		"wood": 1
+	}
+}

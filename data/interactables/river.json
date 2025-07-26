@@ -1,0 +1,10 @@
+{
+	"id": "river",
+	"description": "A river carrying clean and fresh water",
+	"cost": {
+		"time": 2
+	},
+	"rewards": {
+		"water": 1
+	}
+}

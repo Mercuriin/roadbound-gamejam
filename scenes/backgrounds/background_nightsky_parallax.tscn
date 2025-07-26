@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://dq6oh2v04kkn4"]
+
+[ext_resource type="Texture2D" uid="uid://dohe5wiulvxgn" path="res://assets/background/star_night/background_1.png" id="1_egpcs"]
+[ext_resource type="Texture2D" uid="uid://bxgd28okhy01b" path="res://assets/background/star_night/background_2.png" id="2_pfdrb"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vbegm"]
+load_path = "res://.godot/imported/background_0_2.png-332a8747869291d804898295a91a6950.ctex"
+
+[node name="Background_Nightsky_Parallax" type="Node2D"]
+z_index = -1
+
+[node name="Background_Far" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.2, 1)
+scroll_offset = Vector2(0, -80)
+repeat_size = Vector2(288, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Background_Far"]
+texture = SubResource("CompressedTexture2D_vbegm")
+offset = Vector2(0, -80)
+
+[node name="Background_Mid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.5, 1)
+scroll_offset = Vector2(0, -80)
+repeat_size = Vector2(288, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Background_Mid"]
+texture = ExtResource("1_egpcs")
+
+[node name="Background_Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.8, 1)
+scroll_offset = Vector2(0, -80)
+repeat_size = Vector2(288, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Background_Near"]
+texture = ExtResource("2_pfdrb")
