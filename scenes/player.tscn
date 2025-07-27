@@ -44,4 +44,5 @@ player = NodePath("../..")
 smoothing_distance = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="LookAhead"]
+visible = false
 texture = SubResource("PlaceholderTexture2D_ehkex")

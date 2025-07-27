@@ -19,6 +19,7 @@ func _on_interaction_progressed(delta:float, player_inventory, player_stats):
 	if total_interaction_duration >= interactable.interaction_duration:
 		print("interacted")
 		interactable.interact(player_inventory, player_stats)
+		visible = false
 		stop_interaction()
 	
 func _on_interaction_stopped():

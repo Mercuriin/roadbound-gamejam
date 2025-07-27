@@ -24,12 +24,14 @@ func connect_to_interactable(interactable : Interactable):
 		pass
 
 func _on_entered_interactable(_body, interactable):
+	if interactable.used: return
 	button_prompt.interactable = interactable
 	player.connect("interaction_progressed", button_prompt._on_interaction_progressed)
 	player.connect("interaction_stopped", button_prompt._on_interaction_stopped)
 	button_prompt.visible = true
 	
 func _on_exited_interactable(_body, interactable):
+	if interactable.used: return
 	player.disconnect("interaction_progressed", button_prompt._on_interaction_progressed)
 	player.disconnect("interaction_stopped", button_prompt._on_interaction_stopped)
 	button_prompt.interactable = null

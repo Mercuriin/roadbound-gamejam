@@ -5,7 +5,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r7526"]
 atlas = ExtResource("1_hk8em")
-region = Rect2(16, 32, 16, 16)
+region = Rect2(64, 32, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_udhdx"]
 atlas = ExtResource("1_hk8em")
