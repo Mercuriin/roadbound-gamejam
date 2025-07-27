@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://dhbq5rwvraicc"]
 
 [ext_resource type="Script" uid="uid://df4jjq7137rrs" path="res://scripts/player.gd" id="1_qhqgy"]
-[ext_resource type="Script" uid="uid://wwnrqqu1pbwi" path="res://look_ahead_node.gd" id="2_dqkch"]
-[ext_resource type="Script" uid="uid://w8w6o3pyeeyq" path="res://camera_2d.gd" id="3_qlg0r"]
+[ext_resource type="Script" uid="uid://wwnrqqu1pbwi" path="res://scripts/look_ahead_node.gd" id="2_dqkch"]
+[ext_resource type="Script" uid="uid://w8w6o3pyeeyq" path="res://scripts/camera_2d.gd" id="3_qlg0r"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mhym6"]
 
@@ -19,10 +19,10 @@ script = ExtResource("1_qhqgy")
 walk_speed = 60
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
 shape = SubResource("CapsuleShape2D_mhym6")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0, 16)
 texture = SubResource("PlaceholderTexture2D_g14j6")
 offset = Vector2(0, -16)
 

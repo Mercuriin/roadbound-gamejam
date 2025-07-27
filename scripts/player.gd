@@ -8,7 +8,11 @@ const GRAVITY = 200.0
 @export var stats = {}
 var speed_multiplier = 1
 var current_interactable : Interactable
+var move_direction := Vector2.ZERO
+var interacting := false
+var running := false
 
+signal interacted
 signal interaction_progressed(delta: float)
 signal interaction_stopped()
 
@@ -18,30 +22,39 @@ func _ready():
 
 func _physics_process(delta):
 	velocity.y += delta * GRAVITY
-	speed_multiplier = 1
-	if Input.is_key_pressed(KEY_SHIFT): speed_multiplier = run_multiplier
-	
-	if Input.is_action_pressed("ui_left"):
-		velocity.x = -walk_speed * speed_multiplier
-	elif Input.is_action_pressed("ui_right"):
-		velocity.x =  walk_speed * speed_multiplier
-	else:
-		velocity.x = 0
+	if running: speed_multiplier = run_multiplier
+	else: speed_multiplier = 1
+	velocity.x = move_direction.x * walk_speed * speed_multiplier
 	# "move_and_slide" already takes delta time into account.
 	move_and_slide()
-	if current_interactable and Input.is_action_pressed("ui_accept"):
+	if interacting:
 		emit_signal("interaction_progressed", delta, inventory, stats)
-	elif Input.is_action_just_released("ui_accept"):
+	else:
 		emit_signal("interaction_stopped")
 
 func _interact():
 	if !current_interactable:
 		return
-	print('interacted');
 	current_interactable.interact(inventory, stats)
 	pass
 
-#func _unhandled_input(event: InputEvent) -> void:
-	#if event.is_action_pressed("ui_accept"):
-		#
-		#_interact()
+func _handle_movement_input(event: InputEvent):
+	if event.is_action_pressed("run"): 
+		running = true
+	elif event.is_action_released("run"):
+		running = false
+	if event.is_action_pressed("left"):
+		move_direction.x = -1
+	elif event.is_action_released("left") and move_direction.x == -1:
+		move_direction.x = 0
+	elif event.is_action_pressed("right"):
+		move_direction.x = 1
+	elif event.is_action_released("right") and move_direction.x == 1:
+		move_direction.x = 0
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact") and current_interactable:
+		interacting = true
+	elif event.is_action_released("interact"):
+		interacting = false
+	_handle_movement_input(event)

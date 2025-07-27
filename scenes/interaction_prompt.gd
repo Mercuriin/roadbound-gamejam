@@ -13,7 +13,6 @@ func _physics_process(delta):
 	position = target_global_pos
 
 func _on_interaction_progressed(delta:float, player_inventory, player_stats):
-	if not interactable: return
 	if interactable.used: return
 	handle_interaction(delta)
 	if total_interaction_duration >= interactable.interaction_duration:
@@ -26,6 +25,7 @@ func _on_interaction_stopped():
 	stop_interaction()
 
 func handle_interaction(delta):
+	if interactable.used: return
 	total_interaction_duration += delta
 	progress_bar.value = total_interaction_duration / interactable.interaction_duration
 
