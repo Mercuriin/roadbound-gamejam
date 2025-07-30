@@ -1,12 +1,10 @@
 [gd_scene load_steps=11 format=4 uid="uid://bdyjkr3yf6pf2"]
 
+[ext_resource type="Texture2D" uid="uid://bhw3xmbq35kv3" path="res://assets/game/tilesets/tileset.png" id="1_j2mka"]
 [ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_j2mka"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_osd2o"]
-load_path = "res://.godot/imported/tileset.png-fd83abdf016a97c9bfcf8ca7306d791c.ctex"
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j2mka"]
-texture = SubResource("CompressedTexture2D_osd2o")
+texture = ExtResource("1_j2mka")
 0:0/0 = 0
 0:1/0 = 0
 2:1/0 = 0
