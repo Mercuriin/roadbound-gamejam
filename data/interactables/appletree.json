@@ -1,0 +1,10 @@
+{
+	"id": "appletree",
+	"description": "A simple appletree, ready to harvest",
+	"cost": {
+		"time": 2
+	},
+	"rewards": {
+		"apples": 1
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"type": "delivery",
+	"id": "delivery_template",
+	"description": "Deliver {amount} {item} to {recipient}",
+	"requirements": {
+		"item": "{item}",
+		"amount": "{amount}"
+	},
+	"recipient": "{recipient}",
+	"rewards": {
+		"fame": 1,
+		"gold": 3,
+	},
+}

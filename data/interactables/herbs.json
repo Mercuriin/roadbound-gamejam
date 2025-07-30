@@ -1,0 +1,10 @@
+{
+	"id": "herbs",
+	"description": "Wild herbs are growing here.",
+	"cost": {
+		"time": 2
+	},
+	"rewards": {
+		"herbs": 1
+	}
+}

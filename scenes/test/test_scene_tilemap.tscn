@@ -3,8 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://bhw3xmbq35kv3" path="res://assets/game/tilesets/tileset.png" id="1_eybdx"]
 [ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_j2mka"]
 
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j2mka"]
-texture = ExtResource("1_eybdx")
+texture = SubResource("CompressedTexture2D_osd2o")
 0:0/0 = 0
 0:1/0 = 0
 2:1/0 = 0

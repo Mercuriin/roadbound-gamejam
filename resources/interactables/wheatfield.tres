@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="InteractableResource" load_steps=2 format=3 uid="uid://dxe8hegfmxohk"]
+
+[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://data/interactable_resource.gd" id="1_no3c6"]
+
+[resource]
+script = ExtResource("1_no3c6")
+id = "wheatfield"
+description = "A field of wheat, ready to harvest"
+cost = {
+"time": 6
+}
+reward = {
+"wheat": 1
+}
+metadata/_custom_type_script = "uid://c87oudcf7v61c"

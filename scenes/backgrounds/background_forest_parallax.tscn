@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://ctb31w2e3g4a6"]
+
+[ext_resource type="Texture2D" uid="uid://qgbs17lv84ww" path="res://assets/background/forest/background_layer_1.png" id="1_iiw4k"]
+[ext_resource type="Texture2D" uid="uid://dr3yume5be15m" path="res://assets/background/forest/background_layer_2.png" id="2_0p0cq"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g14j6"]
+load_path = "res://.godot/imported/BG_KI_erweitert.png-f8851367ae7777a3d046160b69cbac2a.ctex"
+
+[node name="Background_Forest_Parallax" type="Node2D"]
+z_index = -1
+
+[node name="Background_Far" type="Parallax2D" parent="."]
+physics_interpolation_mode = 1
+scroll_scale = Vector2(0.2, 1)
+scroll_offset = Vector2(0, -80)
+repeat_size = Vector2(320, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Background_Far"]
+texture = ExtResource("1_iiw4k")
+
+[node name="Background_Mid" type="Parallax2D" parent="."]
+physics_interpolation_mode = 1
+scroll_scale = Vector2(0.5, 1)
+scroll_offset = Vector2(0, -80)
+repeat_size = Vector2(320, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Background_Mid"]
+texture = ExtResource("2_0p0cq")
+
+[node name="Background_Near" type="Parallax2D" parent="."]
+physics_interpolation_mode = 1
+scroll_scale = Vector2(0.75, 1)
+scroll_offset = Vector2(0, -160)
+repeat_size = Vector2(320, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Background_Near"]
+texture = SubResource("CompressedTexture2D_g14j6")
