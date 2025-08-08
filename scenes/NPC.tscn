@@ -1,0 +1,99 @@
+[gd_scene load_steps=15 format=3 uid="uid://bqw0x1uefojns"]
+
+[ext_resource type="Script" uid="uid://mp4k2q3r5nd8" path="res://scripts/npc.gd" id="1_6xvi5"]
+[ext_resource type="PackedScene" uid="uid://bwarfl8yhce5p" path="res://scenes/speechbubble.tscn" id="2_6xvi5"]
+[ext_resource type="FontFile" uid="uid://cconcvytpp10d" path="res://assets/font/pixuf.ttf" id="3_jnjht"]
+[ext_resource type="Texture2D" uid="uid://c4bowpkxev1on" path="res://assets/characters/Adventurer_F.png" id="4_7pv12"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x6c3r"]
+radius = 64.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slm4e"]
+atlas = ExtResource("4_7pv12")
+region = Rect2(0, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6w2b"]
+atlas = ExtResource("4_7pv12")
+region = Rect2(80, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_we7f3"]
+atlas = ExtResource("4_7pv12")
+region = Rect2(160, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxikf"]
+atlas = ExtResource("4_7pv12")
+region = Rect2(240, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnyoo"]
+atlas = ExtResource("4_7pv12")
+region = Rect2(320, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5t8s8"]
+atlas = ExtResource("4_7pv12")
+region = Rect2(400, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmbj5"]
+atlas = ExtResource("4_7pv12")
+region = Rect2(480, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jiysx"]
+atlas = ExtResource("4_7pv12")
+region = Rect2(560, 0, 80, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rwfh4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slm4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6w2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_we7f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rxikf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnyoo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5t8s8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmbj5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jiysx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="NPC" type="Node2D"]
+script = ExtResource("1_6xvi5")
+
+[node name="Speechbubble" parent="." instance=ExtResource("2_6xvi5")]
+visible = false
+clip_contents = false
+offset_top = -64.0
+offset_bottom = 15.0
+theme_override_fonts/normal_font = ExtResource("3_jnjht")
+theme_override_font_sizes/normal_font_size = 8
+text = "Welcome Adventurer! How about you stay a while? We could really need your help"
+vertical_alignment = 0
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_x6c3r")
+
+[node name="Model" type="Node2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Model"]
+position = Vector2(0, -32)
+sprite_frames = SubResource("SpriteFrames_rwfh4")
+autoplay = "default"
+frame_progress = 0.741642

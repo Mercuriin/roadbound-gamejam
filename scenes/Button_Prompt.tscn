@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://c3mx2hu3urhsx"]
 
 [ext_resource type="Texture2D" uid="uid://cq8hjqxgcb5u0" path="res://assets/ui/gdb-xbox-2.png" id="1_hk8em"]
-[ext_resource type="Script" uid="uid://bbnlxnf4rmly2" path="res://scenes/interaction_prompt.gd" id="1_r7526"]
+[ext_resource type="Script" uid="uid://bbnlxnf4rmly2" path="res://scripts/interaction_prompt.gd" id="1_r7526"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r7526"]
 atlas = ExtResource("1_hk8em")

@@ -2,15 +2,18 @@ class_name Player
 extends CharacterBody2D
 
 const GRAVITY = 200.0
+@onready var model: Node2D = $Model
 @export var walk_speed = 100
 @export var run_multiplier : float = 2.0
 @export var inventory = {"time" : 0, "gold": 0}
 @export var stats = {}
 var speed_multiplier = 1
 var current_interactable : Interactable
+var current_direction : int = 1
 var move_direction := Vector2.ZERO
 var interacting := false
 var running := false
+var input_enabled : bool
 
 signal interacted
 signal interaction_progressed(delta: float)
@@ -25,6 +28,11 @@ func _physics_process(delta):
 	if running: speed_multiplier = run_multiplier
 	else: speed_multiplier = 1
 	velocity.x = move_direction.x * walk_speed * speed_multiplier
+	if velocity.x > 0:
+		current_direction = 1
+	elif velocity.x < 0:
+		current_direction = -1
+	model.scale = Vector2(current_direction, 1)
 	# "move_and_slide" already takes delta time into account.
 	move_and_slide()
 	if interacting:
