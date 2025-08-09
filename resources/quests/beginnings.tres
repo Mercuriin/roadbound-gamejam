@@ -8,14 +8,15 @@
 script = ExtResource("1_jcb4d")
 quest_offer_text = "Welcome Adventurer!"
 quest_active_text = ""
-quest_fail_text = ""
+quest_fail_text = "Fuck you Adventurer!"
 quest_succeed_text = ""
+weight = 0
 status = 1
 fail_conditions = {
 "interactable_used": ExtResource("2_1ir6p"),
 "quest_finished": ExtResource("1_a1d3k")
 }
-id = ""
+id = "Beginnings"
 description = ""
 cost = {
 "gold": 0,

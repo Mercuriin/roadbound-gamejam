@@ -286,7 +286,7 @@ script = ExtResource("1_qhqgy")
 walk_speed = 60
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -16)
+position = Vector2(0, -13)
 shape = SubResource("CapsuleShape2D_mhym6")
 
 [node name="Model" type="Node2D" parent="."]

@@ -9,12 +9,13 @@ quest_offer_text = ""
 quest_active_text = ""
 quest_fail_text = ""
 quest_succeed_text = ""
-status = 1
+weight = 0
+status = 2
 fail_conditions = {
 "interactable_used": ExtResource("2_nhkd8"),
 "quest_finished": ExtResource("1_0i7hx")
 }
-id = ""
+id = "test_01"
 description = ""
 cost = {
 "gold": 0,

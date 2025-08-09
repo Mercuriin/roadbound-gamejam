@@ -97,3 +97,5 @@ position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_rwfh4")
 autoplay = "default"
 frame_progress = 0.741642
+
+[node name="Quests" type="Node2D" parent="."]

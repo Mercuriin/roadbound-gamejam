@@ -1,11 +1,11 @@
 class_name Interactable
 extends Area2D
 
-@export var resource : InteractableResource
-@export var cost = {}
-@export var stats_required = {}
-@export var prerequisite = {}
-@export var reward = {}
+@export var resource : InteractableResource #refactor to task/quest
+@export var cost = {} 
+@export var stats_required = {} 
+@export var prerequisite = {} 
+@export var reward = {} 
 @export var interaction_duration : float = 0.0
 @export var interaction_range : float = 16.0
 @onready var collider: CollisionShape2D = $Collider
@@ -67,6 +67,7 @@ func interact(player_inventory, player_stats):
 		player_inventory[key] -= cost[key]
 	for key in reward.keys():
 		player_inventory[key] = player_inventory.get(key,0) + reward[key]
-	print(resource.id)
+	print("interacted with ", resource.id)
+	resource.emit_signal(resource.interacted.get_name())
 	used = true
 	return true
