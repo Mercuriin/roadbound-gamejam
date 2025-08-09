@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestResource" load_steps=3 format=3 uid="uid://6dui1mri8i38"]
+
+[ext_resource type="Script" uid="uid://cj37umubtjw5b" path="res://scripts/quest_resource.gd" id="1_0i7hx"]
+[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://scripts/interactable_resource.gd" id="2_nhkd8"]
+
+[resource]
+script = ExtResource("1_0i7hx")
+quest_offer_text = ""
+quest_active_text = ""
+quest_fail_text = ""
+quest_succeed_text = ""
+weight = 0
+status = 2
+fail_conditions = {
+"interactable_used": ExtResource("2_nhkd8"),
+"quest_finished": ExtResource("1_0i7hx")
+}
+id = "test_01"
+description = ""
+cost = {
+"gold": 0,
+"time": 0
+}
+reward = {}
+stats_required = {}
+prerequisites = {
+"reputation": 0
+}
+metadata/_custom_type_script = "uid://cj37umubtjw5b"

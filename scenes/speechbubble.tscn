@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bwarfl8yhce5p"]
+
+[ext_resource type="Script" uid="uid://bmpduykmstpb7" path="res://scripts/speechbubble.gd" id="1_8etam"]
+[ext_resource type="FontFile" uid="uid://dmi7f1ht7sjn5" path="res://assets/font/old_fax.ttf" id="1_m2bpb"]
+
+[node name="Speechbubble" type="RichTextLabel"]
+offset_right = 173.0
+offset_bottom = 79.0
+theme_override_fonts/normal_font = ExtResource("1_m2bpb")
+theme_override_font_sizes/normal_font_size = 0
+bbcode_enabled = true
+text = "this is a [shake]dangerous[/shake] text test"
+vertical_alignment = 2
+visible_characters_behavior = 1
+script = ExtResource("1_8etam")
+typing_speed = 0.05
