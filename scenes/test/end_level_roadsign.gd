@@ -11,7 +11,7 @@ func _on_body_entered(body):
 	if body.name == "Player":
 		var player = body as Player
 		player.current_interactable = self
-		emit_signal("player_entered")
+		emit_signal("player_entered", self)
 		print('player entered')
 
 func _on_body_exited(body):
@@ -19,7 +19,7 @@ func _on_body_exited(body):
 		var player = body as Player
 		if player.current_interactable == self:
 			player.current_interactable = null
-		emit_signal("player_exited")
+		emit_signal("player_exited", self)
 		print('player exited')
 		
 func interact(player_inventory, player_stats):

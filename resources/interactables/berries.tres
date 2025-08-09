@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="InteractableResource" load_steps=2 format=3 uid="uid://bamak1bvcjplr"]
 
-[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://data/interactable_resource.gd" id="1_clwej"]
+[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://scripts/interactable_resource.gd" id="1_clwej"]
 
 [resource]
 script = ExtResource("1_clwej")

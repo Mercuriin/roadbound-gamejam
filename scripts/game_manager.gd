@@ -24,29 +24,30 @@ func _ready():
 	for interactable in get_tree().get_nodes_in_group("interactables"):
 		connect_to_interactable(interactable)
 	cutscene_manager.connect("cutscene_ended", _on_cutscene_ended)
-	end_level_roadsign.connect("body_entered", _on_entered_interactable.bind(end_level_roadsign))
-	end_level_roadsign.connect("body_exited", _on_exited_interactable.bind(end_level_roadsign))
+	end_level_roadsign.connect("player_entered", _on_entered_interactable)
+	end_level_roadsign.connect("player_exited", _on_exited_interactable)
 	end_level_roadsign.connect("end_level", _end_level)
 	var load_timer = get_tree().create_timer(1)
 	load_timer.connect("timeout", _load_game)
 	
 func connect_to_interactable(interactable : Interactable):
-	if not interactable.is_connected("body_entered", _on_entered_interactable):
-		interactable.connect("body_entered", _on_entered_interactable.bind(interactable))
+	if not interactable.is_connected("player_entered", _on_entered_interactable):
+		interactable.connect("player_entered", _on_entered_interactable)
 		pass
-	if not interactable.is_connected("body_exited", _on_exited_interactable):
-		interactable.connect("body_exited", _on_exited_interactable.bind(interactable))
+	if not interactable.is_connected("player_exited", _on_exited_interactable):
+		interactable.connect("player_exited", _on_exited_interactable)
 		pass
 
-func _on_entered_interactable(_body, interactable):
+func _on_entered_interactable(interactable):
 	button_prompt.interactable = interactable
 	player.connect("interaction_progressed", button_prompt._on_interaction_progressed)
 	player.connect("interaction_stopped", button_prompt._on_interaction_stopped)
 	button_prompt.visible = true
 	
-func _on_exited_interactable(_body, interactable):
-	player.disconnect("interaction_progressed", button_prompt._on_interaction_progressed)
-	player.disconnect("interaction_stopped", button_prompt._on_interaction_stopped)
+func _on_exited_interactable(interactable):
+	if player.is_connected("interaction_progressed", button_prompt._on_interaction_progressed):
+		player.disconnect("interaction_progressed", button_prompt._on_interaction_progressed)
+		player.disconnect("interaction_stopped", button_prompt._on_interaction_stopped)
 	button_prompt.interactable = null
 	button_prompt.visible = false
 
