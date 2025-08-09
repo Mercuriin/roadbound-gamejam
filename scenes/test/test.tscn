@@ -1,8 +1,8 @@
 [gd_scene load_steps=21 format=4 uid="uid://bct4oovlmrfui"]
 
 [ext_resource type="Script" uid="uid://c6qmyxx0bcxvq" path="res://scripts/game_manager.gd" id="1_2ns80"]
-[ext_resource type="Script" uid="uid://dss675crnnho7" path="res://scenes/test/cutscene_manager.gd" id="2_5unt0"]
-[ext_resource type="Script" uid="uid://yk4l2qlxsxey" path="res://scenes/test/end_level_roadsign.gd" id="3_xi5sv"]
+[ext_resource type="Script" path="res://scenes/test/cutscene_manager.gd" id="2_5unt0"]
+[ext_resource type="Script" path="res://scenes/test/end_level_roadsign.gd" id="3_xi5sv"]
 [ext_resource type="Texture2D" uid="uid://bgkqaw16vh2f8" path="res://assets/decoration/sign.png" id="4_2dgve"]
 [ext_resource type="PackedScene" uid="uid://dhbq5rwvraicc" path="res://scenes/player.tscn" id="5_1suh2"]
 [ext_resource type="Texture2D" uid="uid://bhw3xmbq35kv3" path="res://assets/game/tilesets/tileset.png" id="5_g14j6"]
