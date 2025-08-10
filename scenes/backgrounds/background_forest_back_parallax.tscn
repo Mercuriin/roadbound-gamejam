@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3 uid="uid://bq3mofo7anli6"]
+
+[ext_resource type="Texture2D" uid="uid://ykmv0b28u6bw" path="res://assets/background/forest_background/GandalfHardcore Background layers_layer 5.png" id="1_txiv6"]
+[ext_resource type="Texture2D" uid="uid://cbtlffnwemgfx" path="res://assets/background/forest_background/GandalfHardcore Background layers_layer 4.png" id="2_44dph"]
+[ext_resource type="Texture2D" uid="uid://dobd6gmgplipf" path="res://assets/background/forest_background/GandalfHardcore Background layers_layer 3.png" id="3_timqg"]
+[ext_resource type="Texture2D" uid="uid://dwsjwkgjeeqy2" path="res://assets/background/forest_background/GandalfHardcore Background layers_layer 2.png" id="4_u83yq"]
+[ext_resource type="Texture2D" uid="uid://d4cc71upv5w50" path="res://assets/background/forest_background/GandalfHardcore Background layers_layer 1.png" id="5_mfkfr"]
+
+[node name="Background_Forest_Back_Parallax" type="Node2D"]
+z_index = -1
+
+[node name="Background_Sky" type="Parallax2D" parent="."]
+physics_interpolation_mode = 1
+scroll_scale = Vector2(0, 1)
+scroll_offset = Vector2(17, -96)
+repeat_size = Vector2(1024, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Background_Sky"]
+texture = ExtResource("1_txiv6")
+
+[node name="Background_VeryFar" type="Parallax2D" parent="."]
+physics_interpolation_mode = 1
+scroll_scale = Vector2(0.16, 1)
+scroll_offset = Vector2(0, -96)
+repeat_size = Vector2(1024, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Background_VeryFar"]
+texture = ExtResource("2_44dph")
+
+[node name="Background_Far" type="Parallax2D" parent="."]
+physics_interpolation_mode = 1
+scroll_scale = Vector2(0.42, 1)
+scroll_offset = Vector2(0, -96)
+repeat_size = Vector2(1024, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Background_Far"]
+texture = ExtResource("3_timqg")
+
+[node name="Background_Mid" type="Parallax2D" parent="."]
+physics_interpolation_mode = 1
+scroll_scale = Vector2(0.5, 1)
+scroll_offset = Vector2(0, -96)
+repeat_size = Vector2(1024, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Background_Mid"]
+texture = ExtResource("4_u83yq")
+
+[node name="Background_Near" type="Parallax2D" parent="."]
+physics_interpolation_mode = 1
+scroll_scale = Vector2(0.6, 1)
+scroll_offset = Vector2(0, -96)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Background_Near"]
+texture = ExtResource("5_mfkfr")

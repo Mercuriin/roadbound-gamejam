@@ -1,7 +1,10 @@
-[gd_scene load_steps=14 format=4 uid="uid://bdyjkr3yf6pf2"]
+[gd_scene load_steps=17 format=4 uid="uid://bdyjkr3yf6pf2"]
 
+[ext_resource type="Script" uid="uid://c6qmyxx0bcxvq" path="res://scripts/game_manager.gd" id="1_inwy8"]
+[ext_resource type="PackedScene" path="res://scenes/cutscene_manager.tscn" id="1_o1akv"]
 [ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_j2mka"]
 [ext_resource type="PackedScene" uid="uid://dhbq5rwvraicc" path="res://scenes/player.tscn" id="2_o1akv"]
+[ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="3_6k3gh"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_osd2o"]
 load_path = "res://.godot/imported/tileset.png-fd83abdf016a97c9bfcf8ca7306d791c.ctex"
@@ -3790,6 +3793,17 @@ texture = SubResource("CompressedTexture2D_osd2o")
 sources/2 = SubResource("TileSetAtlasSource_eybdx")
 
 [node name="TestSceneTilemap" type="Node2D"]
+script = ExtResource("1_inwy8")
+
+[node name="CutsceneManager" parent="." instance=ExtResource("1_o1akv")]
+
+[node name="SpawnPosition" parent="CutsceneManager" index="0"]
+position = Vector2(100, 16)
+
+[node name="EndLevelRoadsign" parent="CutsceneManager" index="2"]
+position = Vector2(4831, 15)
+
+[node name="UI" parent="." instance=ExtResource("3_6k3gh")]
 
 [node name="GameTileMap" type="Node2D" parent="."]
 
@@ -3821,4 +3835,5 @@ position = Vector2(100, -39)
 [node name="Camera2D" parent="Player/LookAhead" index="0"]
 limit_right = 3000
 
+[editable path="CutsceneManager"]
 [editable path="Player"]

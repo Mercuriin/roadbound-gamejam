@@ -6,21 +6,30 @@ extends Node
 @onready var black_fade: ColorRect = $UI/PanelContainer/Black_Fade
 @onready var start_prompt: Label = $UI/PanelContainer/Start_Prompt
 @onready var end_note: Label = $UI/PanelContainer/End_Note
+@onready var spawn_position: Node2D = $CutsceneManager/SpawnPosition
 @onready var end_level_roadsign: EndLevelRoadsign = $CutsceneManager/EndLevelRoadsign
+@onready var end_target_position: Node2D = $CutsceneManager/EndTargetPosition
 
 var game_started = false
 var current_day : int = 1
 var time_left: int = 24
 var player : Player
+var camera : Camera2D
 var cutscene_active : bool = false
 var game_ready: bool = false
 var label_tween: Tween = null
 
 func _ready():
 	await get_tree().process_frame
-	player = get_tree().get_nodes_in_group("player").front()
+	player = get_tree().get_nodes_in_group("player").front() as Player
 	if player:
 		print('player registered')
+		camera = player.get_node_or_null("LookAhead/Camera2D")
+		player.global_position = spawn_position.global_position - Vector2(100, 0)
+		end_target_position.global_position = end_level_roadsign.global_position + Vector2(100, 0)
+		if camera:
+			camera.limit_left = (spawn_position.global_position.x + player.global_position.x) / 2
+			camera.limit_right = (end_target_position.global_position.x + end_level_roadsign.global_position.x) / 2
 	for interactable in get_tree().get_nodes_in_group("interactables"):
 		connect_to_interactable(interactable)
 	cutscene_manager.connect("cutscene_ended", _on_cutscene_ended)
