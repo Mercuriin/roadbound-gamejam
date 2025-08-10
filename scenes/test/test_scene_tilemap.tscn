@@ -1,11 +1,14 @@
-[gd_scene load_steps=9 format=4 uid="uid://co02pye0hirnr"]
+[gd_scene load_steps=12 format=4 uid="uid://co02pye0hirnr"]
 
 [ext_resource type="Script" uid="uid://c6qmyxx0bcxvq" path="res://scripts/game_manager.gd" id="1_inwy8"]
 [ext_resource type="Texture2D" uid="uid://bhw3xmbq35kv3" path="res://assets/game/tilesets/tileset.png" id="1_j2mka"]
-[ext_resource type="PackedScene" uid="uid://c67ym0ba2yicv" path="res://scenes/cutscene_manager.tscn" id="1_o1akv"]
+[ext_resource type="PackedScene" path="res://scenes/cutscene_manager.tscn" id="1_o1akv"]
 [ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_j2mka"]
-[ext_resource type="PackedScene" uid="uid://dmixahd2y6043" path="res://scenes/ui.tscn" id="3_6k3gh"]
+[ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="3_6k3gh"]
 [ext_resource type="PackedScene" uid="uid://dhbq5rwvraicc" path="res://scenes/player.tscn" id="6_l1rk5"]
+[ext_resource type="Texture2D" uid="uid://b0k3a36rhghrp" path="res://assets/town/RoadBound_TownHouse.png" id="6_p0x3o"]
+[ext_resource type="Texture2D" uid="uid://c34tebgqi5qpt" path="res://assets/town/RoadBound_Town_Well.png" id="7_m1qrs"]
+[ext_resource type="Texture2D" uid="uid://qf111ghc1urm" path="res://assets/town/RoadBound_Town_Blacksmith.png" id="8_wyicn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j2mka"]
 texture = ExtResource("1_j2mka")
@@ -1317,6 +1320,7 @@ region_enabled = true
 region_rect = Rect2(83, 110, 4, 4)
 
 [node name="TXFP_wheat" type="Node2D" parent="GameTileMap/Background/BackgroundDeco"]
+modulate = Color(0.737193, 0.737193, 0.737193, 1)
 position = Vector2(2827, -12)
 
 [node name="wheat" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat"]
@@ -1344,6 +1348,110 @@ region_enabled = true
 region_rect = Rect2(613, 490, 23, 54)
 
 [node name="wheat5" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat"]
+position = Vector2(66, 2)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(644, 496, 25, 48)
+
+[node name="TXFP_wheat2" type="Node2D" parent="GameTileMap/Background/BackgroundDeco"]
+modulate = Color(0.737193, 0.737193, 0.737193, 1)
+position = Vector2(2840, -12)
+
+[node name="wheat" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat2"]
+position = Vector2(-62, 0)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(514, 492, 28, 52)
+
+[node name="wheat2" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat2"]
+position = Vector2(-31, -4)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(545, 485, 28, 59)
+
+[node name="wheat3" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat2"]
+position = Vector2(2, -3)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(580, 487, 24, 57)
+
+[node name="wheat4" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat2"]
+position = Vector2(34, -1)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(613, 490, 23, 54)
+
+[node name="wheat5" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat2"]
+position = Vector2(66, 2)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(644, 496, 25, 48)
+
+[node name="TXFP_wheat3" type="Node2D" parent="GameTileMap/Background/BackgroundDeco"]
+z_index = 1
+position = Vector2(2818, -12)
+scale = Vector2(-1, 1)
+
+[node name="wheat" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat3"]
+position = Vector2(-62, 0)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(514, 492, 28, 52)
+
+[node name="wheat2" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat3"]
+position = Vector2(-31, -4)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(545, 485, 28, 59)
+
+[node name="wheat3" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat3"]
+position = Vector2(2, -3)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(580, 487, 24, 57)
+
+[node name="wheat4" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat3"]
+position = Vector2(34, -1)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(613, 490, 23, 54)
+
+[node name="wheat5" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat3"]
+position = Vector2(66, 2)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(644, 496, 25, 48)
+
+[node name="TXFP_wheat4" type="Node2D" parent="GameTileMap/Background/BackgroundDeco"]
+z_index = 1
+position = Vector2(2837, -12)
+scale = Vector2(-1, 1)
+
+[node name="wheat" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat4"]
+position = Vector2(-62, 0)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(514, 492, 28, 52)
+
+[node name="wheat2" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat4"]
+position = Vector2(-31, -4)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(545, 485, 28, 59)
+
+[node name="wheat3" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat4"]
+position = Vector2(2, -3)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(580, 487, 24, 57)
+
+[node name="wheat4" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat4"]
+position = Vector2(34, -1)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(613, 490, 23, 54)
+
+[node name="wheat5" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/TXFP_wheat4"]
 position = Vector2(66, 2)
 texture = ExtResource("2_j2mka")
 region_enabled = true
@@ -1463,6 +1571,275 @@ position = Vector2(-22, 4)
 texture = ExtResource("2_j2mka")
 region_enabled = true
 region_rect = Rect2(128, 288, 32, 32)
+
+[node name="RoadBoundTownHouse" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco"]
+position = Vector2(3705, -59)
+texture = ExtResource("6_p0x3o")
+
+[node name="RoadBoundTownHouse2" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco"]
+position = Vector2(4301, -59)
+texture = ExtResource("6_p0x3o")
+
+[node name="RoadBoundTownWell" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco"]
+position = Vector2(3970, -23)
+texture = ExtResource("7_m1qrs")
+
+[node name="RoadBoundTownBlacksmith" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco"]
+position = Vector2(4651, -53)
+texture = ExtResource("8_wyicn")
+
+[node name="MarketStand" type="Node2D" parent="GameTileMap/Background/BackgroundDeco"]
+position = Vector2(4084, 1)
+
+[node name="FrameR" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/MarketStand"]
+position = Vector2(51, -31)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(483, 329, 20, 87)
+
+[node name="FrameL" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/MarketStand"]
+position = Vector2(-33, -31)
+texture = ExtResource("2_j2mka")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(483, 329, 20, 87)
+
+[node name="Roof" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/MarketStand"]
+position = Vector2(9, -48)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(387, 320, 90, 28)
+
+[node name="Stand" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/MarketStand"]
+position = Vector2(9, -4)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(391, 383, 85, 33)
+
+[node name="Produce" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/MarketStand"]
+position = Vector2(-24, -12)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(396, 361, 9, 13)
+
+[node name="ProduceBasket" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/MarketStand"]
+position = Vector2(35, -22)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(396, 361, 9, 13)
+
+[node name="Produce2" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/MarketStand"]
+position = Vector2(-10, -12)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(410, 361, 9, 13)
+
+[node name="Produce3" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/MarketStand"]
+position = Vector2(4, -12)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(410, 361, 9, 13)
+
+[node name="Produce4" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/MarketStand"]
+position = Vector2(18, -12)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(410, 361, 9, 13)
+
+[node name="ProduceBasket2" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/MarketStand"]
+position = Vector2(44, -22)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(410, 361, 9, 13)
+
+[node name="Basket" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/MarketStand"]
+position = Vector2(40, -19)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(325, 371, 22, 13)
+
+[node name="MarketStand2" type="Node2D" parent="GameTileMap/Background/BackgroundDeco"]
+position = Vector2(4190, 1)
+
+[node name="FrameR" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/MarketStand2"]
+position = Vector2(51, -31)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(483, 329, 20, 87)
+
+[node name="FrameL" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/MarketStand2"]
+position = Vector2(-33, -31)
+texture = ExtResource("2_j2mka")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(483, 329, 20, 87)
+
+[node name="Roof" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/MarketStand2"]
+position = Vector2(9, -48)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(387, 320, 90, 28)
+
+[node name="Wall" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco"]
+z_index = -1
+position = Vector2(3377, -7)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(805, 149, 137, 43)
+
+[node name="Wall3" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco"]
+z_index = -1
+position = Vector2(4514, -7)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(805, 149, 137, 43)
+
+[node name="Wall4" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco"]
+z_index = -1
+position = Vector2(4201, -7)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(805, 149, 137, 43)
+
+[node name="Lantern" type="Node2D" parent="GameTileMap/Background/BackgroundDeco"]
+position = Vector2(3438, 15)
+
+[node name="Frame" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Lantern"]
+position = Vector2(-1, -50)
+texture = ExtResource("2_j2mka")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(967, 31, 44, 97)
+
+[node name="Lantern" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Lantern"]
+position = Vector2(-17, -65)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(1002, 6, 13, 18)
+
+[node name="LanternLit" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Lantern"]
+position = Vector2(-17, -65)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(969, 6, 13, 18)
+
+[node name="Lantern2" type="Node2D" parent="GameTileMap/Background/BackgroundDeco"]
+position = Vector2(4828, 15)
+scale = Vector2(-1, 1)
+
+[node name="Frame" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Lantern2"]
+position = Vector2(-1, -50)
+texture = ExtResource("2_j2mka")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(967, 31, 44, 97)
+
+[node name="Lantern" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Lantern2"]
+position = Vector2(-17, -65)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(1002, 6, 13, 18)
+
+[node name="LanternLit" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Lantern2"]
+position = Vector2(-17, -65)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(969, 6, 13, 18)
+
+[node name="Wall2" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco"]
+z_index = -1
+position = Vector2(4885, -7)
+rotation = 3.14159
+scale = Vector2(1, -1)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(805, 149, 137, 43)
+
+[node name="Blackboard" type="Node2D" parent="GameTileMap/Background/BackgroundDeco"]
+position = Vector2(4483, 1)
+
+[node name="Board" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Blackboard"]
+position = Vector2(0, -18)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(189, 163, 68, 61)
+
+[node name="Message1" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Blackboard"]
+position = Vector2(-21, -17)
+texture = ExtResource("2_j2mka")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(260, 166, 11, 15)
+
+[node name="Message2" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Blackboard"]
+position = Vector2(-14, -33)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(260, 182, 11, 15)
+
+[node name="Message3" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Blackboard"]
+position = Vector2(20, -25)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(260, 182, 11, 15)
+
+[node name="Bounty" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Blackboard"]
+position = Vector2(2, -25)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(274, 166, 14, 18)
+
+[node name="Table" type="Node2D" parent="GameTileMap/Background/BackgroundDeco"]
+position = Vector2(3813, 15)
+
+[node name="Table" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Table"]
+position = Vector2(0, -14)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(315, 196, 73, 28)
+
+[node name="Chair1" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Table"]
+position = Vector2(46, -17)
+texture = ExtResource("2_j2mka")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(394, 188, 22, 36)
+
+[node name="Chair2" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Table"]
+position = Vector2(-45, -17)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(394, 188, 22, 36)
+
+[node name="Bread" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Table"]
+position = Vector2(25, -32)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(354, 184, 17, 8)
+
+[node name="Mug" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Table"]
+position = Vector2(20, -33)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(341, 183, 10, 9)
+
+[node name="Mug2" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Table"]
+position = Vector2(-15, -33)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(341, 183, 10, 9)
+
+[node name="Bread2" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Table"]
+position = Vector2(-24, -32)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(354, 184, 17, 8)
+
+[node name="Bounty" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Table"]
+position = Vector2(0, -37)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(330, 174, 7, 18)
 
 [node name="Foreground" type="Node2D" parent="GameTileMap"]
 
