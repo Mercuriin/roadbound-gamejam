@@ -290,9 +290,9 @@ position = Vector2(0, -13)
 shape = SubResource("CapsuleShape2D_mhym6")
 
 [node name="Model" type="Node2D" parent="."]
-position = Vector2(8, 0)
 
 [node name="Base" type="Sprite2D" parent="Model"]
+position = Vector2(9, 0)
 texture = ExtResource("2_qlg0r")
 offset = Vector2(0, -24)
 flip_h = true
@@ -300,12 +300,14 @@ hframes = 24
 vframes = 7
 
 [node name="Pants" type="Sprite2D" parent="Model"]
+position = Vector2(9, 0)
 texture = ExtResource("3_tuyoq")
 offset = Vector2(0, -24)
 hframes = 24
 frame = 21
 
 [node name="Belt" type="Sprite2D" parent="Model"]
+position = Vector2(9, 0)
 texture = ExtResource("2_qlg0r")
 offset = Vector2(0, -24)
 flip_h = true
@@ -314,6 +316,7 @@ vframes = 7
 frame = 63
 
 [node name="Hair" type="Sprite2D" parent="Model"]
+position = Vector2(9, 0)
 texture = ExtResource("2_qlg0r")
 offset = Vector2(0, -24)
 flip_h = true

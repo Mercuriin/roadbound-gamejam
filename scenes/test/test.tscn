@@ -1,18 +1,16 @@
-[gd_scene load_steps=32 format=4 uid="uid://bct4oovlmrfui"]
+[gd_scene load_steps=26 format=4 uid="uid://bct4oovlmrfui"]
 
 [ext_resource type="Script" uid="uid://c6qmyxx0bcxvq" path="res://scripts/game_manager.gd" id="1_2ns80"]
-[ext_resource type="Script" uid="uid://dss675crnnho7" path="res://scenes/test/cutscene_manager.gd" id="2_5unt0"]
-[ext_resource type="Script" uid="uid://bfkqau0quod8d" path="res://scripts/world_manager.gd" id="2_nnbvn"]
-[ext_resource type="Script" uid="uid://yk4l2qlxsxey" path="res://scenes/test/end_level_roadsign.gd" id="3_xi5sv"]
-[ext_resource type="Texture2D" uid="uid://bgkqaw16vh2f8" path="res://assets/decoration/sign.png" id="4_2dgve"]
+[ext_resource type="Script" path="res://scripts/world_manager.gd" id="2_nnbvn"]
+[ext_resource type="PackedScene" uid="uid://c67ym0ba2yicv" path="res://scenes/cutscene_manager.tscn" id="3_mgugb"]
 [ext_resource type="PackedScene" uid="uid://dhbq5rwvraicc" path="res://scenes/player.tscn" id="5_1suh2"]
 [ext_resource type="Texture2D" uid="uid://bhw3xmbq35kv3" path="res://assets/game/tilesets/tileset.png" id="5_g14j6"]
 [ext_resource type="PackedScene" uid="uid://ctb31w2e3g4a6" path="res://scenes/backgrounds/background_forest_parallax.tscn" id="5_k6n02"]
 [ext_resource type="PackedScene" uid="uid://dq6oh2v04kkn4" path="res://scenes/backgrounds/background_nightsky_parallax.tscn" id="6_1suh2"]
 [ext_resource type="PackedScene" uid="uid://mo6dtaevx6t5" path="res://scenes/interactable.tscn" id="7_1suh2"]
-[ext_resource type="PackedScene" uid="uid://c3mx2hu3urhsx" path="res://scenes/Button_Prompt.tscn" id="8_2ns80"]
+[ext_resource type="PackedScene" uid="uid://dbokgsnrr8nti" path="res://scenes/backgrounds/background_forest_back_parallax.tscn" id="7_xro2o"]
 [ext_resource type="Resource" uid="uid://o30agbc0gess" path="res://resources/interactables/tree.tres" id="9_5unt0"]
-[ext_resource type="FontFile" uid="uid://dmi7f1ht7sjn5" path="res://assets/font/old_fax.ttf" id="10_saoeg"]
+[ext_resource type="PackedScene" uid="uid://dmixahd2y6043" path="res://scenes/ui.tscn" id="11_lbl1i"]
 [ext_resource type="Texture2D" uid="uid://c1rstnpgtnke6" path="res://assets/decoration/fence_1.png" id="13_x4ubh"]
 [ext_resource type="Texture2D" uid="uid://xeew5m12xjol" path="res://assets/decoration/lamp.png" id="14_xm0ii"]
 [ext_resource type="Texture2D" uid="uid://bbbh4ej67d4ur" path="res://assets/town/Roadbound_Town_Gatehouse.png" id="15_lbl1i"]
@@ -25,8 +23,6 @@
 [ext_resource type="Texture2D" uid="uid://c34tebgqi5qpt" path="res://assets/town/RoadBound_Town_Well.png" id="18_xro2o"]
 [ext_resource type="Texture2D" uid="uid://c2oebm8p220q3" path="res://assets/town/RoadBound_Town_Estate.png" id="19_mcvim"]
 [ext_resource type="Resource" uid="uid://6dui1mri8i38" path="res://resources/quests/test_01.tres" id="25_0rtdt"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_x4ubh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_77dp3"]
 texture = ExtResource("5_g14j6")
@@ -722,47 +718,18 @@ texture = ExtResource("5_g14j6")
 physics_layer_0/collision_layer = 4
 sources/1 = SubResource("TileSetAtlasSource_77dp3")
 
-[sub_resource type="Gradient" id="Gradient_5unt0"]
-interpolation_mode = 2
-colors = PackedColorArray(0.203922, 0, 0.388235, 0, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_saoeg"]
-gradient = SubResource("Gradient_5unt0")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
-[sub_resource type="LabelSettings" id="LabelSettings_5unt0"]
-font = ExtResource("10_saoeg")
-
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_2ns80")
 
 [node name="WorldManager" type="Node2D" parent="."]
 script = ExtResource("2_nnbvn")
 
-[node name="CutsceneManager" type="Node2D" parent="."]
-script = ExtResource("2_5unt0")
-walk_duration = 3.0
-
-[node name="StartTargetPosition" type="Node2D" parent="CutsceneManager"]
-position = Vector2(-1224, 4)
-
-[node name="EndTargetPosition" type="Node2D" parent="CutsceneManager"]
-position = Vector2(2755, 4)
-
-[node name="EndLevelRoadsign" type="Area2D" parent="CutsceneManager"]
-position = Vector2(2661, -1)
-script = ExtResource("3_xi5sv")
-interaction_duration = 3.0
-
-[node name="Collider" type="CollisionShape2D" parent="CutsceneManager/EndLevelRoadsign"]
-shape = SubResource("CircleShape2D_x4ubh")
-
-[node name="Sign" type="Sprite2D" parent="CutsceneManager/EndLevelRoadsign"]
-position = Vector2(0, -16)
-texture = ExtResource("4_2dgve")
+[node name="CutsceneManager" parent="." instance=ExtResource("3_mgugb")]
 
 [node name="Background_Forest_Parallax" parent="." instance=ExtResource("5_k6n02")]
+visible = false
+
+[node name="Background_Forest_Back_Parallax" parent="." instance=ExtResource("7_xro2o")]
 
 [node name="Background_Nightsky_Parallax" parent="." instance=ExtResource("6_1suh2")]
 visible = false
@@ -775,74 +742,24 @@ tile_map_data = PackedByteArray("AAD/////AQAGAAsAAAD//wAAAQAGAAwAAAAAAP//AQAHAAs
 tile_set = SubResource("TileSet_5tkv4")
 
 [node name="Player" parent="." instance=ExtResource("5_1suh2")]
-position = Vector2(-1303, 0)
+position = Vector2(-1324, 0)
+run_multiplier = 5.0
 inventory = {
 "gold": 100,
 "time": 24
 }
 
-[node name="Model" parent="Player" index="1"]
-position = Vector2(0, 0)
-
-[node name="Base" parent="Player/Model" index="0"]
-position = Vector2(9, 0)
-
-[node name="Pants" parent="Player/Model" index="1"]
-position = Vector2(9, 0)
-
-[node name="Belt" parent="Player/Model" index="2"]
-position = Vector2(9, 0)
-
-[node name="Hair" parent="Player/Model" index="3"]
-position = Vector2(9, 0)
-
 [node name="Camera2D" parent="Player/LookAhead" index="0"]
 limit_right = 2700
+
+[node name="Node2D" type="Node2D" parent="Player/LookAhead/Camera2D" index="0"]
 
 [node name="Interactable" parent="." instance=ExtResource("7_1suh2")]
 position = Vector2(249, 0)
 resource = ExtResource("9_5unt0")
 interaction_duration = 2.0
 
-[node name="UI" type="CanvasLayer" parent="."]
-
-[node name="ButtonPrompt" parent="UI" instance=ExtResource("8_2ns80")]
-visible = false
-offset_left = -8.0
-offset_top = -8.0
-offset_right = -8.0
-offset_bottom = -8.0
-offset = Vector2(0, -48)
-
-[node name="PanelContainer" type="PanelContainer" parent="UI"]
-self_modulate = Color(1, 1, 1, 0)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Radial_Fade" type="TextureRect" parent="UI/PanelContainer"]
-layout_mode = 2
-texture = SubResource("GradientTexture2D_saoeg")
-
-[node name="Black_Fade" type="ColorRect" parent="UI/PanelContainer"]
-layout_mode = 2
-color = Color(0, 0, 0, 1)
-
-[node name="Start_Prompt" type="Label" parent="UI/PanelContainer"]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 2
-text = "- Press any key to start your journey -"
-label_settings = SubResource("LabelSettings_5unt0")
-horizontal_alignment = 1
-
-[node name="End_Note" type="Label" parent="UI/PanelContainer"]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 2
-text = "- And so, your journey continues -"
-label_settings = SubResource("LabelSettings_5unt0")
-horizontal_alignment = 1
+[node name="UI" parent="." instance=ExtResource("11_lbl1i")]
 
 [node name="Decoration" type="Node2D" parent="."]
 

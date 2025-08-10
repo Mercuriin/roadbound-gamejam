@@ -1,7 +1,7 @@
 extends Node2D
 class_name CutsceneManager
 
-@onready var start_target_position: Node2D = $StartTargetPosition
+@onready var start_target_position: Node2D = $SpawnPosition
 @onready var end_target_position: Node2D = $EndTargetPosition
 @onready var player: Player = $"../Player"
 @onready var color_rect: TextureRect = $"../UI/PanelContainer/Radial_Fade"
