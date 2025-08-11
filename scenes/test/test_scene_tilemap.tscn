@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://c6qmyxx0bcxvq" path="res://scripts/game_manager.gd" id="1_inwy8"]
 [ext_resource type="Texture2D" uid="uid://bhw3xmbq35kv3" path="res://assets/game/tilesets/tileset.png" id="1_j2mka"]
-[ext_resource type="PackedScene" path="res://scenes/cutscene_manager.tscn" id="1_o1akv"]
+[ext_resource type="PackedScene" uid="uid://c67ym0ba2yicv" path="res://scenes/cutscene_manager.tscn" id="1_o1akv"]
 [ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_j2mka"]
-[ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="3_6k3gh"]
+[ext_resource type="PackedScene" uid="uid://dmixahd2y6043" path="res://scenes/ui.tscn" id="3_6k3gh"]
 [ext_resource type="PackedScene" uid="uid://dhbq5rwvraicc" path="res://scenes/player.tscn" id="6_l1rk5"]
 [ext_resource type="Texture2D" uid="uid://b0k3a36rhghrp" path="res://assets/town/RoadBound_TownHouse.png" id="6_p0x3o"]
 [ext_resource type="Texture2D" uid="uid://c34tebgqi5qpt" path="res://assets/town/RoadBound_Town_Well.png" id="7_m1qrs"]
