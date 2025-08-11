@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestResource" load_steps=3 format=3 uid="uid://b6wdju1rb2ev5"]
+
+[ext_resource type="Script" uid="uid://cj37umubtjw5b" path="res://scripts/quest_resource.gd" id="1_3mosl"]
+[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://scripts/interactable_resource.gd" id="2_kjrkp"]
+
+[resource]
+script = ExtResource("1_3mosl")
+quest_offer_text = "Could you check the hay bales? Something’s been nesting in ‘em."
+quest_active_text = "Keep your ears open—hay whispers at night."
+quest_fail_text = "Still there, whatever it is. Probably making rent by now."
+quest_succeed_text = "Empty?! For now… thanks."
+weight = 0
+status = 0
+fail_conditions = {
+"interactable_used": ExtResource("2_kjrkp"),
+"quest_finished": ExtResource("1_3mosl")
+}
+id = ""
+description = "The farmer is convinced that “something” is sleeping between the hay bales at night."
+cost = {
+"gold": 0,
+"time": 0
+}
+reward = {}
+stats_required = {}
+prerequisites = {
+"reputation": 0
+}
+metadata/_custom_type_script = "uid://cj37umubtjw5b"
