@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=4 uid="uid://co02pye0hirnr"]
+[gd_scene load_steps=12 format=4 uid="uid://bdyjkr3yf6pf2"]
 
 [ext_resource type="Script" uid="uid://c6qmyxx0bcxvq" path="res://scripts/game_manager.gd" id="1_inwy8"]
 [ext_resource type="Texture2D" uid="uid://bhw3xmbq35kv3" path="res://assets/game/tilesets/tileset.png" id="1_j2mka"]
@@ -1857,3 +1857,4 @@ tile_set = SubResource("TileSet_o1akv")
 position = Vector2(0, 8)
 
 [editable path="CutsceneManager"]
+[editable path="Player"]
