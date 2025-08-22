@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dbone6qi8an6j"
+path="res://.godot/imported/Wanderer's Tale.wav-93df7e1986b73c581e03ac50efbab365.sample"
+
+[deps]
+
+source_file="res://assets/sfx/soundtracks/Wanderer's Tale.wav"
+dest_files=["res://.godot/imported/Wanderer's Tale.wav-93df7e1986b73c581e03ac50efbab365.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

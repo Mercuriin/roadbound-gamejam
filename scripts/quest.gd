@@ -20,10 +20,11 @@ func _ready() -> void:
 	quest_active_text = resource.quest_active_text
 	quest_fail_text = resource.quest_fail_text
 	quest_succeed_text = resource.quest_succeed_text
+	resource.persistant = true
 	setup_fail_condition()
+	
 
 func interact(player_inventory, player_stats):
-	super.interact(player_inventory, player_stats)
 	print(resource.status)
 	match resource.status:
 		QuestConstants.QuestStatus.AVAILABLE:
@@ -31,7 +32,12 @@ func interact(player_inventory, player_stats):
 			resource.emit_signal(resource.accepted.get_name())
 			#emit_signal(quest_accepted.get_name(), self)
 			print(resource.id, "accepted")
+		QuestConstants.QuestStatus.PENDING_SUCCESS:
+			succeed()
+		QuestConstants.QuestStatus.PENDING_FAILURE:
+			fail()
 		QuestConstants.QuestStatus.ACTIVE:
+			super.interact(player_inventory, player_stats)
 			succeed()
 			#emit_signal(quest_finished.get_name(), self)
 
@@ -41,6 +47,7 @@ func succeed():
 	
 	change_status(QuestConstants.QuestStatus.SUCCEEDED)
 	resource.emit_signal(resource.succeeded.get_name())
+	unlock_related()
 	print(resource.id, "finished")
 
 func fail():
@@ -61,6 +68,15 @@ func setup_fail_condition():
 	if fail_con_interactable:
 		fail_con_interactable.interacted.connect(fail)
 		print(resource.id, " failcon connected to finishing ", fail_con_interactable.id)
+
+func unlock_related():
+	var unlock_quests = resource.unlocks.get("quests") as Array[QuestResource]
+	var unlock_interactables = resource.unlocks.get("interactables") as Array[InteractableResource]
+	for q : QuestResource in unlock_quests:
+		q.hidden = false
+		q.status = QuestConstants.QuestStatus.AVAILABLE
+	for i : InteractableResource in unlock_interactables:
+		i.hidden = false
 
 func change_status(to : QuestConstants.QuestStatus):
 	resource.status = to

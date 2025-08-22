@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="InteractableResource" load_steps=2 format=3 uid="uid://o30agbc0gess"]
 
-[ext_resource type="Script" path="res://scripts/interactable_resource.gd" id="1_jke5g"]
+[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://scripts/interactable_resource.gd" id="1_jke5g"]
 
 [resource]
 script = ExtResource("1_jke5g")
 id = "tree"
 description = "A plain tree, can be chopped for wood"
 cost = {
-"time": 4
+"time": 2
 }
 reward = {
 "wood": 1
@@ -16,4 +16,6 @@ stats_required = {}
 prerequisites = {
 "reputation": 0
 }
+hidden = false
+persistant = false
 metadata/_custom_type_script = "uid://c87oudcf7v61c"

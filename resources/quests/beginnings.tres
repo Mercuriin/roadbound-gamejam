@@ -1,13 +1,15 @@
-[gd_resource type="Resource" script_class="QuestResource" load_steps=4 format=3 uid="uid://cjr3slb6rrvlu"]
+[gd_resource type="Resource" script_class="QuestResource" load_steps=5 format=3 uid="uid://cjr3slb6rrvlu"]
 
 [ext_resource type="Resource" uid="uid://6dui1mri8i38" path="res://resources/quests/test_01.tres" id="1_a1d3k"]
-[ext_resource type="Script" path="res://scripts/quest_resource.gd" id="1_jcb4d"]
+[ext_resource type="Script" uid="uid://cj37umubtjw5b" path="res://scripts/quest_resource.gd" id="1_jcb4d"]
 [ext_resource type="Resource" uid="uid://o30agbc0gess" path="res://resources/interactables/tree.tres" id="2_1ir6p"]
+[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://scripts/interactable_resource.gd" id="4_1ir6p"]
 
 [resource]
 script = ExtResource("1_jcb4d")
 quest_offer_text = "Welcome Adventurer!"
 quest_active_text = ""
+quest_pending_resolve_text = ""
 quest_fail_text = "Fuck you Adventurer!"
 quest_succeed_text = ""
 weight = 0
@@ -15,6 +17,10 @@ status = 1
 fail_conditions = {
 "interactable_used": ExtResource("2_1ir6p"),
 "quest_finished": ExtResource("1_a1d3k")
+}
+unlocks = {
+"interactables": [ExtResource("1_jcb4d")],
+"quests": [ExtResource("4_1ir6p")]
 }
 id = "Beginnings"
 description = ""
@@ -27,4 +33,6 @@ stats_required = {}
 prerequisites = {
 "reputation": 0
 }
+hidden = false
+persistant = false
 metadata/_custom_type_script = "uid://cj37umubtjw5b"

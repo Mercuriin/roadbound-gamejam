@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="InteractableResource" load_steps=2 format=3 uid="uid://c67lr45a0qw26"]
+
+[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://scripts/interactable_resource.gd" id="1_mmdwx"]
+
+[resource]
+script = ExtResource("1_mmdwx")
+id = ""
+description = ""
+cost = {
+"gold": 0,
+"time": 6
+}
+reward = {
+&"hay": 1
+}
+stats_required = {}
+prerequisites = {
+"reputation": 0
+}
+hidden = false
+persistant = false

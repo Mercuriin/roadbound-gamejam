@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://dyqp8r465bv55"]
+
+[ext_resource type="Texture2D" uid="uid://tlab7vdoo0t0" path="res://assets/ui/resources_basic-sheet.png" id="1_0n1c3"]
+[ext_resource type="Script" uid="uid://02eb0fbw33qv" path="res://scenes/resource_icon.gd" id="2_61ig5"]
+[ext_resource type="FontFile" uid="uid://cconcvytpp10d" path="res://assets/font/pixuf.ttf" id="3_585q3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atupf"]
+atlas = ExtResource("1_0n1c3")
+region = Rect2(24, 0, 24, 24)
+
+[node name="UI_Resource_Icon" type="TextureRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -33.0
+offset_top = -24.0
+offset_right = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_atupf")
+stretch_mode = 3
+script = ExtResource("2_61ig5")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -13.0
+offset_right = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_585q3")
+theme_override_font_sizes/font_size = 8
+text = "1/5"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -3,6 +3,13 @@ extends CharacterBody2D
 
 const GRAVITY = 200.0
 @onready var model: Node2D = $Model
+@onready var audio_player: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var step_sfx = [
+	preload("res://assets/sfx/steps/FEETHmn-GRASS_AUDIOELK-Fs Grass Shoes Outdoors 06_AUDIOELK_AUDIOELK.wav"),
+	preload("res://assets/sfx/steps/FEETHmn-GRASS_AUDIOELK-Fs Grass Shoes Outdoors 09_AUDIOELK_AUDIOELK.wav"),
+	preload("res://assets/sfx/steps/FEETHmn-GRASS_AUDIOELK-Fs Grass Shoes Outdoors 11_AUDIOELK_AUDIOELK.wav"),
+	preload("res://assets/sfx/steps/FEETHmn-GRASS_AUDIOELK-Fs Grass Shoes Outdoors 13_AUDIOELK_AUDIOELK.wav"),
+]
 @export var walk_speed = 100
 @export var run_multiplier : float = 2.0
 @export var inventory = {"time" : 0, "gold": 0}
@@ -18,6 +25,7 @@ var input_enabled : bool
 signal interacted
 signal interaction_progressed(delta: float)
 signal interaction_stopped()
+
 
 func _ready():
 	add_to_group("player")
@@ -66,3 +74,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_released("interact"):
 		interacting = false
 	_handle_movement_input(event)
+
+func footstep():
+	var sfx = step_sfx[randi() % step_sfx.size()]
+	audio_player.stream = sfx
+	audio_player.pitch_scale = .75 + randf() * .5
+	audio_player.play()
