@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestResource" load_steps=3 format=3 uid="uid://t4qvf6wh2xss"]
+
+[ext_resource type="Script" uid="uid://cj37umubtjw5b" path="res://scripts/quest_resource.gd" id="1_2pvsb"]
+[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://scripts/interactable_resource.gd" id="2_ia6iq"]
+
+[resource]
+script = ExtResource("1_2pvsb")
+quest_offer_text = "Pick me three sunflowers. The tallest ones… they carry the farthest."
+quest_active_text = "Tallest blooms, so the wind knows where to send them."
+quest_fail_text = "No flowers? Then no letter gets sent."
+quest_succeed_text = "Perfect! These will reach him before the first frost"
+weight = 0
+status = 0
+fail_conditions = {
+"interactable_used": ExtResource("2_ia6iq"),
+"quest_finished": ExtResource("1_2pvsb")
+}
+id = ""
+description = "An old woman uses sunflower seeds to “send” letters to a distant friend -  how exactly this works remains unclear."
+cost = {
+"gold": 0,
+"time": 0
+}
+reward = {}
+stats_required = {}
+prerequisites = {
+"reputation": 0
+}
+metadata/_custom_type_script = "uid://cj37umubtjw5b"

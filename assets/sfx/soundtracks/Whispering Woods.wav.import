@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dgqfproroq2n5"
+path="res://.godot/imported/Whispering Woods.wav-4d5ce7603ee004dfeb97d1c4dc2d3434.sample"
+
+[deps]
+
+source_file="res://assets/sfx/soundtracks/Whispering Woods.wav"
+dest_files=["res://.godot/imported/Whispering Woods.wav-4d5ce7603ee004dfeb97d1c4dc2d3434.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

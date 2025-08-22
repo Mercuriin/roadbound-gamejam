@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cq271b86f75s0"
+path="res://.godot/imported/Strange Worlds.wav-50e241a3b08fd1db76fe6c3407f0f66e.sample"
+
+[deps]
+
+source_file="res://assets/sfx/soundtracks/Strange Worlds.wav"
+dest_files=["res://.godot/imported/Strange Worlds.wav-50e241a3b08fd1db76fe6c3407f0f66e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

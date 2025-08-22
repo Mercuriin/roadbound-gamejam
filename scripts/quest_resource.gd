@@ -4,6 +4,8 @@ class_name QuestResource
 const QuestConstants = preload("res://scripts/quest_constants.gd")
 @export_multiline var quest_offer_text: String
 @export_multiline var quest_active_text: String
+## Dialog that displays when the quest is "done" but needs to be confirmed still
+@export_multiline var quest_pending_resolve_text: String
 @export_multiline var quest_fail_text: String
 @export_multiline var quest_succeed_text: String
 ## The impact this quest will have on the world
@@ -13,7 +15,10 @@ const QuestConstants = preload("res://scripts/quest_constants.gd")
 	"quest_finished" : QuestResource,
 	"interactable_used" : InteractableResource
 	}
-
+@export var unlocks = {
+	"interactables" : [QuestResource],
+	"quests" : [InteractableResource]
+}
 signal accepted(QuestResource)
 signal succeeded(QuestResource)
 signal failed(QuestResource)

@@ -1,7 +1,26 @@
-[gd_scene load_steps=6 format=3 uid="uid://c3mx2hu3urhsx"]
+[gd_scene load_steps=13 format=3 uid="uid://c3mx2hu3urhsx"]
 
 [ext_resource type="Texture2D" uid="uid://cq8hjqxgcb5u0" path="res://assets/ui/gdb-xbox-2.png" id="1_hk8em"]
 [ext_resource type="Script" uid="uid://bbnlxnf4rmly2" path="res://scripts/interaction_prompt.gd" id="1_r7526"]
+[ext_resource type="Texture2D" uid="uid://btr8ivgdx20w2" path="res://assets/ui/resources_basic-sheet.png" id="3_p71tf"]
+[ext_resource type="Script" uid="uid://02eb0fbw33qv" path="res://scenes/resource_icon.gd" id="4_8g3o2"]
+[ext_resource type="FontFile" uid="uid://dmi7f1ht7sjn5" path="res://assets/font/old_fax.ttf" id="4_p71tf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atupf"]
+atlas = ExtResource("3_p71tf")
+region = Rect2(192, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8g3o2"]
+atlas = ExtResource("3_p71tf")
+region = Rect2(224, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p71tf"]
+atlas = ExtResource("3_p71tf")
+region = Rect2(192, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_he2ba"]
+atlas = ExtResource("3_p71tf")
+region = Rect2(192, 288, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r7526"]
 atlas = ExtResource("1_hk8em")
@@ -19,6 +38,122 @@ region = Rect2(400, 400, 16, 16)
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_r7526")
+
+[node name="Cost" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -48.0
+offset_right = 16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Cost_1" type="TextureRect" parent="Cost"]
+layout_direction = 2
+layout_mode = 2
+texture = SubResource("AtlasTexture_atupf")
+stretch_mode = 3
+script = ExtResource("4_8g3o2")
+type = 105
+sprite_width = 32
+sprite_height = 32
+
+[node name="Label" type="Label" parent="Cost/Cost_1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/font = ExtResource("4_p71tf")
+theme_override_font_sizes/font_size = 16
+text = "3"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Cost_2" type="TextureRect" parent="Cost"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8g3o2")
+stretch_mode = 3
+script = ExtResource("4_8g3o2")
+type = 106
+sprite_width = 32
+sprite_height = 32
+
+[node name="Label" type="Label" parent="Cost/Cost_2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/font = ExtResource("4_p71tf")
+theme_override_font_sizes/font_size = 16
+text = "5"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Cost_3" type="TextureRect" parent="Cost"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_p71tf")
+stretch_mode = 3
+script = ExtResource("4_8g3o2")
+type = 105
+sprite_width = 32
+sprite_height = 32
+
+[node name="Label" type="Label" parent="Cost/Cost_3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/font = ExtResource("4_p71tf")
+theme_override_font_sizes/font_size = 16
+text = "5"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Cost_4" type="TextureRect" parent="Cost"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_he2ba")
+stretch_mode = 3
+script = ExtResource("4_8g3o2")
+type = 105
+sprite_width = 32
+sprite_height = 32
+
+[node name="Label" type="Label" parent="Cost/Cost_4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/font = ExtResource("4_p71tf")
+theme_override_font_sizes/font_size = 16
+text = "5"
+horizontal_alignment = 2
+vertical_alignment = 2
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="."]
 layout_mode = 1

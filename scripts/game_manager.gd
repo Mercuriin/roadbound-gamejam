@@ -1,26 +1,39 @@
 class_name GameManager
 extends Node
 
-@onready var button_prompt: Control = $UI/ButtonPrompt
+@onready var button_prompt: InteractionPrompt = $UI/ButtonPrompt
 @onready var cutscene_manager: CutsceneManager = $CutsceneManager
 @onready var black_fade: ColorRect = $UI/PanelContainer/Black_Fade
 @onready var start_prompt: Label = $UI/PanelContainer/Start_Prompt
 @onready var end_note: Label = $UI/PanelContainer/End_Note
+@onready var spawn_position: Node2D = $CutsceneManager/SpawnPosition
 @onready var end_level_roadsign: EndLevelRoadsign = $CutsceneManager/EndLevelRoadsign
+@onready var end_target_position: Node2D = $CutsceneManager/EndTargetPosition
+@onready var sun: Sun = $SunLayer/Sun
 
 var game_started = false
 var current_day : int = 1
 var time_left: int = 24
 var player : Player
+var camera : Camera2D
 var cutscene_active : bool = false
 var game_ready: bool = false
 var label_tween: Tween = null
+var current_time: float = 6.0
 
 func _ready():
 	await get_tree().process_frame
-	player = get_tree().get_nodes_in_group("player").front()
+	player = get_tree().get_nodes_in_group("player").front() as Player
 	if player:
 		print('player registered')
+		camera = player.get_node_or_null("LookAhead/Camera2D")
+		player.global_position = spawn_position.global_position - Vector2(100, 0)
+		end_target_position.global_position = end_level_roadsign.global_position + Vector2(100, 0)
+		player.inventory.set('time', 24)
+		print(player.inventory.get_or_add('time'))
+		if camera:
+			camera.limit_left = (spawn_position.global_position.x + player.global_position.x) / 2
+			camera.limit_right = (end_target_position.global_position.x + end_level_roadsign.global_position.x) / 2
 	for interactable in get_tree().get_nodes_in_group("interactables"):
 		connect_to_interactable(interactable)
 	cutscene_manager.connect("cutscene_ended", _on_cutscene_ended)
@@ -37,9 +50,17 @@ func connect_to_interactable(interactable : Interactable):
 	if not interactable.is_connected("player_exited", _on_exited_interactable):
 		interactable.connect("player_exited", _on_exited_interactable)
 		pass
+	if not interactable.resource.is_connected("interacted", _on_interacted):
+		interactable.resource.connect("interacted", _on_interacted)
+		
 
 func _on_entered_interactable(interactable):
-	button_prompt.interactable = interactable
+	print('entered')
+	button_prompt.setup(interactable)
+	if player.is_connected("interaction_progressed", button_prompt._on_interaction_progressed):
+		player.disconnect("interaction_progressed", button_prompt._on_interaction_progressed)
+		player.disconnect("interaction_stopped", button_prompt._on_interaction_stopped)
+	#button_prompt.interactable = interactable
 	player.connect("interaction_progressed", button_prompt._on_interaction_progressed)
 	player.connect("interaction_stopped", button_prompt._on_interaction_stopped)
 	button_prompt.visible = true
@@ -50,6 +71,13 @@ func _on_exited_interactable(interactable):
 		player.disconnect("interaction_stopped", button_prompt._on_interaction_stopped)
 	button_prompt.interactable = null
 	button_prompt.visible = false
+
+func _on_interacted(interactable : InteractableResource):
+	print('interacted with ', interactable.id)
+	var added_time = interactable.cost.get('time')
+	sun.move_by_hours(added_time)
+	current_time = current_time + added_time
+	pass
 
 func _on_cutscene_ended():
 	game_started = true

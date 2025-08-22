@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="InteractableResource" load_steps=2 format=3 uid="uid://dhk6srigrd7is"]
+
+[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://scripts/interactable_resource.gd" id="1_g3k45"]
+
+[resource]
+script = ExtResource("1_g3k45")
+id = "Laundry"
+description = ""
+cost = {
+"gold": 0,
+"time": 4
+}
+reward = {}
+stats_required = {}
+prerequisites = {
+"reputation": 0
+}
+hidden = false
+persistant = false
+metadata/_custom_type_script = "uid://c87oudcf7v61c"

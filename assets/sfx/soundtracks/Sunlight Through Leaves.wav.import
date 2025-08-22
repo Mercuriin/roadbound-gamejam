@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cahphcsxdepay"
+path="res://.godot/imported/Sunlight Through Leaves.wav-cef8ff69019ac0be3883dca6635da78f.sample"
+
+[deps]
+
+source_file="res://assets/sfx/soundtracks/Sunlight Through Leaves.wav"
+dest_files=["res://.godot/imported/Sunlight Through Leaves.wav-cef8ff69019ac0be3883dca6635da78f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

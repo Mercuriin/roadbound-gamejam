@@ -12,4 +12,9 @@ cost = {
 reward = {
 "water": 1
 }
+stats_required = {}
+prerequisites = {
+"reputation": 0
+}
+hidden = false
 metadata/_custom_type_script = "uid://c87oudcf7v61c"

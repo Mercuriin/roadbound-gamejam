@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestResource" load_steps=3 format=3 uid="uid://cgwwprt8bkern"]
+
+[ext_resource type="Script" path="res://scripts/quest_resource.gd" id="1_6w4xi"]
+[ext_resource type="Script" path="res://scripts/interactable_resource.gd" id="2_1hvt7"]
+
+[resource]
+script = ExtResource("1_6w4xi")
+quest_offer_text = "Saw a peculiar log here earlier… smooth as river stone. Bring it back if you spot it."
+quest_active_text = "That log isn’t just wood… it’s a story."
+quest_fail_text = "Guess the forest keeps its secrets…"
+quest_succeed_text = "You found it! Keep it safe—these things don’t grow back the same."
+weight = 0
+status = 0
+fail_conditions = {
+"interactable_used": ExtResource("2_1hvt7"),
+"quest_finished": ExtResource("1_6w4xi")
+}
+id = ""
+description = "A villager has lost a special piece of wood that is important to him.  He doesn’t say why - perhaps it has sentimental value. This could be revealed in later runs."
+cost = {
+"gold": 0,
+"time": 0
+}
+reward = {
+"name": 0
+}
+stats_required = {}
+prerequisites = {
+"reputation": 0
+}
