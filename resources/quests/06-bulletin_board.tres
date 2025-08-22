@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="QuestResource" load_steps=3 format=3 uid="uid://c7n1dca7r4k6m"]
+
+[ext_resource type="Script" uid="uid://cj37umubtjw5b" path="res://scripts/quest_resource.gd" id="1_mmgof"]
+[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://scripts/interactable_resource.gd" id="2_ptjw3"]
+
+[resource]
+script = ExtResource("1_mmgof")
+quest_offer_text = "A note says: ‘Find the bell before winter’. No signature."
+quest_active_text = "Bell.. what bell?"
+quest_pending_resolve_text = ""
+quest_fail_text = "Winter comes, bell stays lost."
+quest_succeed_text = "You found it… though no one claims it."
+weight = 0
+status = 0
+fail_conditions = {
+"interactable_used": ExtResource("2_ptjw3"),
+"quest_finished": ExtResource("1_mmgof")
+}
+unlocks = {
+"interactables": [ExtResource("1_mmgof")],
+"quests": [ExtResource("2_ptjw3")]
+}
+id = ""
+description = "A mysterious note with no sender is hanging there. It could lead to a quest chain later in the game."
+cost = {
+"gold": 0,
+"time": 0
+}
+reward = {}
+stats_required = {}
+prerequisites = {
+"reputation": 0
+}
+hidden = false
+persistant = false
+metadata/_custom_type_script = "uid://cj37umubtjw5b"

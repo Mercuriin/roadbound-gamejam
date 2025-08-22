@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="QuestResource" load_steps=3 format=3 uid="uid://bctknydld8y2g"]
+
+[ext_resource type="Script" uid="uid://cj37umubtjw5b" path="res://scripts/quest_resource.gd" id="1_llovb"]
+[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://scripts/interactable_resource.gd" id="2_qrb3o"]
+
+[resource]
+script = ExtResource("1_llovb")
+quest_offer_text = "My scarf got mixed in with the laundry! Can you find it?"
+quest_active_text = "It’s blue… and smells like a hint of mint with petrichor."
+quest_pending_resolve_text = ""
+quest_fail_text = "Guess it’s gone. Hope the crows look good in blue."
+quest_succeed_text = "That’s my scarf! Still warm from the sun."
+weight = 0
+status = 0
+fail_conditions = {
+"interactable_used": ExtResource("2_qrb3o"),
+"quest_finished": ExtResource("1_llovb")
+}
+unlocks = {
+"interactables": [ExtResource("1_llovb")],
+"quests": [ExtResource("2_qrb3o")]
+}
+id = ""
+description = "A child accidentally confused his favorite item (a blue scarf) with the village linen."
+cost = {
+"gold": 0,
+"time": 0
+}
+reward = {}
+stats_required = {}
+prerequisites = {
+"reputation": 0
+}
+hidden = false
+persistant = false
+metadata/_custom_type_script = "uid://cj37umubtjw5b"
