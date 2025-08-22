@@ -2193,6 +2193,12 @@ texture = ExtResource("2_j2mka")
 region_enabled = true
 region_rect = Rect2(655, 427, 3, 9)
 
+[node name="clothespin5" type="Sprite2D" parent="GameTileMap/Background/BackgroundDeco/Laundry/TXFP_laundry"]
+position = Vector2(32, -47)
+texture = ExtResource("2_j2mka")
+region_enabled = true
+region_rect = Rect2(655, 427, 3, 9)
+
 [node name="TYFP_cart" type="Node2D" parent="GameTileMap/Background/BackgroundDeco"]
 modulate = Color(0.89059, 0.89059, 0.89059, 1)
 position = Vector2(3167, 0)
