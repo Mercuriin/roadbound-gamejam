@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cygxci6pg3w4w"]
+
+[ext_resource type="PackedScene" uid="uid://mo6dtaevx6t5" path="res://scenes/interactable.tscn" id="1_n7d5s"]
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_pqg6x"]
+
+[node name="Interactable" instance=ExtResource("1_n7d5s")]
+
+[node name="TXVP_sunflowers2" type="CanvasGroup" parent="." index="1"]
+position = Vector2(0, -13)
+
+[node name="TXVP_sunflower4" type="Sprite2D" parent="TXVP_sunflowers2" index="0"]
+position = Vector2(-1, -15)
+texture = ExtResource("2_pqg6x")
+region_enabled = true
+region_rect = Rect2(869, 262, 22, 58)

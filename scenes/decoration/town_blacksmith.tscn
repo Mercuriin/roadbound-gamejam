@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://ipt60ybecyoq"]
+
+[ext_resource type="Texture2D" uid="uid://qf111ghc1urm" path="res://assets/town/RoadBound_Town_Blacksmith.png" id="1_w6yxg"]
+
+[node name="Town_Blacksmith" type="Node2D"]
+
+[node name="model" type="Sprite2D" parent="."]
+position = Vector2(0, -65)
+texture = ExtResource("1_w6yxg")

@@ -1,0 +1,159 @@
+[gd_scene load_steps=2 format=3 uid="uid://cgob01y4y105d"]
+
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="1_7i521"]
+
+[node name="fence_shabby_01" type="Node2D"]
+
+[node name="model" type="Node2D" parent="."]
+modulate = Color(0.868985, 0.868985, 0.868985, 1)
+position = Vector2(0, -16)
+
+[node name="fence_base" type="Node2D" parent="model"]
+
+[node name="fence_board" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(-83, -11)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(92, 96, 40, 9)
+
+[node name="fence_post1" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(-95, -1)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(35, 95, 8, 33)
+
+[node name="fence_post2" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(-67, -1)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(54, 95, 8, 33)
+
+[node name="fence_board3" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(-22, -11)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(91, 119, 41, 9)
+
+[node name="fence_post3" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(-39, -1)
+texture = ExtResource("1_7i521")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(70, 95, 9, 33)
+
+[node name="fence_board2" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(-52, -9)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(92, 107, 39, 9)
+
+[node name="fence_post4" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(-5, -1)
+texture = ExtResource("1_7i521")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(35, 95, 8, 33)
+
+[node name="fence_board5" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(37, -11)
+texture = ExtResource("1_7i521")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(92, 107, 39, 9)
+
+[node name="fence_post5" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(24, -1)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(70, 95, 9, 33)
+
+[node name="fence_board4" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(10, -8)
+texture = ExtResource("1_7i521")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(92, 96, 40, 9)
+
+[node name="fence_board7" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(93, -11)
+texture = ExtResource("1_7i521")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(91, 119, 41, 9)
+
+[node name="fence_post6" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(51, -1)
+texture = ExtResource("1_7i521")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(35, 95, 8, 33)
+
+[node name="fence_post7" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(79, 0)
+texture = ExtResource("1_7i521")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(35, 95, 8, 33)
+
+[node name="fence_board6" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(64, -9)
+texture = ExtResource("1_7i521")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(92, 107, 39, 9)
+
+[node name="fence_post8" type="Sprite2D" parent="model/fence_base"]
+position = Vector2(107, -1)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(54, 95, 8, 33)
+
+[node name="fence_nails" type="Node2D" parent="model"]
+
+[node name="nail" type="Sprite2D" parent="model/fence_nails"]
+position = Vector2(-95, -10)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(83, 110, 4, 4)
+
+[node name="nail1" type="Sprite2D" parent="model/fence_nails"]
+position = Vector2(-67, -9)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(83, 110, 4, 4)
+
+[node name="nail2" type="Sprite2D" parent="model/fence_nails"]
+position = Vector2(-37, -8)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(83, 110, 4, 4)
+
+[node name="nail3" type="Sprite2D" parent="model/fence_nails"]
+position = Vector2(-5, -8)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(83, 110, 4, 4)
+
+[node name="nail4" type="Sprite2D" parent="model/fence_nails"]
+position = Vector2(24, -7)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(83, 110, 4, 4)
+
+[node name="nail5" type="Sprite2D" parent="model/fence_nails"]
+position = Vector2(50, -9)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(83, 110, 4, 4)
+
+[node name="nail6" type="Sprite2D" parent="model/fence_nails"]
+position = Vector2(79, -9)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(83, 110, 4, 4)
+
+[node name="nail7" type="Sprite2D" parent="model/fence_nails"]
+position = Vector2(107, -10)
+texture = ExtResource("1_7i521")
+region_enabled = true
+region_rect = Rect2(83, 110, 4, 4)

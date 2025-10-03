@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3 uid="uid://cyy7b6qqful7x"]
+
+[ext_resource type="PackedScene" uid="uid://mo6dtaevx6t5" path="res://scenes/interactable.tscn" id="1_rxs3c"]
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_w21nk"]
+
+[node name="Blackboard" instance=ExtResource("1_rxs3c")]
+
+[node name="model" type="CanvasGroup" parent="." index="1"]
+position = Vector2(0, -13)
+
+[node name="Board" type="Sprite2D" parent="model" index="0"]
+position = Vector2(0, -18)
+texture = ExtResource("2_w21nk")
+region_enabled = true
+region_rect = Rect2(189, 163, 68, 61)
+
+[node name="Message1" type="Sprite2D" parent="model" index="1"]
+position = Vector2(-21, -17)
+texture = ExtResource("2_w21nk")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(260, 166, 11, 15)
+
+[node name="Message2" type="Sprite2D" parent="model" index="2"]
+position = Vector2(-14, -33)
+texture = ExtResource("2_w21nk")
+region_enabled = true
+region_rect = Rect2(260, 182, 11, 15)
+
+[node name="Message3" type="Sprite2D" parent="model" index="3"]
+position = Vector2(20, -25)
+texture = ExtResource("2_w21nk")
+region_enabled = true
+region_rect = Rect2(260, 182, 11, 15)
+
+[node name="Bounty" type="Sprite2D" parent="model" index="4"]
+position = Vector2(2, -25)
+texture = ExtResource("2_w21nk")
+region_enabled = true
+region_rect = Rect2(274, 166, 14, 18)

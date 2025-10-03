@@ -1,0 +1,81 @@
+[gd_scene load_steps=3 format=3 uid="uid://bmsowrtmp02ua"]
+
+[ext_resource type="PackedScene" uid="uid://mo6dtaevx6t5" path="res://scenes/interactable.tscn" id="1_1oosx"]
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_b2rl5"]
+
+[node name="Wheat_04" instance=ExtResource("1_1oosx")]
+
+[node name="model" type="CanvasGroup" parent="." index="1"]
+z_index = 1
+position = Vector2(0, -25)
+scale = Vector2(-1, 1)
+
+[node name="wheat" type="Sprite2D" parent="model" index="0"]
+position = Vector2(-55, 0)
+texture = ExtResource("2_b2rl5")
+region_enabled = true
+region_rect = Rect2(514, 492, 28, 52)
+
+[node name="wheat2" type="Sprite2D" parent="model" index="1"]
+position = Vector2(-24, -4)
+texture = ExtResource("2_b2rl5")
+region_enabled = true
+region_rect = Rect2(545, 485, 28, 59)
+
+[node name="wheat3" type="Sprite2D" parent="model" index="2"]
+position = Vector2(9, -3)
+texture = ExtResource("2_b2rl5")
+region_enabled = true
+region_rect = Rect2(580, 487, 24, 57)
+
+[node name="wheat4" type="Sprite2D" parent="model" index="3"]
+position = Vector2(41, -1)
+texture = ExtResource("2_b2rl5")
+region_enabled = true
+region_rect = Rect2(613, 490, 23, 54)
+
+[node name="wheat5" type="Sprite2D" parent="model" index="4"]
+position = Vector2(73, 2)
+texture = ExtResource("2_b2rl5")
+region_enabled = true
+region_rect = Rect2(644, 496, 25, 48)
+
+[node name="wheat6" type="Sprite2D" parent="model" index="5"]
+position = Vector2(56, -1)
+rotation = -3.14159
+scale = Vector2(1, -1)
+texture = ExtResource("2_b2rl5")
+region_enabled = true
+region_rect = Rect2(514, 492, 28, 52)
+
+[node name="wheat7" type="Sprite2D" parent="model" index="6"]
+position = Vector2(25, -5)
+rotation = -3.14159
+scale = Vector2(1, -1)
+texture = ExtResource("2_b2rl5")
+region_enabled = true
+region_rect = Rect2(545, 485, 28, 59)
+
+[node name="wheat8" type="Sprite2D" parent="model" index="7"]
+position = Vector2(-8, -4)
+rotation = -3.14159
+scale = Vector2(1, -1)
+texture = ExtResource("2_b2rl5")
+region_enabled = true
+region_rect = Rect2(580, 487, 24, 57)
+
+[node name="wheat9" type="Sprite2D" parent="model" index="8"]
+position = Vector2(-40, -2)
+rotation = -3.14159
+scale = Vector2(1, -1)
+texture = ExtResource("2_b2rl5")
+region_enabled = true
+region_rect = Rect2(613, 490, 23, 54)
+
+[node name="wheat10" type="Sprite2D" parent="model" index="9"]
+position = Vector2(-72, 1)
+rotation = -3.14159
+scale = Vector2(1, -1)
+texture = ExtResource("2_b2rl5")
+region_enabled = true
+region_rect = Rect2(644, 496, 25, 48)

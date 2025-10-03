@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwi0v255sfjvh"]
+
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="1_p436d"]
+
+[node name="Market_Stand_01" type="Node2D"]
+
+[node name="model" type="Node2D" parent="."]
+position = Vector2(0, -13)
+
+[node name="FrameR" type="Sprite2D" parent="model"]
+position = Vector2(51, -31)
+texture = ExtResource("1_p436d")
+region_enabled = true
+region_rect = Rect2(483, 329, 20, 87)
+
+[node name="FrameL" type="Sprite2D" parent="model"]
+position = Vector2(-33, -31)
+texture = ExtResource("1_p436d")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(483, 329, 20, 87)
+
+[node name="Roof" type="Sprite2D" parent="model"]
+position = Vector2(9, -48)
+texture = ExtResource("1_p436d")
+region_enabled = true
+region_rect = Rect2(387, 320, 90, 28)
+
+[node name="Stand" type="Sprite2D" parent="model"]
+position = Vector2(9, -4)
+texture = ExtResource("1_p436d")
+region_enabled = true
+region_rect = Rect2(391, 383, 85, 33)
+
+[node name="Produce" type="Sprite2D" parent="model"]
+position = Vector2(-24, -12)
+texture = ExtResource("1_p436d")
+region_enabled = true
+region_rect = Rect2(396, 361, 9, 13)
+
+[node name="ProduceBasket" type="Sprite2D" parent="model"]
+position = Vector2(35, -22)
+texture = ExtResource("1_p436d")
+region_enabled = true
+region_rect = Rect2(396, 361, 9, 13)
+
+[node name="Produce2" type="Sprite2D" parent="model"]
+position = Vector2(-10, -12)
+texture = ExtResource("1_p436d")
+region_enabled = true
+region_rect = Rect2(410, 361, 9, 13)
+
+[node name="Produce3" type="Sprite2D" parent="model"]
+position = Vector2(4, -12)
+texture = ExtResource("1_p436d")
+region_enabled = true
+region_rect = Rect2(410, 361, 9, 13)
+
+[node name="Produce4" type="Sprite2D" parent="model"]
+position = Vector2(18, -12)
+texture = ExtResource("1_p436d")
+region_enabled = true
+region_rect = Rect2(410, 361, 9, 13)
+
+[node name="ProduceBasket2" type="Sprite2D" parent="model"]
+position = Vector2(44, -22)
+texture = ExtResource("1_p436d")
+region_enabled = true
+region_rect = Rect2(410, 361, 9, 13)
+
+[node name="Basket" type="Sprite2D" parent="model"]
+position = Vector2(40, -19)
+texture = ExtResource("1_p436d")
+region_enabled = true
+region_rect = Rect2(325, 371, 22, 13)
