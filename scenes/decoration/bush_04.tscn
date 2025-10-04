@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://cjo55hf3nq7o0"]
+
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="1_crfvi"]
+
+[node name="bush_04" type="Node2D"]
+
+[node name="model" type="Node2D" parent="."]
+
+[node name="TXVP_bush1_flipped" type="Sprite2D" parent="model"]
+position = Vector2(0, -14)
+texture = ExtResource("1_crfvi")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(356, 580, 57, 28)
