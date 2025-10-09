@@ -1,5 +1,5 @@
-class_name Player
 extends CharacterBody2D
+class_name Player
 
 const GRAVITY = 200.0
 @onready var model: Node2D = $Model
@@ -29,6 +29,7 @@ signal interaction_stopped()
 
 func _ready():
 	add_to_group("player")
+	add_to_group("savables")
 	await get_tree().process_frame
 
 func _physics_process(delta):
@@ -80,3 +81,9 @@ func footstep():
 	audio_player.stream = sfx
 	audio_player.pitch_scale = .75 + randf() * .5
 	audio_player.play()
+
+func save_data() -> Dictionary:
+	return {}
+
+func load_data(dict):
+	pass

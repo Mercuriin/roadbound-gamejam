@@ -20,7 +20,8 @@ signal player_entered(interactable)
 signal player_exited(interactable)
 
 func _ready():
-	add_to_group("interactables");
+	add_to_group("interactables")
+	add_to_group("savables")
 	connect("body_entered", _on_body_entered)
 	connect("body_exited", _on_body_exited)
 	collider.shape.radius = interaction_range
@@ -92,3 +93,9 @@ func interact(player_inventory, player_stats):
 	resource.emit_signal(resource.interacted.get_name(), resource)
 	if not resource.persistant : used = true
 	return true
+
+func save_data() -> Dictionary:
+	return {}
+
+func load_data(dict):
+	pass

@@ -84,3 +84,9 @@ func _look_at(body):
 	else:
 		model.scale = Vector2(1,1)
 		pass
+
+func save_data() -> Dictionary:
+	return {}
+	
+func load_data(dict):
+	pass

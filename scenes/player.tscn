@@ -171,7 +171,7 @@ script = ExtResource("2_dqkch")
 smooth_speed = 2.0
 flip_threshold = 40.0
 
-[node name="Camera2D" type="Camera2D" parent="LookAhead" node_paths=PackedStringArray("player")]
+[node name="Camera2D" type="Camera2D" parent="LookAhead"]
 offset = Vector2(0, -48)
 process_callback = 0
 limit_left = -1280
@@ -180,7 +180,6 @@ limit_smoothed = true
 position_smoothing_enabled = true
 drag_vertical_offset = -1.0
 script = ExtResource("3_qlg0r")
-player = NodePath("../..")
 smoothing_distance = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="LookAhead"]

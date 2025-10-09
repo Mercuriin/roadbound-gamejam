@@ -1,5 +1,6 @@
 extends Node2D
 class_name WorldManager
+
 func _ready():
 	await get_tree().process_frame
 	for interactable in get_tree().get_nodes_in_group("NPC"):

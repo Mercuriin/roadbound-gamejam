@@ -49,3 +49,9 @@ func set_sun_progress(progress: float) -> void:
 	directional_light_2d.energy = daylight
 	var angle := PI * (1.0 - progress)
 	position = center + Vector2(cos(angle), -sin(angle)) * radius
+
+func save_data() -> Dictionary:
+	return {}
+
+func load_data(dict):
+	pass

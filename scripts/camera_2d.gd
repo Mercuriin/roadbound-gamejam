@@ -1,6 +1,6 @@
 extends Camera2D
 
-@export var player: Player
+#@export var player: Player
 
 @export_category("Improved_Smoothing")
 @export var smoothing : bool

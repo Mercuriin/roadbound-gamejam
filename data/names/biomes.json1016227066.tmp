@@ -1,0 +1,22 @@
+{
+	"biomes": [
+		{"name": "Forest", "climate": "temperate", "vegetation": "dense"},
+		{"name": "Plains", "climate": "temperate", "vegetation": "sparse"},
+		{"name": "Hills", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "Mountains", "climate": "cold", "vegetation": "sparse"},
+		{"name": "Desert", "climate": "arid", "vegetation": "minimal"},
+		{"name": "Tundra", "climate": "cold", "vegetation": "sparse"},
+		{"name": "Swamp", "climate": "wetland", "vegetation": "dense"},
+		{"name": "Marsh", "climate": "wetland", "vegetation": "moderate"},
+		{"name": "Riverlands", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "Coastal", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "Canyon", "climate": "arid", "vegetation": "sparse"},
+		{"name": "Valley", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "Glade", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "Steppe", "climate": "arid", "vegetation": "sparse"},
+		{"name": "Jungle", "climate": "tropical", "vegetation": "dense"},
+		{"name": "Cliffside", "climate": "arid", "vegetation": "minimal"},
+		{"name": "Arctic", "climate": "cold", "vegetation": "minimal"}
+	],
+	"sizes": ["s","m","l"]
+}

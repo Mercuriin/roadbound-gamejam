@@ -80,3 +80,9 @@ func unlock_related():
 
 func change_status(to : QuestConstants.QuestStatus):
 	resource.status = to
+
+func save_data() -> Dictionary:
+	return {}
+
+func load_data(dict):
+	pass

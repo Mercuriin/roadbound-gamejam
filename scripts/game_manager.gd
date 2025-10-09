@@ -1,119 +1,134 @@
-class_name GameManager
 extends Node
 
-@onready var button_prompt: InteractionPrompt = $UI/ButtonPrompt
-@onready var cutscene_manager: CutsceneManager = $CutsceneManager
-@onready var black_fade: ColorRect = $UI/PanelContainer/Black_Fade
-@onready var start_prompt: Label = $UI/PanelContainer/Start_Prompt
-@onready var end_note: Label = $UI/PanelContainer/End_Note
-@onready var spawn_position: Node2D = $CutsceneManager/SpawnPosition
-@onready var end_level_roadsign: EndLevelRoadsign = $CutsceneManager/EndLevelRoadsign
-@onready var end_target_position: Node2D = $CutsceneManager/EndTargetPosition
-@onready var sun: Sun = $SunLayer/Sun
-
-var game_started = false
+var save_path = "user://savegame.save"
+var locations_path = "res://data/names/locations.json"
+var biomes_path = "res://data/names/biomes.json"
+var global_rng: RandomNumberGenerator
+var location_rng: RandomNumberGenerator
+var interactables_rng: RandomNumberGenerator
+var locations : Array
+var current_run : int = 1
+var current_location : int = 0
 var current_day : int = 1
-var time_left: int = 24
-var player : Player
-var camera : Camera2D
-var cutscene_active : bool = false
-var game_ready: bool = false
-var label_tween: Tween = null
-var current_time: float = 6.0
+var save_data = {}
+var biome_data = FileAccess.open("res://data/names/biomes.json", FileAccess.READ)
 
-func _ready():
-	await get_tree().process_frame
-	player = get_tree().get_nodes_in_group("player").front() as Player
-	if player:
-		print('player registered')
-		camera = player.get_node_or_null("LookAhead/Camera2D")
-		player.global_position = spawn_position.global_position - Vector2(100, 0)
-		end_target_position.global_position = end_level_roadsign.global_position + Vector2(100, 0)
-		player.inventory.set('time', 24)
-		print(player.inventory.get_or_add('time'))
-		if camera:
-			camera.limit_left = (spawn_position.global_position.x + player.global_position.x) / 2
-			camera.limit_right = (end_target_position.global_position.x + end_level_roadsign.global_position.x) / 2
-	for interactable in get_tree().get_nodes_in_group("interactables"):
-		connect_to_interactable(interactable)
-	cutscene_manager.connect("cutscene_ended", _on_cutscene_ended)
-	end_level_roadsign.connect("player_entered", _on_entered_interactable)
-	end_level_roadsign.connect("player_exited", _on_exited_interactable)
-	end_level_roadsign.connect("end_level", _end_level)
-	var load_timer = get_tree().create_timer(1)
-	load_timer.connect("timeout", _load_game)
+func _ready() -> void:
+	new_game('test', 'test')
+	call_deferred("_start_game")
+
+func new_game(name_input: String, seed_input: String = ''):
+	RngManager.initialize(seed_input)
+	save_data.get_or_add('seed', RngManager.world_seed)
+	save_data.get_or_add('family_name', name_input)
+	locations = generate_towns()
+	#print(JSON.stringify(locations, "\t"))
+	# load first scene
+	# apply locations[0] to first scene
+	save_data['locations'] = locations
+	save_game(save_data)
 	
-func connect_to_interactable(interactable : Interactable):
-	if not interactable.is_connected("player_entered", _on_entered_interactable):
-		interactable.connect("player_entered", _on_entered_interactable)
+func save_game(data: Dictionary):
+	for savable in get_tree().get_nodes_in_group('savable'):
+		save_data.get_or_add(savable.id, savable.save_data())
 		pass
-	if not interactable.is_connected("player_exited", _on_exited_interactable):
-		interactable.connect("player_exited", _on_exited_interactable)
-		pass
-	if not interactable.resource.is_connected("interacted", _on_interacted):
-		interactable.resource.connect("interacted", _on_interacted)
+	var file = FileAccess.open(save_path, FileAccess.WRITE)
+	if file:
+		file.store_var(data)
+		file.close()
+		print('file saved')
+
+func load_game() -> Dictionary:
+	if not FileAccess.file_exists(save_path):
+		return {}
+	var file = FileAccess.open(save_path, FileAccess.READ)
+	var data = file.get_var()
+	file.close()
+	RngManager.global_rng = RandomNumberGenerator.new();
+	RngManager.global_rng.seed = data.seed
+	save_data = data
+	return save_data
+
+func generate_towns(num_towns := 10) -> Array:
+	#var locations = []
+	location_rng = RandomNumberGenerator.new()
+
+	# Load town name data once
+	if not FileAccess.file_exists(locations_path):
+		return locations
+	var locations_file = FileAccess.open(locations_path, FileAccess.READ)
+	var town_data = JSON.parse_string(locations_file.get_as_text())
+	locations_file.close()
+
+	# Load biome data once
+	if not FileAccess.file_exists(biomes_path):
+		return locations
+	var biomes_file = FileAccess.open(biomes_path, FileAccess.READ)
+	var biomes_data = JSON.parse_string(biomes_file.get_as_text())
+	biomes_file.close()
+
+	# Ensure save_data has 'locations'
+	if not save_data.has("locations"):
+		save_data["locations"] = []
+
+	for i in range(num_towns):
+		# Pick prefix and suffix
+		var prefix = town_data.prefixes[RngManager.global_rng.randi() % town_data.prefixes.size()]
+		var suffix = town_data.suffixes[RngManager.global_rng.randi() % town_data.suffixes.size()]
+		var town_name = prefix.text + suffix.text
+
+		# Seed global_rng deterministically per town name
+		#location_rng.seed = town_name.hash()
+		RngManager.setup_scene_rng(town_name)
+		# Build list of valid biomes based on prefix and suffix
+		var valid_biomes = biomes_data.biomes.duplicate()
 		
+		if prefix.has("preferred_biomes"):
+			var filtered = []
+			for b in valid_biomes:
+				if b.name in prefix.preferred_biomes:
+					filtered.append(b)
+			valid_biomes = filtered
+		if suffix.has("preferred_biomes"):
+			var filtered = []
+			for b in valid_biomes:
+				if b.name in suffix.preferred_biomes:
+					filtered.append(b)
+			valid_biomes = filtered
+		# Fallback if filtering removed everything
+		if valid_biomes.size() == 0:
+			valid_biomes = biomes_data.biomes.duplicate()
+		# Pick a biome
+		
+		var biome = valid_biomes[RngManager.location_rng.randi() % valid_biomes.size()]
+		var biome_size = biomes_data.sizes[RngManager.location_rng.randi() % biomes_data.sizes.size()]
+		#var interactables = generate_interactables(town_name)
+		
+		# Add to locations array
+		# TODO: once the object generation is done, this, or at least the writing of details isnt necessary anymore
+		locations.append({"name": town_name, "biome": biome.name, "size": biome_size})
+		#locations.append({town_name: {"biome": biome.name, "interactables": interactables}})
+	return locations
 
-func _on_entered_interactable(interactable):
-	print('entered')
-	button_prompt.setup(interactable)
-	if player.is_connected("interaction_progressed", button_prompt._on_interaction_progressed):
-		player.disconnect("interaction_progressed", button_prompt._on_interaction_progressed)
-		player.disconnect("interaction_stopped", button_prompt._on_interaction_stopped)
-	#button_prompt.interactable = interactable
-	player.connect("interaction_progressed", button_prompt._on_interaction_progressed)
-	player.connect("interaction_stopped", button_prompt._on_interaction_stopped)
-	button_prompt.visible = true
-	
-func _on_exited_interactable(interactable):
-	if player.is_connected("interaction_progressed", button_prompt._on_interaction_progressed):
-		player.disconnect("interaction_progressed", button_prompt._on_interaction_progressed)
-		player.disconnect("interaction_stopped", button_prompt._on_interaction_stopped)
-	button_prompt.interactable = null
-	button_prompt.visible = false
+#func generate_interactables(town_name, amount := 50) -> Dictionary:
+	#var interactables = {}
+	#interactables_rng = RandomNumberGenerator.new()
+	#var interactables_seed = str(RngManager.global_rng.seed) + town_name
+	#interactables_rng.seed = interactables_seed.hash()
+	#for i in range(amount): # TODO: replace with a proper range parameter
+		#var id = str(interactables_rng.randi()).pad_zeros(10) + str(i).pad_zeros(str(amount - 1).length())
+		#interactables.get_or_add(id)
+	#return interactables
+func _start_game():
+	var new = load("res://scenes/biomes/plains/plains_s.tscn")
+	var new_instance = new.instantiate()
+	var new_data = locations[current_location]
+	new_instance.load_level({"name": new_data.name, "biome": new_data.biome, "scene_size": new_data.size})
+	get_tree().change_scene_to_packed(new)
 
-func _on_interacted(interactable : InteractableResource):
-	print('interacted with ', interactable.id)
-	var added_time = interactable.cost.get('time')
-	sun.move_by_hours(added_time)
-	current_time = current_time + added_time
+func load_next_scene():
+	current_location += 1
+	var next = locations[current_location]
+	# print("%s, %s, %s" % [next.name, next.biome, next.size])
+	# instantiate new scene
 	pass
-
-func _on_cutscene_ended():
-	game_started = true
-
-func _load_game():
-	var color_tween = get_tree().create_tween()
-	color_tween.tween_property(black_fade, "modulate:a", 0.0, 5)
-	color_tween.tween_callback(_set_game_ready)
-
-func _set_game_ready():
-	game_ready = true
-	label_tween = create_tween().set_loops()
-	label_tween.tween_property(start_prompt, "modulate:a", 1.0, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	label_tween.tween_property(start_prompt, "modulate:a", 0.4, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-
-func _end_level():
-	print("ending initiated")
-	game_ready = false
-	cutscene_active = true
-	cutscene_manager.start_outro_sequence()
-	cutscene_manager.connect("cutscene_ended", _fade_to_black)
-
-func _fade_to_black():
-	print("fading to black")
-	var color_tween = get_tree().create_tween()
-	color_tween.tween_property(black_fade, "modulate:a", 1.0, 3)
-	color_tween.tween_property(end_note, "modulate:a", 1.0, 3)
-	cutscene_manager.disconnect("cutscene_ended", _fade_to_black)
-
-func _input(event: InputEvent) -> void:
-	if !game_ready: return
-	if event.is_action("left") or event.is_action("right") or event.is_action("interact"):
-		if !game_started:
-			if label_tween and label_tween.is_valid():
-				label_tween.kill()
-			label_tween = create_tween()
-			label_tween.tween_property(start_prompt,"modulate:a", 0.0, 1.5)
-			cutscene_manager.start_intro_sequence()
-			get_viewport().set_input_as_handled()

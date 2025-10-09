@@ -15,11 +15,15 @@ run/main_scene="uid://bct4oovlmrfui"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+RngManager="*res://scripts/rng_manager.gd"
+GameManager="*res://scripts/game_manager.gd"
+
 [display]
 
 window/size/viewport_width=640
 window/size/viewport_height=360
-window/size/mode=4
 window/size/borderless=true
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"

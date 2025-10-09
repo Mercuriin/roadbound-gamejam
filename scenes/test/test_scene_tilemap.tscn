@@ -1,6 +1,6 @@
 [gd_scene load_steps=42 format=4 uid="uid://bdyjkr3yf6pf2"]
 
-[ext_resource type="Script" uid="uid://c6qmyxx0bcxvq" path="res://scripts/game_manager.gd" id="1_inwy8"]
+[ext_resource type="Script" uid="uid://c6qmyxx0bcxvq" path="res://scripts/scene_manager.gd" id="1_inwy8"]
 [ext_resource type="Texture2D" uid="uid://bhw3xmbq35kv3" path="res://assets/game/tilesets/tileset.png" id="1_j2mka"]
 [ext_resource type="PackedScene" uid="uid://c67ym0ba2yicv" path="res://scenes/cutscene_manager.tscn" id="1_o1akv"]
 [ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_j2mka"]
@@ -36,7 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://ctb31w2e3g4a6" path="res://scenes/backgrounds/background_forest_parallax.tscn" id="31_ondrw"]
 [ext_resource type="Script" uid="uid://bocvlprr1vlvc" path="res://scenes/test/sun.gd" id="33_kmcth"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j2mka"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h507n"]
 texture = ExtResource("1_j2mka")
 0:0/0 = 0
 0:1/0 = 0
@@ -554,24 +554,24 @@ texture = ExtResource("1_j2mka")
 
 [sub_resource type="TileSet" id="TileSet_o1akv"]
 physics_layer_0/collision_layer = 4
-sources/2 = SubResource("TileSetAtlasSource_j2mka")
+sources/2 = SubResource("TileSetAtlasSource_h507n")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wyicn"]
 radius = 48.0
 
-[sub_resource type="Gradient" id="Gradient_h507n"]
+[sub_resource type="Gradient" id="Gradient_7tbxm"]
 offsets = PackedFloat32Array(0, 0.0879121, 0.252747, 0.39011, 0.516484, 0.736264, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0.817521, 0.817521, 0.817521, 1, 0.35907, 0.359069, 0.359069, 1, 0.176419, 0.176419, 0.176419, 1, 0.08426, 0.0842598, 0.0842598, 1, 0, 0, 0, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_h507n"]
-gradient = SubResource("Gradient_h507n")
+gradient = SubResource("Gradient_7tbxm")
 width = 640
 height = 264
 fill_from = Vector2(0.5, 1)
 fill_to = Vector2(0.5, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_7tbxm"]
-gradient = SubResource("Gradient_h507n")
+gradient = SubResource("Gradient_7tbxm")
 width = 264
 height = 264
 fill = 1
@@ -591,20 +591,13 @@ audio_tracks = Array[AudioStreamWAV]([ExtResource("3_28a2p"), ExtResource("4_1rt
 [node name="CutsceneManager" parent="." instance=ExtResource("1_o1akv")]
 
 [node name="SpawnPosition" parent="CutsceneManager" index="0"]
-position = Vector2(66, 16)
+position = Vector2(50, 16)
 
 [node name="EndLevelRoadsign" parent="CutsceneManager" index="2"]
-position = Vector2(6396, 16)
+position = Vector2(6400, 16)
 
 [node name="Sign" parent="CutsceneManager/EndLevelRoadsign" index="1"]
 visible = false
-
-[node name="TXVP_Signpost2" type="Sprite2D" parent="CutsceneManager/EndLevelRoadsign" index="2"]
-position = Vector2(1, -28)
-texture = ExtResource("2_j2mka")
-flip_h = true
-region_enabled = true
-region_rect = Rect2(416, 11, 31, 53)
 
 [node name="UI" parent="." instance=ExtResource("3_6k3gh")]
 
@@ -3561,6 +3554,9 @@ position = Vector2(0, 8)
 
 [node name="Camera2D" parent="Player/LookAhead" index="0"]
 offset = Vector2(0, -80)
+limit_left = 16
+limit_right = 6446
+editor_draw_limits = true
 
 [node name="Background_Forest_Parallax" parent="." instance=ExtResource("31_ondrw")]
 visible = false

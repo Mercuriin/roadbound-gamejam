@@ -1,19 +1,26 @@
-[gd_resource type="Resource" script_class="QuestResource" load_steps=3 format=3 uid="uid://cgwwprt8bkern"]
+[gd_resource type="Resource" script_class="QuestResource" load_steps=5 format=3 uid="uid://cgwwprt8bkern"]
 
-[ext_resource type="Script" path="res://scripts/quest_resource.gd" id="1_6w4xi"]
-[ext_resource type="Script" path="res://scripts/interactable_resource.gd" id="2_1hvt7"]
+[ext_resource type="Script" uid="uid://cj37umubtjw5b" path="res://scripts/quest_resource.gd" id="1_6w4xi"]
+[ext_resource type="Resource" uid="uid://t4qvf6wh2xss" path="res://resources/quests/02-sunflower_field.tres" id="1_c3fad"]
+[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://scripts/interactable_resource.gd" id="2_1hvt7"]
+[ext_resource type="Resource" uid="uid://bdeoq3yq41uk4" path="res://resources/interactables/appletree.tres" id="2_byris"]
 
 [resource]
 script = ExtResource("1_6w4xi")
 quest_offer_text = "Saw a peculiar log here earlier… smooth as river stone. Bring it back if you spot it."
 quest_active_text = "That log isn’t just wood… it’s a story."
+quest_pending_resolve_text = ""
 quest_fail_text = "Guess the forest keeps its secrets…"
 quest_succeed_text = "You found it! Keep it safe—these things don’t grow back the same."
 weight = 0
 status = 0
 fail_conditions = {
-"interactable_used": ExtResource("2_1hvt7"),
-"quest_finished": ExtResource("1_6w4xi")
+"interactable_used": ExtResource("2_byris"),
+"quest_finished": ExtResource("1_c3fad")
+}
+unlocks = {
+"interactables": [ExtResource("1_6w4xi")],
+"quests": [ExtResource("2_1hvt7")]
 }
 id = ""
 description = "A villager has lost a special piece of wood that is important to him.  He doesn’t say why - perhaps it has sentimental value. This could be revealed in later runs."
@@ -28,3 +35,5 @@ stats_required = {}
 prerequisites = {
 "reputation": 0
 }
+hidden = false
+persistant = false

@@ -16,4 +16,6 @@ stats_required = {}
 prerequisites = {
 "reputation": 0
 }
+hidden = false
+persistant = false
 metadata/_custom_type_script = "uid://c87oudcf7v61c"
