@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dsyu3s4vbclcm"]
+
+[ext_resource type="PackedScene" uid="uid://mo6dtaevx6t5" path="res://scenes/interactable.tscn" id="1_no0n8"]
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_bebnq"]
+
+[node name="GraveStone" instance=ExtResource("1_no0n8")]
+
+[node name="model" type="Node2D" parent="." index="1"]
+position = Vector2(0, -9)
+
+[node name="TYFP_gravestone02" type="Sprite2D" parent="model" index="0"]
+position = Vector2(0, -14)
+texture = ExtResource("2_bebnq")
+region_enabled = true
+region_rect = Rect2(579, 147, 27, 45)

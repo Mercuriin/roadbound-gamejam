@@ -1,0 +1,119 @@
+[gd_scene load_steps=3 format=3 uid="uid://cdxhrdksy3ynn"]
+
+[ext_resource type="PackedScene" uid="uid://mo6dtaevx6t5" path="res://scenes/interactable.tscn" id="1_cwpio"]
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_8oxqv"]
+
+[node name="LaundryRack" instance=ExtResource("1_cwpio")]
+
+[node name="model" type="Node2D" parent="." index="1"]
+position = Vector2(0, -16)
+
+[node name="bucket" type="Sprite2D" parent="model" index="0"]
+position = Vector2(46, 3)
+texture = ExtResource("2_8oxqv")
+region_enabled = true
+region_rect = Rect2(134, 231, 21, 25)
+
+[node name="clothesline_pole" type="Sprite2D" parent="model" index="1"]
+position = Vector2(-42, -21)
+texture = ExtResource("2_8oxqv")
+region_enabled = true
+region_rect = Rect2(563, 343, 6, 73)
+
+[node name="clothesline_pole2" type="Sprite2D" parent="model" index="2"]
+position = Vector2(42, -21)
+texture = ExtResource("2_8oxqv")
+region_enabled = true
+region_rect = Rect2(551, 343, 6, 73)
+
+[node name="clothesline" type="Sprite2D" parent="model" index="3"]
+position = Vector2(0, -46)
+texture = ExtResource("2_8oxqv")
+region_enabled = true
+region_rect = Rect2(577, 366, 92, 9)
+
+[node name="CanvasGroup" type="CanvasGroup" parent="model" index="4"]
+
+[node name="towel" type="Sprite2D" parent="model/CanvasGroup" index="0"]
+position = Vector2(-17, -25)
+texture = ExtResource("2_8oxqv")
+region_enabled = true
+region_rect = Rect2(738, 399, 27, 42)
+
+[node name="pants" type="Sprite2D" parent="model" index="5"]
+position = Vector2(16, -33)
+texture = ExtResource("2_8oxqv")
+region_enabled = true
+region_rect = Rect2(713, 387, 15, 25)
+
+[node name="Scarf" type="Node2D" parent="model" index="6"]
+position = Vector2(32, -37)
+
+[node name="scarf" type="Sprite2D" parent="model/Scarf" index="0"]
+modulate = Color(0.614181, 0.763231, 0.954717, 1)
+position = Vector2(0, -5)
+texture = ExtResource("2_8oxqv")
+region_enabled = true
+region_rect = Rect2(748, 361, 5, 11)
+
+[node name="scarf2" type="Sprite2D" parent="model/Scarf" index="1"]
+modulate = Color(0.614181, 0.763231, 0.954717, 1)
+position = Vector2(0, 4)
+texture = ExtResource("2_8oxqv")
+flip_h = true
+flip_v = true
+region_enabled = true
+region_rect = Rect2(748, 363, 5, 9)
+
+[node name="scarf3" type="Sprite2D" parent="model/Scarf" index="2"]
+modulate = Color(0.614181, 0.763231, 0.954717, 1)
+position = Vector2(0, 12)
+texture = ExtResource("2_8oxqv")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(748, 363, 5, 9)
+
+[node name="scarf4" type="Sprite2D" parent="model/Scarf" index="3"]
+modulate = Color(0.614181, 0.763231, 0.954717, 1)
+position = Vector2(0, 21)
+texture = ExtResource("2_8oxqv")
+flip_h = true
+flip_v = true
+region_enabled = true
+region_rect = Rect2(748, 361, 5, 11)
+
+[node name="basket" type="Sprite2D" parent="model" index="7"]
+position = Vector2(-49, 9)
+texture = ExtResource("2_8oxqv")
+region_enabled = true
+region_rect = Rect2(325, 371, 22, 13)
+
+[node name="clothespin" type="Sprite2D" parent="model" index="8"]
+position = Vector2(-27, -46)
+texture = ExtResource("2_8oxqv")
+region_enabled = true
+region_rect = Rect2(655, 427, 3, 9)
+
+[node name="clothespin2" type="Sprite2D" parent="model" index="9"]
+position = Vector2(-7, -46)
+texture = ExtResource("2_8oxqv")
+region_enabled = true
+region_rect = Rect2(655, 427, 3, 9)
+
+[node name="clothespin3" type="Sprite2D" parent="model" index="10"]
+position = Vector2(11, -46)
+texture = ExtResource("2_8oxqv")
+region_enabled = true
+region_rect = Rect2(655, 427, 3, 9)
+
+[node name="clothespin4" type="Sprite2D" parent="model" index="11"]
+position = Vector2(21, -46)
+texture = ExtResource("2_8oxqv")
+region_enabled = true
+region_rect = Rect2(655, 427, 3, 9)
+
+[node name="clothespin5" type="Sprite2D" parent="model" index="12"]
+position = Vector2(32, -47)
+texture = ExtResource("2_8oxqv")
+region_enabled = true
+region_rect = Rect2(655, 427, 3, 9)

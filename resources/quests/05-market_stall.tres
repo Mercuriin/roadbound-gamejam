@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="QuestResource" load_steps=3 format=3 uid="uid://obnfl5gvjhnc"]
+
+[ext_resource type="Script" uid="uid://cj37umubtjw5b" path="res://scripts/quest_resource.gd" id="1_qwgly"]
+[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://scripts/interactable_resource.gd" id="2_31nb6"]
+
+[resource]
+script = ExtResource("1_qwgly")
+quest_offer_text = "Need fresh fennel. The last batch… smelled like feet."
+quest_active_text = "Fresh, crisp fennel – don’t mix it up with weeds."
+quest_pending_resolve_text = ""
+quest_fail_text = "No fennel? Guess I’ll buy turnips instead."
+quest_succeed_text = "Ah! This’ll make the stew taste alive again."
+weight = 0
+status = 0
+fail_conditions = {
+"interactable_used": ExtResource("2_31nb6"),
+"quest_finished": ExtResource("1_qwgly")
+}
+unlocks = {
+"interactables": [ExtResource("1_qwgly")],
+"quests": [ExtResource("2_31nb6")]
+}
+id = ""
+description = "The woman at the market stall urgently needs a certain herb that grows at the edge of the forest because her stock has gone bad."
+cost = {
+"gold": 0,
+"time": 0
+}
+reward = {}
+stats_required = {}
+prerequisites = {
+"reputation": 0
+}
+hidden = false
+persistant = false
+metadata/_custom_type_script = "uid://cj37umubtjw5b"

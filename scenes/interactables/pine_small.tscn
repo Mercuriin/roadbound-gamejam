@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://t0s7ornnyhlh"]
+
+[ext_resource type="PackedScene" uid="uid://mo6dtaevx6t5" path="res://scenes/interactable.tscn" id="1_bbbp1"]
+[ext_resource type="Texture2D" uid="uid://dpv2mllya8hjl" path="res://assets/forest/Pine_Tree-sheet.png" id="2_iqtxq"]
+
+[node name="Pine_Small" instance=ExtResource("1_bbbp1")]
+
+[node name="model" type="CanvasGroup" parent="." index="1"]
+
+[node name="Stump" type="Sprite2D" parent="model" index="0"]
+position = Vector2(0, -21)
+texture = ExtResource("2_iqtxq")
+region_enabled = true
+region_rect = Rect2(130, 71, 27, 41)
+
+[node name="Trunk" type="Sprite2D" parent="model" index="1"]
+position = Vector2(0, -56)
+texture = ExtResource("2_iqtxq")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(97, 0, 29, 48)
+
+[node name="Foliage_Mid" type="Sprite2D" parent="model" index="2"]
+position = Vector2(0, -46)
+texture = ExtResource("2_iqtxq")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 53, 63, 26)
+
+[node name="Foliage_Narrow" type="Sprite2D" parent="model" index="3"]
+position = Vector2(0, -64)
+texture = ExtResource("2_iqtxq")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(71, 70, 50, 26)
+
+[node name="Foliage_Top" type="Sprite2D" parent="model" index="4"]
+position = Vector2(0, -101)
+texture = ExtResource("2_iqtxq")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(160, 0, 32, 64)

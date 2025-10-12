@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://bg6wh2x67wpf3"]
+
+[ext_resource type="PackedScene" uid="uid://mo6dtaevx6t5" path="res://scenes/interactable.tscn" id="1_nr5lg"]
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_5ooru"]
+
+[node name="Wheat_02" instance=ExtResource("1_nr5lg")]
+
+[node name="model" type="CanvasGroup" parent="." index="1"]
+position = Vector2(0, -26)
+
+[node name="wheat" type="Sprite2D" parent="model" index="0"]
+position = Vector2(-34, 0)
+texture = ExtResource("2_5ooru")
+region_enabled = true
+region_rect = Rect2(514, 492, 28, 52)
+
+[node name="wheat2" type="Sprite2D" parent="model" index="1"]
+position = Vector2(-3, -4)
+texture = ExtResource("2_5ooru")
+region_enabled = true
+region_rect = Rect2(545, 485, 28, 59)
+
+[node name="wheat3" type="Sprite2D" parent="model" index="2"]
+position = Vector2(30, -3)
+texture = ExtResource("2_5ooru")
+region_enabled = true
+region_rect = Rect2(580, 487, 24, 57)

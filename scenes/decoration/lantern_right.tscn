@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://ck7t1puocuwhi"]
+
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="1_ixfo2"]
+
+[node name="Lantern_right" type="Node2D"]
+
+[node name="model" type="Node2D" parent="."]
+position = Vector2(0, 1)
+scale = Vector2(-1, 1)
+
+[node name="Frame" type="Sprite2D" parent="model"]
+position = Vector2(0, -50)
+texture = ExtResource("1_ixfo2")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(967, 31, 44, 97)
+
+[node name="Lantern" type="Sprite2D" parent="model"]
+position = Vector2(-16, -65)
+texture = ExtResource("1_ixfo2")
+region_enabled = true
+region_rect = Rect2(1002, 6, 13, 18)
+
+[node name="LanternLit" type="Sprite2D" parent="model"]
+position = Vector2(-16, -65)
+texture = ExtResource("1_ixfo2")
+region_enabled = true
+region_rect = Rect2(969, 6, 13, 18)

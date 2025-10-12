@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://djbkypcq6iwwx"]
+
+[ext_resource type="Texture2D" uid="uid://b0k3a36rhghrp" path="res://assets/town/RoadBound_TownHouse.png" id="1_yfby3"]
+
+[node name="Town_House_01" type="Node2D"]
+
+[node name="RoadBoundTownHouse" type="Sprite2D" parent="."]
+position = Vector2(0, -74)
+texture = ExtResource("1_yfby3")

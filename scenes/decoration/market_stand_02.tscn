@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://ckldgan8cqn0b"]
+
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="1_dx0ga"]
+
+[node name="Market_Stand_02" type="Node2D"]
+
+[node name="model" type="Node2D" parent="."]
+position = Vector2(0, -13)
+
+[node name="FrameR" type="Sprite2D" parent="model"]
+position = Vector2(42, -31)
+texture = ExtResource("1_dx0ga")
+region_enabled = true
+region_rect = Rect2(483, 329, 20, 87)
+
+[node name="FrameL" type="Sprite2D" parent="model"]
+position = Vector2(-42, -31)
+texture = ExtResource("1_dx0ga")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(483, 329, 20, 87)
+
+[node name="Roof" type="Sprite2D" parent="model"]
+position = Vector2(0, -48)
+texture = ExtResource("1_dx0ga")
+region_enabled = true
+region_rect = Rect2(387, 320, 90, 28)

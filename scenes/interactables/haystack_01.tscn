@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bqj5utep2awbj"]
+
+[ext_resource type="PackedScene" uid="uid://mo6dtaevx6t5" path="res://scenes/interactable.tscn" id="1_ylchr"]
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_sgywm"]
+
+[node name="Haystack_01" instance=ExtResource("1_ylchr")]
+
+[node name="model" type="CanvasGroup" parent="." index="1"]
+position = Vector2(0, -17)
+
+[node name="TXFP_haystack" type="Sprite2D" parent="model" index="0"]
+texture = ExtResource("2_sgywm")
+region_enabled = true
+region_rect = Rect2(192, 254, 62, 33)

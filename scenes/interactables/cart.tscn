@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqh716ab20qv6"]
+
+[ext_resource type="PackedScene" uid="uid://mo6dtaevx6t5" path="res://scenes/interactable.tscn" id="1_h0ifi"]
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_d47ee"]
+
+[node name="cart" instance=ExtResource("1_h0ifi")]
+
+[node name="model" type="CanvasGroup" parent="." index="1"]
+position = Vector2(0, -15)
+
+[node name="cart" type="Sprite2D" parent="model" index="0"]
+position = Vector2(0, -5)
+texture = ExtResource("2_d47ee")
+region_enabled = true
+region_rect = Rect2(32, 308, 96, 39)
+
+[node name="wheel" type="Sprite2D" parent="model" index="1"]
+position = Vector2(-22, 4)
+texture = ExtResource("2_d47ee")
+region_enabled = true
+region_rect = Rect2(128, 288, 32, 32)

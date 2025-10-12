@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://x5jrj6i88nb5"]
+
+[ext_resource type="PackedScene" uid="uid://mo6dtaevx6t5" path="res://scenes/interactable.tscn" id="1_ib3ue"]
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_nmjsb"]
+
+[node name="Singpost_02" instance=ExtResource("1_ib3ue")]
+
+[node name="model" type="CanvasGroup" parent="." index="1"]
+
+[node name="TXFP_signpost" type="Sprite2D" parent="model" index="0"]
+position = Vector2(0, -27)
+texture = ExtResource("2_nmjsb")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(416, 11, 31, 53)

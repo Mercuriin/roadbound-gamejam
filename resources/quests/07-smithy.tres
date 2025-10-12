@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="QuestResource" load_steps=3 format=3 uid="uid://do5o5bw8qp23r"]
+
+[ext_resource type="Script" uid="uid://cj37umubtjw5b" path="res://scripts/quest_resource.gd" id="1_i18cb"]
+[ext_resource type="Script" uid="uid://c87oudcf7v61c" path="res://scripts/interactable_resource.gd" id="2_x8x4p"]
+
+[resource]
+script = ExtResource("1_i18cb")
+quest_offer_text = "My hammer’s gone. Old Marta borrowed it… said she needed it for ‘final arrangements’. Been gone a while."
+quest_active_text = "Find Marta, find my hammer. Unless she’s… still using it."
+quest_pending_resolve_text = ""
+quest_fail_text = "No hammer? Then it’s buried with her secrets, I suppose."
+quest_succeed_text = "Ah, here it is! Still rings true… though there’s a dent shaped like a coffin nail."
+weight = 0
+status = 0
+fail_conditions = {
+"interactable_used": ExtResource("2_x8x4p"),
+"quest_finished": ExtResource("1_i18cb")
+}
+unlocks = {
+"interactables": [ExtResource("1_i18cb")],
+"quests": [ExtResource("2_x8x4p")]
+}
+id = ""
+description = "The blacksmith needs a tool back that a villager borrowed – but nothing more."
+cost = {
+"gold": 0,
+"time": 0
+}
+reward = {}
+stats_required = {}
+prerequisites = {
+"reputation": 0
+}
+hidden = false
+persistant = false
+metadata/_custom_type_script = "uid://cj37umubtjw5b"

@@ -1,0 +1,59 @@
+[gd_scene load_steps=2 format=3 uid="uid://bf3hdvu7w0edr"]
+
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="1_fa5s0"]
+
+[node name="Fence_01" type="Node2D"]
+
+[node name="model" type="Node2D" parent="."]
+position = Vector2(0, -16)
+
+[node name="TXVP_fence" type="Sprite2D" parent="model"]
+position = Vector2(-105, -1)
+texture = ExtResource("1_fa5s0")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(312, 95, 10, 33)
+
+[node name="TXVP_fence2" type="Sprite2D" parent="model"]
+position = Vector2(-89, -1)
+texture = ExtResource("1_fa5s0")
+region_enabled = true
+region_rect = Rect2(290, 95, 22, 32)
+
+[node name="TXVP_fence3" type="Sprite2D" parent="model"]
+position = Vector2(-46, -1)
+texture = ExtResource("1_fa5s0")
+region_enabled = true
+region_rect = Rect2(256, 95, 64, 33)
+
+[node name="TXVP_fence4" type="Sprite2D" parent="model"]
+position = Vector2(-6, -1)
+texture = ExtResource("1_fa5s0")
+region_enabled = true
+region_rect = Rect2(264, 95, 17, 33)
+
+[node name="TXVP_fence5" type="Sprite2D" parent="model"]
+position = Vector2(11, -1)
+texture = ExtResource("1_fa5s0")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(264, 95, 17, 33)
+
+[node name="TXVP_fence6" type="Sprite2D" parent="model"]
+position = Vector2(52, -1)
+texture = ExtResource("1_fa5s0")
+region_enabled = true
+region_rect = Rect2(256, 95, 64, 33)
+
+[node name="TXVP_fence7" type="Sprite2D" parent="model"]
+position = Vector2(95, -1)
+texture = ExtResource("1_fa5s0")
+region_enabled = true
+region_rect = Rect2(264, 95, 22, 33)
+
+[node name="TXVP_fence8" type="Sprite2D" parent="model"]
+position = Vector2(111, -1)
+texture = ExtResource("1_fa5s0")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(254, 95, 10, 33)

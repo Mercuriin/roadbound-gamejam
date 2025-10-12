@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://e6kguwggcpv2"]
+
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="1_8rucm"]
+
+[node name="GraveStone_02" type="Node2D"]
+
+[node name="model" type="Node2D" parent="."]
+
+[node name="TXVP_gravestone" type="Sprite2D" parent="model"]
+position = Vector2(0, -13)
+texture = ExtResource("1_8rucm")
+region_enabled = true
+region_rect = Rect2(511, 145, 35, 47)

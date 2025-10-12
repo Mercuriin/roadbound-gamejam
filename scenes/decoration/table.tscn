@@ -1,0 +1,56 @@
+[gd_scene load_steps=2 format=3 uid="uid://bl74kypgekun7"]
+
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="1_qwrpn"]
+
+[node name="Table" type="Node2D"]
+
+[node name="model" type="Node2D" parent="."]
+
+[node name="Table" type="Sprite2D" parent="model"]
+position = Vector2(0, -14)
+texture = ExtResource("1_qwrpn")
+region_enabled = true
+region_rect = Rect2(315, 196, 73, 28)
+
+[node name="Chair1" type="Sprite2D" parent="model"]
+position = Vector2(46, -17)
+texture = ExtResource("1_qwrpn")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(394, 188, 22, 36)
+
+[node name="Chair2" type="Sprite2D" parent="model"]
+position = Vector2(-45, -17)
+texture = ExtResource("1_qwrpn")
+region_enabled = true
+region_rect = Rect2(394, 188, 22, 36)
+
+[node name="Bread" type="Sprite2D" parent="model"]
+position = Vector2(25, -32)
+texture = ExtResource("1_qwrpn")
+region_enabled = true
+region_rect = Rect2(354, 184, 17, 8)
+
+[node name="Mug" type="Sprite2D" parent="model"]
+position = Vector2(20, -33)
+texture = ExtResource("1_qwrpn")
+region_enabled = true
+region_rect = Rect2(341, 183, 10, 9)
+
+[node name="Mug2" type="Sprite2D" parent="model"]
+position = Vector2(-15, -33)
+texture = ExtResource("1_qwrpn")
+region_enabled = true
+region_rect = Rect2(341, 183, 10, 9)
+
+[node name="Bread2" type="Sprite2D" parent="model"]
+position = Vector2(-24, -32)
+texture = ExtResource("1_qwrpn")
+region_enabled = true
+region_rect = Rect2(354, 184, 17, 8)
+
+[node name="Bounty" type="Sprite2D" parent="model"]
+position = Vector2(0, -37)
+texture = ExtResource("1_qwrpn")
+region_enabled = true
+region_rect = Rect2(330, 174, 7, 18)

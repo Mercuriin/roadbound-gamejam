@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://mcoxxcp5pbow"]
+
+[ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="1_1dsa7"]
+
+[node name="GraveStoneFlower_01" type="Node2D"]
+
+[node name="model" type="Node2D" parent="."]
+
+[node name="TXVP_gravestone1" type="Sprite2D" parent="model"]
+position = Vector2(0, -13)
+texture = ExtResource("1_1dsa7")
+region_enabled = true
+region_rect = Rect2(447, 167, 34, 25)
+
+[node name="TXVP_flower" type="Sprite2D" parent="model"]
+position = Vector2(0, -9)
+texture = ExtResource("1_1dsa7")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(743, 171, 19, 10)

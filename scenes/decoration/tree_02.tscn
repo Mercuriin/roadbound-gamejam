@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://cud5fjhw8h3pn"]
+
+[ext_resource type="Texture2D" uid="uid://bhw3xmbq35kv3" path="res://assets/game/tilesets/tileset.png" id="1_3brt1"]
+
+[node name="tree_02" type="Node2D"]
+
+[node name="model" type="Node2D" parent="."]
+
+[node name="MC_tree" type="Sprite2D" parent="model"]
+position = Vector2(0, -57)
+texture = ExtResource("1_3brt1")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(191, 46, 123, 114)
