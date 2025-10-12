@@ -3598,6 +3598,10 @@ energy = 0.0
 [node name="Stars" type="Node2D" parent="SunLayer"]
 position = Vector2(387, 0)
 
+[node name="PropContainer" type="Node2D" parent="."]
+
 [editable path="CutsceneManager"]
+[editable path="UI"]
+[editable path="UI/ButtonPrompt"]
 [editable path="GameTileMap/Background/BackgroundDeco/Laundry"]
 [editable path="Player"]

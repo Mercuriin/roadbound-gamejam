@@ -591,10 +591,13 @@ audio_tracks = Array[AudioStreamWAV]([ExtResource("3_p5qu5"), ExtResource("4_ii7
 [node name="CutsceneManager" parent="." instance=ExtResource("15_uoout")]
 
 [node name="SpawnPosition" parent="CutsceneManager" index="0"]
-position = Vector2(50, 16)
+position = Vector2(50, 0)
+
+[node name="EndTargetPosition" parent="CutsceneManager" index="1"]
+position = Vector2(2760, 0)
 
 [node name="EndLevelRoadsign" parent="CutsceneManager" index="2"]
-position = Vector2(6400, 16)
+position = Vector2(6400, 0)
 
 [node name="Sign" parent="CutsceneManager/EndLevelRoadsign" index="1"]
 visible = false
@@ -605,6 +608,7 @@ position = Vector2(0, -27)
 [node name="UI" parent="." instance=ExtResource("16_7t3ry")]
 
 [node name="GameTileMap" type="Node2D" parent="."]
+position = Vector2(0, -16)
 
 [node name="Background" type="Node2D" parent="GameTileMap"]
 
@@ -3555,7 +3559,7 @@ tile_map_data = PackedByteArray("AAAAAAEAAgAHAAwAAAABAAAAAgAJAAcAAAABAAEAAgAJAAg
 tile_set = SubResource("TileSet_sdn5q")
 
 [node name="Player" parent="." instance=ExtResource("31_ue22y")]
-position = Vector2(0, 8)
+position = Vector2(0, -8)
 
 [node name="Camera2D" parent="Player/LookAhead" index="0"]
 offset = Vector2(0, -80)
@@ -3568,11 +3572,11 @@ visible = false
 position = Vector2(-336, 17)
 
 [node name="Background_Forest_Back_Parallax" parent="." instance=ExtResource("33_n2ev0")]
-position = Vector2(-309, -32)
+position = Vector2(-309, -48)
 
 [node name="SunLayer" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0, 1)
-scroll_offset = Vector2(0, 2)
+scroll_offset = Vector2(0, -14)
 
 [node name="TwilightLight" type="PointLight2D" parent="SunLayer"]
 position = Vector2(320, -218)
@@ -3602,6 +3606,9 @@ energy = 0.0
 
 [node name="Stars" type="Node2D" parent="SunLayer"]
 position = Vector2(387, 0)
+
+[node name="PropContainer" type="Node2D" parent="."]
+z_index = -1
 
 [editable path="CutsceneManager"]
 [editable path="GameTileMap/Background/BackgroundDeco/Laundry"]

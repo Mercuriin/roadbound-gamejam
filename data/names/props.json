@@ -1,0 +1,17 @@
+{
+	"Grass": {
+		"path": "res://scenes/decoration/grass.tscn"
+	},
+	"Shrub": {
+		"path": "res://scenes/decoration/shrub.tscn"
+	},
+	"Rock": {
+		"path": "res://scenes/decoration/rock.tscn"
+	},
+	"Fence": {
+		"path": "res://scenes/decoration/fence.tscn"
+	},
+	"Lantern": {
+		"path": "res://scenes/decoration/lantern.tscn"
+	}
+}

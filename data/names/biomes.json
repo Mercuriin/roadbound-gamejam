@@ -1,20 +1,23 @@
 {
 	"biomes": [
-		{"name": "Forest", "climate": "temperate", "vegetation": "dense"},
-		{"name": "Plains", "climate": "temperate", "vegetation": "sparse"},
-		{"name": "Hills", "climate": "temperate", "vegetation": "moderate"},
-		{"name": "Mountains", "climate": "cold", "vegetation": "sparse"},
-		{"name": "Desert", "climate": "arid", "vegetation": "minimal"},
-		{"name": "Tundra", "climate": "cold", "vegetation": "sparse"},
-		{"name": "Swamp", "climate": "wetland", "vegetation": "dense"},
-		{"name": "Riverlands", "climate": "temperate", "vegetation": "moderate"},
-		{"name": "Coastal", "climate": "temperate", "vegetation": "moderate"},
-		{"name": "Canyon", "climate": "arid", "vegetation": "sparse"},
-		{"name": "Valley", "climate": "temperate", "vegetation": "moderate"},
-		{"name": "Glade", "climate": "temperate", "vegetation": "moderate"},
-		{"name": "Jungle", "climate": "tropical", "vegetation": "dense"},
-		{"name": "Cliffside", "climate": "arid", "vegetation": "minimal"},
-		{"name": "Arctic", "climate": "cold", "vegetation": "minimal"}
+		{"name": "forest", "climate": "temperate", "vegetation": "dense"},
+		{"name": "plains", "climate": "temperate", "vegetation": "sparse"}
 	],
-	"sizes": ["s", "m", "l"]
+	"sizes": ["s"],
+	"unused": [
+		{"name": "mountains", "climate": "cold", "vegetation": "sparse"},
+		{"name": "hills", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "canyon", "climate": "arid", "vegetation": "sparse"},
+		{"name": "jungle", "climate": "tropical", "vegetation": "dense"},
+		{"name": "tundra", "climate": "cold", "vegetation": "sparse"},
+		{"name": "swamp", "climate": "wetland", "vegetation": "dense"},
+		{"name": "riverlands", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "coastal", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "valley", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "glade", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "cliffside", "climate": "arid", "vegetation": "minimal"},
+		{"name": "arctic", "climate": "cold", "vegetation": "minimal"},
+		{"name": "desert", "climate": "arid", "vegetation": "minimal"}
+	],
+	"unused_sizes": ["m", "l"]
 }

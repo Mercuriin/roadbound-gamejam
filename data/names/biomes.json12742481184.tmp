@@ -1,0 +1,20 @@
+{
+	"biomes": [
+		{"name": "forest", "climate": "temperate", "vegetation": "dense"},
+		{"name": "plains", "climate": "temperate", "vegetation": "sparse"},
+		{"name": "hills", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "mountains", "climate": "cold", "vegetation": "sparse"},
+		{"name": "desert", "climate": "arid", "vegetation": "minimal"},
+		{"name": "tundra", "climate": "cold", "vegetation": "sparse"},
+		{"name": "swamp", "climate": "wetland", "vegetation": "dense"},
+		{"name": "riverlands", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "coastal", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "canyon", "climate": "arid", "vegetation": "sparse"},
+		{"name": "valley", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "glade", "climate": "temperate", "vegetation": "moderate"},
+		{"name": "jungle", "climate": "tropical", "vegetation": "dense"},
+		{"name": "cliffside", "climate": "arid", "vegetation": "minimal"},
+		{"name": "arctic", "climate": "cold", "vegetation": "minimal"}
+	],
+	"sizes": ["s", "m", "l"]
+}

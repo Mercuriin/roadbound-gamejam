@@ -11,9 +11,13 @@ var current_run : int = 1
 var current_location : int = 0
 var current_day : int = 1
 var save_data = {}
+var current_scene_data : Dictionary
 var biome_data = FileAccess.open("res://data/names/biomes.json", FileAccess.READ)
 
 func _ready() -> void:
+	print('scene: ', get_tree().root.get_child(3).name)
+	if(get_tree().root.name):
+		pass
 	new_game('test', 'test')
 	call_deferred("_start_game")
 
@@ -36,7 +40,8 @@ func save_game(data: Dictionary):
 	if file:
 		file.store_var(data)
 		file.close()
-		print('file saved')
+		Debug.log('file saved', self)
+		#print('file saved')
 
 func load_game() -> Dictionary:
 	if not FileAccess.file_exists(save_path):
@@ -121,9 +126,10 @@ func generate_towns(num_towns := 10) -> Array:
 	#return interactables
 func _start_game():
 	var new = load("res://scenes/biomes/plains/plains_s.tscn")
-	var new_instance = new.instantiate()
+	#var new_instance = new.instantiate()
 	var new_data = locations[current_location]
-	new_instance.load_level({"name": new_data.name, "biome": new_data.biome, "scene_size": new_data.size})
+	current_scene_data = {"name": new_data.name, "biome": new_data.biome, "scene_size": new_data.size}
+	#new_instance.load_level({"name": new_data.name, "biome": new_data.biome, "scene_size": new_data.size})
 	get_tree().change_scene_to_packed(new)
 
 func load_next_scene():

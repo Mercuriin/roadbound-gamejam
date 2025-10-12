@@ -11,7 +11,9 @@ class_name SceneManager
 @onready var end_target_position: Node2D = $CutsceneManager/EndTargetPosition
 @onready var sun: Sun = $SunLayer/Sun
 @onready var player: CharacterBody2D = $Player
+@onready var prop_container: Node2D = $PropContainer
 
+var rule_path = "res://data/names/biome_rules_%s.json"
 var game_started = false
 var current_day: int = 1
 var time_left: int = 24
@@ -21,10 +23,12 @@ var cutscene_active: bool = false
 var game_ready: bool = false
 var label_tween: Tween = null
 var current_time: float = 6.0
-var spawn_rules
+var spawn_rules := {}
 var spawn_grid := []
-var props := {}
+var props : Dictionary
 var tile_size := 16
+
+var region_details: Array
 
 var data := {
 	"name": null,
@@ -50,14 +54,15 @@ func _ready():
 		if camera:
 			camera.limit_left = (spawn_position.global_position.x + player.global_position.x) / 2
 			camera.limit_right = (end_target_position.global_position.x + end_level_roadsign.global_position.x) / 2
-	for interactable in get_tree().get_nodes_in_group("interactables"):
-		connect_to_interactable(interactable)
 	cutscene_manager.connect("cutscene_ended", _on_cutscene_ended)
 	end_level_roadsign.connect("player_entered", _on_entered_interactable)
 	end_level_roadsign.connect("player_exited", _on_exited_interactable)
 	end_level_roadsign.connect("end_level", _end_level)
 	var load_timer = get_tree().create_timer(1)
 	load_timer.connect("timeout", _start_game)
+	load_level(GameManager.current_scene_data)
+	for interactable in get_tree().get_nodes_in_group("interactables"):
+		connect_to_interactable(interactable)
 
 func connect_to_interactable(interactable: Interactable):
 	if not interactable.is_connected("player_entered", _on_entered_interactable):
@@ -137,47 +142,88 @@ func _input(event: InputEvent) -> void:
 
 func load_level(scene_data: Dictionary):
 	data = scene_data
-	#data.name = scene_data.get("name")
-	#data.biome = scene_data.get("biome")
-	#data.scene_size = scene_data.get("scene_size")
-	#data.save_data = scene_data.get("save_data")
-	if FileAccess.file_exists("res://data/names/biome_rules_plains.json"):
-		#var spawn_rules_file = FileAccess.open("res://data/names/biome_rules_plains.json", FileAccess.READ)
-		spawn_rules = JSON.parse_string(FileAccess.get_file_as_string("res://data/names/biome_rules_plains.json"))
+	spawn_rules = JSON.parse_string(FileAccess.get_file_as_string(rule_path % data.biome))
 	RngManager.setup_scene_rng(data.name)
-	spawn_grid.resize(spawn_rules.scene_size.get(data.scene_size).width / tile_size)
-	print(spawn_grid.size())
+	setup_areas(data.scene_size)
+	
+	for i in range(int(spawn_rules.scene_size.get(data.scene_size).width / tile_size)):
+		spawn_grid.append({})
+
 	populate()
 	load_data(data.get("save_data"))
 
-func populate():
-	var min_assets = spawn_rules.scene_size.get(data.scene_size).asset_count.min
-	var max_assets = spawn_rules.scene_size.get(data.scene_size).asset_count.max
-	print("asset count range is: %d - %d" % [min_assets, max_assets])
-	var asset_count = RngManager.prop_rng.randi_range(min_assets, max_assets)
-	print("actual asset count is: %d" % asset_count)
-	for i in range(100):
-		var prop = generate_prop()
-		var tile = int(prop.posX / 16)
-		if spawn_grid[tile]:
-			print('Collision')
-		else:
-			spawn_grid[tile] = prop
-		print(spawn_grid[tile])
-		props.get_or_add(prop.id, {"posX": prop.posX, "type": prop.prop_type})
-	print(JSON.stringify(props, "\t"))
+func setup_areas(scene_size):
+	var scene_size_details = spawn_rules.scene_size.get(scene_size)
+	var scene_layout: Array = scene_size_details.layout
+	var current_start_coord = 0
+	
+	for region_idx in scene_layout.size():
+		var region_name = scene_layout[region_idx].name
+		var region_width = scene_layout[region_idx].fraction * scene_size_details.width
+		var start_coord = current_start_coord
+		var end_coord = current_start_coord + region_width
+		current_start_coord = end_coord
+		
+		region_details.append(
+		{
+			'name' : region_name,
+			'width': region_width,
+			'start': start_coord,
+			'end': end_coord
+		})
+	Debug.log(JSON.stringify(region_details, '\t', false), self)
 
-func load_data(save_data):
-	if save_data == null:
-		print("no savedata existing")
+func populate():
+	var scene_size_configs = spawn_rules.scene_size.get(data.scene_size)
+	#var min_assets = scene_size_configs.asset_count.min
+	#var max_assets = scene_size_configs.asset_count.max
+	#var asset_count = RngManager.prop_rng.randi_range(min_assets, max_assets)
+	#Debug.log("actual asset count is: %d" % asset_count, self)
+	
+	#select region
+	for region in region_details:
+		var region_spawn_rules = spawn_rules.region.get(region.name)
+		var base_asset_count = RngManager.prop_rng.randi_range(
+			scene_size_configs.assets_per_region_base.min, 
+			scene_size_configs.assets_per_region_base.max
+		)
+		var spawn_count = int(base_asset_count * region_spawn_rules.prop_density)
+		Debug.log("spawn count for region %s: %d" %[region.name, spawn_count], self)
+		for i in range(spawn_count):
+			var prop = generate_prop(region.start, region.end)
+			var tile = int(prop.posX / 16)
+			if spawn_grid[tile].is_empty():
+				spawn_grid[tile].get_or_add(prop.posX, prop)
+				props.get_or_add(prop.id, {"posX": prop.posX, "type": prop.prop_type})
+			else:
+				# TODO: handle collision
+				Debug.log('Collision at tile %d' % tile, self)
+			#props.get_or_add(prop.id, {"posX": prop.posX, "type": prop.prop_type})
+	Debug.log('final prop count placed: %d' % props.keys().size(), self)
+	#Debug.log(JSON.stringify(props, "\t", false), self)
+	spawn_props(props)
+
+func spawn_props(props : Dictionary):
+	for prop in props.keys():
+		# dynamic loading disabled for now, due to not all assets being implemented yet
+		# var asset = load(prop.type) 
+		var asset : PackedScene = load("res://scenes/pine.tscn")
+		var instance : Node2D = asset.instantiate()
+		instance.global_position.x = props[prop].posX
+		prop_container.add_child(instance)
+		# instantiate here?
+
+func load_data(saved_data):
+	if saved_data == null:
+		Debug.log("no savedata existing", self)
 		return
 
-func save_data(save_data):
+func save_data(data_to_save):
 	pass
 
-func generate_prop() -> Dictionary:
+func generate_prop(pos_x_min, pos_x_max) -> Dictionary:
 	var id = str(RngManager.prop_rng.randi()).pad_zeros(10)
-	var posX = RngManager.prop_rng.randf() * 16000 # data.scene_size
+	var posX = RngManager.prop_rng.randf_range(pos_x_min, pos_x_max)# * spawn_rules.scene_size.get(data.scene_size).width
 	var prop_type = generate_prop_type()
 	
 	var prop_data = {
@@ -189,7 +235,7 @@ func generate_prop() -> Dictionary:
 
 func generate_prop_type():
 	var prop_type = ""
-	var types = spawn_rules.outskirts_far.deco.flora as Array
+	var types = spawn_rules.region.outskirts_far.natural.deco as Array
 	var total_probability = 0.0
 	for type in types:
 		total_probability += type.probability

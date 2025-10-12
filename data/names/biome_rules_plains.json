@@ -1,143 +1,157 @@
 {
 	"climate": "temperate",
 	"vegetation": "moderate",
-	"outskirts_far": {
-		"vegetation_density": 0.8,
-		"building_density": 0.1,
-		"npc_density": 0.2,
-		"deco": {
-			"flora": [
-				{"type" : "Grass", "probability" : 20, "category": "flora", "asset_path" : "res://scenes/decoration/grass.tscn"},
-				{"type" : "Shrub", "probability" : 4, "category": "flora", "asset_path" : "res://scenes/decoration/shrub.tscn"}
-			],
-			"natural": [
-				{"type" : "Rock", "probability" : 3, "asset_path" : "res://scenes/decoration/rock.tscn"}
-			],
-			"artificial": [],
-			"structure": [
-				{"type" : "Hut", "probability" : 1, "asset_path" : "res://scenes/hut.tscn"}
+	"region" : {
+		"outskirts_far": {
+			"vegetation_density": 0.8,
+			"building_density": 0.1,
+			"npc_density": 0.2,
+			"spawn_weights_purpose": {
+				"interactable" : 30,
+				"deco": 65,
+				"npc": 5
+			},
+			"spawn_weights_type": {
+				"natural": 50,
+				"artificial": 50
+			},
+			"natural": {
+				"deco": [
+					{"type" : "Grass", "probability" : 20, "category": "flora", "asset_path" : "res://scenes/decoration/grass.tscn"},
+					{"type" : "Shrub", "probability" : 4, "category": "flora", "asset_path" : "res://scenes/decoration/shrub.tscn"},
+					{"type" : "Rock", "probability" : 3, "asset_path" : "res://scenes/decoration/rock.tscn"}
+				],
+				"interactable": [
+					{"type" : "Hut", "probability" : 1, "asset_path" : "res://scenes/hut.tscn"}
+				]
+			},
+			"artificial": {
+				"deco": [
+					{"type" : "Tree", "probability" : 5, "asset_path" : "res://scenes/interactables/pine.tscn"},
+					{"type" : "BerryShrub", "probability" : 5, "category": "flora", "asset_path" : "res://scenes/interactables/berry_shrub.tscn"},
+					{"type" : "Herbs", "probability" : 5, "category": "flora", "asset_path" : "res://scenes/interactables/herbs.tscn"},
+					{"type" : "Rock", "category": "flora",  "probability" : 5, "asset_path" : "res://scenes/interactables/rock.tscn"}
+				],
+				"interactable": []
+			},
+			"npc": [
+				{"type" : "Ranger", "probability" : 5, "asset_path" : "res://scenes/npcs/ranger.tscn"},
+				{"type" : "Lumberjack", "probability" : 5, "asset_path" : "res://scenes/npcs/ranger.tscn"},
+				{"type" : "Lost", "probability" : 0.1, "asset_path" : "res://scenes/npcs/Lost.tscn"}
 			]
 		},
-		"interactable": {
-			"flora": [
-				{"type" : "Tree", "probability" : 5, "asset_path" : "res://scenes/interactables/pine.tscn"},
-				{"type" : "BerryShrub", "probability" : 5, "category": "flora", "asset_path" : "res://scenes/interactables/berry_shrub.tscn"},
-				{"type" : "Herbs", "probability" : 5, "category": "flora", "asset_path" : "res://scenes/interactables/herbs.tscn"}
-			],
-			"natural": [
-				{"type" : "Rock", "category": "flora",  "probability" : 5, "asset_path" : "res://scenes/interactables/rock.tscn"}
-			],
-			"artificial": [],
-			"structure": []
-		},
-		"npc": [
-			{"type" : "Ranger", "probability" : 5, "asset_path" : "res://scenes/npcs/ranger.tscn"},
-			{"type" : "Lumberjack", "probability" : 5, "asset_path" : "res://scenes/npcs/ranger.tscn"},
-			{"type" : "Lost", "probability" : 0.1, "asset_path" : "res://scenes/npcs/Lost.tscn"}
-		]
-	},
-	"outskirts_mid": {
-		"vegetation_density": 0.6,
-		"building_density": 0.2,
-		"npc_density": 0.3,
-		"deco": {
-			"flora": [
-				{"type" : "Grass", "probability" : 20, "category": "flora", "asset_path" : "res://scenes/decoration/grass.tscn"},
-				{"type" : "Shrub", "probability" : 4, "category": "flora", "asset_path" : "res://scenes/decoration/shrub.tscn"}
-			],
-			"natural": [
-				{"type" : "Rock", "probability" : 3, "asset_path" : "res://scenes/decoration/rock.tscn"}
-			],
-			"artificial": [],
-			"structure": [
-				{"type" : "Hut", "probability" : 1, "asset_path" : "res://scenes/hut.tscn"}
+		"outskirts_mid": {
+			"vegetation_density": 0.6,
+			"building_density": 0.2,
+			"npc_density": 0.3,
+			"spawn_weights_purpose": {
+				"interactable" : 30,
+				"deco": 65,
+				"npc": 5
+			},
+			"spawn_weights_type": {
+				"natural": 50,
+				"artificial": 50
+			},
+			"natural": {	
+				"deco": [
+					{"type" : "Grass", "probability" : 20, "category": "flora", "asset_path" : "res://scenes/decoration/grass.tscn"},
+					{"type" : "Shrub", "probability" : 4, "category": "flora", "asset_path" : "res://scenes/decoration/shrub.tscn"},
+					{"type" : "Rock", "probability" : 3, "asset_path" : "res://scenes/decoration/rock.tscn"}
+				],
+				"interactable": [
+					{"type" : "Hut", "probability" : 1, "asset_path" : "res://scenes/hut.tscn"}
+				]
+			},
+			"artificial": {
+				"deco": [
+					
+				],
+				"interactable": [
+					{"type" : "Tree", "probability" : 5, "asset_path" : "res://scenes/interactables/pine.tscn"},
+					{"type" : "BerryShrub", "probability" : 5, "category": "flora", "asset_path" : "res://scenes/interactables/berry_shrub.tscn"},
+					{"type" : "Herbs", "probability" : 5, "category": "flora", "asset_path" : "res://scenes/interactables/herbs.tscn"},
+					{"type" : "Rock", "category": "flora",  "probability" : 5, "asset_path" : "res://scenes/interactables/rock.tscn"}
+				]
+			},
+			"npc": [
+				{"type" : "Ranger", "probability" : 5, "asset_path" : "res://scenes/npcs/ranger.tscn"},
+				{"type" : "Lumberjack", "probability" : 5, "asset_path" : "res://scenes/npcs/ranger.tscn"}
 			]
 		},
-		"interactable": {
-			"flora": [
-				{"type" : "Tree", "probability" : 5, "asset_path" : "res://scenes/interactables/pine.tscn"},
-				{"type" : "BerryShrub", "probability" : 5, "category": "flora", "asset_path" : "res://scenes/interactables/berry_shrub.tscn"},
-				{"type" : "Herbs", "probability" : 5, "category": "flora", "asset_path" : "res://scenes/interactables/herbs.tscn"}
-			],
-			"natural": [
-				{"type" : "Rock", "category": "flora",  "probability" : 5, "asset_path" : "res://scenes/interactables/rock.tscn"}
-			],
-			"artificial": [],
-			"structure": []
-		},
-		"npc": [
-			{"type" : "Ranger", "probability" : 5, "asset_path" : "res://scenes/npcs/ranger.tscn"},
-			{"type" : "Lumberjack", "probability" : 5, "asset_path" : "res://scenes/npcs/ranger.tscn"}
-		]
-	},
-	"outskirts_close": {
-		"vegetation_density": 0.4,
-		"building_density": 0.4,
-		"npc_density": 0.5,
-		"deco": {
-			"flora": [
-				{"type" : "Grass", "probability" : 20, "category": "flora", "asset_path" : "res://scenes/decoration/grass.tscn"},
-				{"type" : "Shrub", "probability" : 4, "category": "flora", "asset_path" : "res://scenes/decoration/shrub.tscn"}
-			],
-			"natural": [
-				{"type" : "Rock", "probability" : 3, "asset_path" : "res://scenes/decoration/rock.tscn"}
-			],
-			"artificial": [
-				{"type" : "Fence", "probability" : 1, "asset_path" : "res://scenes/decoration/fence.tscn"},
-				{"type" : "Lantern", "probability" : 1, "asset_path" : "res://scenes/decoration/lantern.tscn"}
-			],
-			"structure": [
-				{"type" : "Hut", "probability" : 1, "asset_path" : "res://scenes/hut.tscn"},
-				{"type" : "Farm", "probability" : 0.1, "asset_path" : "res://scenes/decoration/farm.tscn"}
+		"outskirts_close": {
+			"vegetation_density": 0.4,
+			"building_density": 0.4,
+			"npc_density": 0.5,
+			"spawn_weights_purpose": {
+				"interactable" : 30,
+				"deco": 65,
+				"npc": 5
+			},
+			"spawn_weights_type": {
+				"natural": 50,
+				"artificial": 50
+			},
+			"natural": {
+				"deco": [
+					{"type" : "Grass", "probability" : 20, "category": "flora", "asset_path" : "res://scenes/decoration/grass.tscn"},
+					{"type" : "Shrub", "probability" : 4, "category": "flora", "asset_path" : "res://scenes/decoration/shrub.tscn"},
+					{"type" : "Hut", "probability" : 1, "asset_path" : "res://scenes/hut.tscn"},
+					{"type" : "Farm", "probability" : 0.1, "asset_path" : "res://scenes/decoration/farm.tscn"}
+				],
+				"interactable": [
+					{"type" : "Rock", "probability" : 3, "asset_path" : "res://scenes/decoration/rock.tscn"},
+					{"type" : "Tree", "probability" : 5, "asset_path" : "res://scenes/interactables/pine.tscn"},
+					{"type" : "BerryShrub", "probability" : 5, "category": "flora", "asset_path" : "res://scenes/interactables/berry_shrub.tscn"}
+				]
+			},
+			"artificial": {
+				"deco": [
+					{"type" : "Fence", "probability" : 1, "asset_path" : "res://scenes/decoration/fence.tscn"},
+					{"type" : "Lantern", "probability" : 1, "asset_path" : "res://scenes/decoration/lantern.tscn"}
+				],
+				"interactable": [
+					{"type" : "Rock", "category": "flora",  "probability" : 5, "asset_path" : "res://scenes/interactables/rock.tscn"} 
+				]
+			},
+			"npc": [
+				{"type" : "Ranger", "probability" : 5, "asset_path" : "res://scenes/npcs/ranger.tscn"},
+				{"type" : "Lumberjack", "probability" : 5, "asset_path" : "res://scenes/npcs/lumberjack.tscn"}
 			]
 		},
-		"interactable": {
-			"flora": [
-				{"type" : "Tree", "probability" : 5, "asset_path" : "res://scenes/interactables/pine.tscn"},
-				{"type" : "BerryShrub", "probability" : 5, "category": "flora", "asset_path" : "res://scenes/interactables/berry_shrub.tscn"}
-			],
-			"natural": [
-				{"type" : "Rock", "category": "flora",  "probability" : 5, "asset_path" : "res://scenes/interactables/rock.tscn"} 
-			],
-			"artificial": [
-				
-			],
-			"structure": [
-				
+		"settlement": {
+			"vegetation_density": 0.1,
+			"building_density": 0.9,
+			"npc_density": 0.8,
+			"spawn_weights_purpose": {
+				"interactable" : 30,
+				"deco": 65,
+				"npc": 5
+			},
+			"spawn_weights_type": {
+				"natural": 50,
+				"artificial": 50
+			},
+			"natural": {
+				"deco":[],
+				"interactable":[]
+			},
+			"artificial": {
+				"deco":[
+					{"type" : "House", "probability" : 0.1, "asset_path" : "res://scenes/npcs/house.tscn"}, 
+					{"type" : "Hut", "probability" : 5, "asset_path" : "res://scenes/hut.tscn"}
+				],
+				"interactable":[
+					{"type" : "Shop", "probability" : 0.1, "asset_path" : "res://scenes/npcs/shop.tscn"}, 
+					{"type" : "Noticeboard", "probability" : 1, "max_instances": 1, "asset_path" : "res://scenes/npcs/noticeboard.tscn"},
+					{"type" : "Clothing_Rack", "probability" : 1, "asset_path" : "res://scenes/npcs/clothing_rack.tscn"}
+				]
+			},
+			"npc": [
+				{"type" : "Blacksmith", "probability" : 0.1, "asset_path" : "res://scenes/npcs/blacksmith.tscn"},
+				{"type" : "Guard", "probability" : 0.1, "asset_path" : "res://scenes/npcs/guard.tscn"}
 			]
-		},
-		"npc": [
-			{"type" : "Ranger", "probability" : 5, "asset_path" : "res://scenes/npcs/ranger.tscn"},
-			{"type" : "Lumberjack", "probability" : 5, "asset_path" : "res://scenes/npcs/lumberjack.tscn"}
-		]
-	},
-	"settlement": {
-		"vegetation_density": 0.1,
-		"building_density": 0.9,
-		"npc_density": 0.8,
-		"interactable": {
-			"flora":[],
-			"natural":[],
-			"artificial":[],
-			"structure":[
-				{"type" : "Shop", "probability" : 0.1, "asset_path" : "res://scenes/npcs/shop.tscn"}, 
-				{"type" : "Noticeboard", "probability" : 1, "max_instances": 1, "asset_path" : "res://scenes/npcs/noticeboard.tscn"},
-				{"type" : "Clothing_Rack", "probability" : 1, "asset_path" : "res://scenes/npcs/clothing_rack.tscn"}
-			]
-		},
-		"deco": {
-			"flora":[],
-			"natural":[],
-			"artificial":[],
-			"structure":[
-				{"type" : "House", "probability" : 0.1, "asset_path" : "res://scenes/npcs/house.tscn"}, 
-				{"type" : "Hut", "probability" : 5, "asset_path" : "res://scenes/hut.tscn"}
-			]
-		},
-		"npc": [
-			{"type" : "Blacksmith", "probability" : 0.1, "asset_path" : "res://scenes/npcs/blacksmith.tscn"},
-			{"type" : "Guard", "probability" : 0.1, "asset_path" : "res://scenes/npcs/guard.tscn"}
-		]
+		}
 	},
 	"scene_size" : {
 		"s": {
@@ -146,10 +160,14 @@
 				"min": 100,
 				"max": 150
 			},
-			"outskirts_far": 0.2,
-			"outskirts_mid": 0.1,
-			"outskirts_close": 0.3,
-			"settlement": 0.4
+			"layout" : {
+				"outskirts_far": 0.2,
+				"outskirts_mid": 0.05,
+				"outskirts_close_start": 0.2,
+				"settlement": 0.3,
+				"outskirts_close_end": 0.2,
+				"outskirts_mid_end":0.05
+			}
 		},
 		"m" : {
 			"width" : 10000,
@@ -157,10 +175,14 @@
 				"min": 150,
 				"max": 300
 			},
-			"outskirts_far": 0.2,
-			"outskirts_mid": 0.1,
-			"outskirts_close": 0.2,
-			"settlement": 0.5
+			"layout" : {
+				"outskirts_far": 0.2,
+				"outskirts_mid": 0.05,
+				"outskirts_close_start": 0.15,
+				"settlement": 0.4,
+				"outskirts_close_end": 0.15,
+				"outskirts_mid_end":0.05
+			}
 		},
 		"l" : {
 			"width" : 16000,
@@ -168,10 +190,14 @@
 				"min": 250,
 				"max": 400
 			},
-			"outskirts_far": 0.1,
-			"outskirts_mid": 0.1,
-			"outskirts_close": 0.2,
-			"settlement": 0.6
+			"layout" : {
+				"outskirts_far": 0.1,
+				"outskirts_mid": 0.05,
+				"outskirts_close_start": 0.1,
+				"settlement": 0.6,
+				"outskirts_close_end": 0.1,
+				"outskirts_mid_end":0.05
+			}
 		}
 	}
 }
