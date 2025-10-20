@@ -127,7 +127,8 @@
 					{"type" : "Tree", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/tree_02.tscn"},
 					{"type" : "Wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_01.tscn"},
 					{"type" : "Wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_02.tscn"},
-					{"type" : "Wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_03.tscn"}
+					{"type" : "Wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_03.tscn"},
+					{"type" : "Pumpkin", "size": 8, "probability" : 3, "path" : "res://scenes/interactables/pumpkin.tscn"}
 					
 				],
 				"interactable": [
@@ -251,14 +252,14 @@
 				"min": 80,
 				"max": 120
 			},
-			"layout": {
-				"outskirts_far": 0.1,
-				"outskirts_mid": 0.05,
-				"outskirts_close_start": 0.1,
-				"settlement": 0.6,
-				"outskirts_close_end": 0.1,
-				"outskirts_mid_end": 0.05
-			}
+			"layout": [
+				{ "name": "outskirts_far", "fraction": 0.1, "asset_density": 1.5 },
+				{ "name": "outskirts_mid", "fraction": 0.05, "asset_density": 1.2 },
+				{ "name": "outskirts_close", "fraction": 0.1, "asset_density": 1.0 },
+				{ "name": "settlement", "fraction": 0.6, "asset_density": 0.6 },
+				{ "name": "outskirts_close", "fraction": 0.1, "asset_density": 1.0 },
+				{ "name": "outskirts_mid", "fraction": 0.05, "asset_density": 1.2 }
+			]
 		}
 	}
 }

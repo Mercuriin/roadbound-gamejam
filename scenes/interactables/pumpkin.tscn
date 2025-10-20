@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://blkfr4g3pdhrh"]
+
+[ext_resource type="Texture2D" uid="uid://bsrkdyv7bywj4" path="res://assets/forest/pumpkin_1.png" id="1_ly4m7"]
+[ext_resource type="Texture2D" uid="uid://d33813ycnwqb4" path="res://assets/forest/pumpkin_vine_1.png" id="2_dvc0p"]
+[ext_resource type="Texture2D" uid="uid://7jhuwca3862b" path="res://assets/forest/pumpkin_vine_2.png" id="3_8jb76"]
+
+[node name="Pumpkin" type="Node2D"]
+
+[node name="Model" type="Node2D" parent="."]
+position = Vector2(0, -12)
+
+[node name="Sprite2D" type="Sprite2D" parent="Model"]
+texture = ExtResource("1_ly4m7")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Model"]
+position = Vector2(-15, 0)
+texture = ExtResource("2_dvc0p")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Model"]
+position = Vector2(14, 0)
+texture = ExtResource("3_8jb76")
