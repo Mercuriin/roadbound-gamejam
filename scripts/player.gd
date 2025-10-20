@@ -25,7 +25,7 @@ var input_enabled : bool
 signal interacted
 signal interaction_progressed(delta: float)
 signal interaction_stopped()
-
+signal saved
 
 func _ready():
 	add_to_group("player")

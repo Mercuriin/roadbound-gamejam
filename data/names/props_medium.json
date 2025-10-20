@@ -1,0 +1,51 @@
+{
+	"deco": {
+		"rock": {
+			"path": "rock.tscn",
+			"size": 4,
+			"layer": "deco"
+		},
+		"fence": {
+			"path": "fence_01.tscn",
+			"size": 16,
+			"layer": "decoration",
+			"variants": "fence_shabby_01"
+		},
+		"lantern": {
+			"path": "lantern_left.tscn",
+			"size": 4,
+			"layer": "interactable",
+			"variants": ["lantern_right"]
+		},
+		"pine": {
+			"path": "pine_mid.tscn",
+			"size": 4,
+			"layer": "interactable",
+			"variants": ["pine_small", "pine_tall"]
+		},
+		"market_stand": {
+			"path": "market_stand_01.tscn",
+			"size": 32,
+			"layer": "interactable",
+			"variants": ["market_stand_02"]
+		},
+		"table": {
+			"path": "table.tscn",
+			"size": 32,
+			"layer": "deco",
+		},
+	},
+	"interactable": {
+		"wheat": {
+			"path": "wheat_01.tscn",
+			"size": 4,
+			"layer": "interactable",
+			"variants": ["wheat_02", "wheat_03", "wheat_04"]
+		},
+		"well": {
+			"path": "town_well.tscn",
+			"size": 12,
+			"layer": "interactable"
+		},
+	}
+}

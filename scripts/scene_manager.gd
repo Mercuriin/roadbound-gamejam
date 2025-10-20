@@ -14,6 +14,7 @@ class_name SceneManager
 @onready var prop_container: Node2D = $PropContainer
 
 var rule_path = "res://data/names/biome_rules_%s.json"
+var props_path = "res://data/names/props.json"
 var game_started = false
 var current_day: int = 1
 var time_left: int = 24
@@ -40,6 +41,7 @@ var data := {
 var scene_save_data := {}
 
 signal saving(save_data: Dictionary)
+signal end_level()
 
 func _ready():
 	await get_tree().process_frame
@@ -63,6 +65,13 @@ func _ready():
 	load_level(GameManager.current_scene_data)
 	for interactable in get_tree().get_nodes_in_group("interactables"):
 		connect_to_interactable(interactable)
+	for prop in get_tree().get_nodes_in_group("savables"):
+		connect_to_savable(prop)
+
+func connect_to_savable(savable: Node2D):
+	if not savable.is_connected("saved", _on_prop_saved):
+		savable.connect("saved", _on_prop_saved)
+	pass
 
 func connect_to_interactable(interactable: Interactable):
 	if not interactable.is_connected("player_entered", _on_entered_interactable):
@@ -73,7 +82,6 @@ func connect_to_interactable(interactable: Interactable):
 		pass
 	if not interactable.resource.is_connected("interacted", _on_interacted):
 		interactable.resource.connect("interacted", _on_interacted)
-		
 
 func _on_entered_interactable(interactable):
 	print('entered')
@@ -98,6 +106,10 @@ func _on_interacted(interactable: InteractableResource):
 	var added_time = interactable.cost.get('time')
 	sun.move_by_hours(added_time)
 	current_time = current_time + added_time
+	pass
+
+func _on_prop_saved(name, state):
+	print('changed state of %s to %s' % [name, state])
 	pass
 
 func _on_cutscene_ended():
@@ -128,6 +140,7 @@ func _fade_to_black():
 	color_tween.tween_property(black_fade, "modulate:a", 1.0, 3)
 	color_tween.tween_property(end_note, "modulate:a", 1.0, 3)
 	cutscene_manager.disconnect("cutscene_ended", _fade_to_black)
+	end_level.emit()
 
 func _input(event: InputEvent) -> void:
 	if !game_ready: return
@@ -190,28 +203,41 @@ func populate():
 		var spawn_count = int(base_asset_count * region_spawn_rules.prop_density)
 		Debug.log("spawn count for region %s: %d" %[region.name, spawn_count], self)
 		for i in range(spawn_count):
-			var prop = generate_prop(region.start, region.end)
+			var prop = generate_prop(region)
 			var tile = int(prop.posX / 16)
 			if spawn_grid[tile].is_empty():
 				spawn_grid[tile].get_or_add(prop.posX, prop)
 				props.get_or_add(prop.id, {"posX": prop.posX, "type": prop.prop_type})
 			else:
 				# TODO: handle collision
-				Debug.log('Collision at tile %d' % tile, self)
+				if not check_collision(prop, spawn_grid[tile]):
+					spawn_grid[tile].get_or_add(prop.posX, prop)
+					props.get_or_add(prop.id, {"posX": prop.posX, "type": prop.prop_type})
+				else:
+					Debug.log('Collision at tile %d' % tile, self)
 			#props.get_or_add(prop.id, {"posX": prop.posX, "type": prop.prop_type})
 	Debug.log('final prop count placed: %d' % props.keys().size(), self)
 	#Debug.log(JSON.stringify(props, "\t", false), self)
 	spawn_props(props)
 
+func check_collision(prop, collisionTile):
+	for collision in collisionTile.values():
+		if abs(prop.posX - collision.posX) < (prop.size + collision.size) * .5:
+			return true
+		return false
+
 func spawn_props(props : Dictionary):
 	for prop in props.keys():
 		# dynamic loading disabled for now, due to not all assets being implemented yet
-		# var asset = load(prop.type) 
-		var asset : PackedScene = load("res://scenes/pine.tscn")
-		var instance : Node2D = asset.instantiate()
-		instance.global_position.x = props[prop].posX
-		prop_container.add_child(instance)
-		# instantiate here?
+		var asset : PackedScene = load(props[prop].type)
+		#var asset : PackedScene = load("res://scenes/pine.tscn")
+		if(asset):
+			var instance : Node2D = asset.instantiate()
+			instance.global_position.x = props[prop].posX
+			instance.name = prop
+			prop_container.add_child(instance)
+		else:
+			Debug.log(prop, self)
 
 func load_data(saved_data):
 	if saved_data == null:
@@ -221,30 +247,65 @@ func load_data(saved_data):
 func save_data(data_to_save):
 	pass
 
-func generate_prop(pos_x_min, pos_x_max) -> Dictionary:
+func generate_prop(region) -> Dictionary:
 	var id = str(RngManager.prop_rng.randi()).pad_zeros(10)
-	var posX = RngManager.prop_rng.randf_range(pos_x_min, pos_x_max)# * spawn_rules.scene_size.get(data.scene_size).width
-	var prop_type = generate_prop_type()
+	var posX = floor(RngManager.prop_rng.randf_range(region.start, region.end))# * spawn_rules.scene_size.get(data.scene_size).width
+	var prop_type = generate_prop_type(region)
 	
 	var prop_data = {
 		"id": id,
 		"posX": posX,
-		"prop_type": prop_type
+		"prop_type": prop_type.path,
+		"size": prop_type.size
 	}
 	return prop_data
 
-func generate_prop_type():
+func generate_prop_type(region):
 	var prop_type = ""
-	var types = spawn_rules.region.outskirts_far.natural.deco as Array
-	var total_probability = 0.0
-	for type in types:
-		total_probability += type.probability
-	var roll = RngManager.prop_rng.randf() * total_probability
+	var region_rules = spawn_rules.region.get(region.name)
+	var categories = region_rules.spawn_weights_type
+	var selected_category = weighted_roll(categories)
+	
+	var types = region_rules.natural.deco as Array
+	prop_type = weighted_roll(types, 'probability')
+	#var total_probability = 0.0
+	#for type in types:
+		#total_probability += type.probability
+	#var roll = RngManager.prop_rng.randf() * total_probability
+	#var cumulative = 0.0
+	#
+	#for type in types:
+		#cumulative += type.probability
+		#if roll <= cumulative:
+			#prop_type = type
+			#return prop_type
+	return prop_type
+
+func weighted_roll(collection, weight_key = '', rng : RandomNumberGenerator = RngManager.prop_rng):
+	var total_weight := 0.0
+	var weighted_list := []
+	if typeof(collection) == TYPE_ARRAY:
+		for element in collection:
+			assert(element.has(weight_key), "trying to roll on invalid collection or with an invalid weight-key %s" % element)
+			var weight = element.get(weight_key)
+			total_weight += weight
+			weighted_list.append({"value": element, "weight": weight})
+	elif typeof(collection) == TYPE_DICTIONARY:
+		for key in collection.keys():
+			var weight = collection[key]
+			total_weight += collection[key]
+			weighted_list.append({"value": key, "weight": weight})
+	
+	if total_weight <= 0.0:
+		push_error("rolled with 0.0 total weight")
+		return null
+	
+	var roll = rng.randf() * total_weight
 	var cumulative = 0.0
 	
-	for type in types:
-		cumulative += type.probability
+	for entry in weighted_list:
+		cumulative += entry.weight
 		if roll <= cumulative:
-			prop_type = type.asset_path
-			return prop_type
-	return prop_type
+			return entry.value
+	
+	return null

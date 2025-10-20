@@ -1,0 +1,38 @@
+{
+	"deco": {
+		"boulder": {
+			"path": "boulder.tscn",
+			"size": 36,
+			"layer": "deco"
+		},
+		"town_house": {
+			"path": "house.tscn",
+			"size": 32,
+			"layer": "deco",
+		},
+		"town_blacksmith": {
+			"path": "house.tscn",
+			"size": 32,
+			"layer": "deco",
+		},
+	},
+	"interactable" : {
+		"wheatfield": {
+			"path": "wheat_01.tscn",
+			"size": 4,
+			"layer": "interactable",
+			"variants": ["wheat_02", "wheat_03", "wheat_04"]
+		},
+		"mine": {
+			"path": "wheat_01.tscn",
+			"size": 4,
+			"layer": "interactable"
+		},
+		"market_stand": {
+			"path": "market_stand_01.tscn",
+			"size": 32,
+			"layer": "interactable",
+			"variants": ["market_stand_02"]
+		},
+	}
+}

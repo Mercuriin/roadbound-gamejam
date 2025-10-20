@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7vukc1hx35vm"]
+
+[ext_resource type="Texture2D" uid="uid://baprl1xd2s3pq" path="res://assets/forest/toadstool-3.png" id="1_e1j1s"]
+
+[node name="Toadstool01" type="Node2D"]
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(0, -3)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D"]
+texture = ExtResource("1_e1j1s")

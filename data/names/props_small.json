@@ -1,0 +1,28 @@
+{
+	"deco": {
+		"grass": {
+			"path": "grass.tscn",
+			"size": 4,
+			"layer": "deco"
+		},
+		"shrub": {
+			"path": "bush_01.tscn",
+			"size": 4,
+			"layer": "deco",
+			"variants": ["bush_02", "bush_03", "bush_04", "bush_05", "bush_06"]
+		},
+		"rock": {
+			"path": "rock.tscn",
+			"size": 4,
+			"layer": "deco"
+		},
+		"table": {
+			"path": "table.tscn",
+			"size": 32,
+			"layer": "deco",
+		},
+	},
+	"interactable": {
+		
+	}
+}

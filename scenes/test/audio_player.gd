@@ -1,4 +1,4 @@
-extends AudioStreamPlayer2D
+extends AudioStreamPlayer
 class_name AudioPlayer
 
 @export var audio_tracks : Array[AudioStreamWAV] = []

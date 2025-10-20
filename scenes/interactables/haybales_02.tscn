@@ -1,10 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://c2ma8eyckku7y"]
+[gd_scene load_steps=5 format=3 uid="uid://c2ma8eyckku7y"]
 
 [ext_resource type="PackedScene" uid="uid://mo6dtaevx6t5" path="res://scenes/interactable.tscn" id="1_i6bjw"]
 [ext_resource type="Material" uid="uid://dxg66f031pl74" path="res://assets/materials/canvasgroup_outline.tres" id="2_57v6j"]
+[ext_resource type="Resource" uid="uid://c67lr45a0qw26" path="res://resources/interactables/haybales.tres" id="2_d5hnt"]
 [ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="3_358u5"]
 
-[node name="Haybales_01" instance=ExtResource("1_i6bjw")]
+[node name="Haybales_01" node_paths=PackedStringArray("intact_model") instance=ExtResource("1_i6bjw")]
+resource = ExtResource("2_d5hnt")
+intact_model = NodePath("model")
 
 [node name="model" type="CanvasGroup" parent="." index="1"]
 material = ExtResource("2_57v6j")

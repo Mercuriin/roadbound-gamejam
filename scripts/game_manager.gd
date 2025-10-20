@@ -15,9 +15,6 @@ var current_scene_data : Dictionary
 var biome_data = FileAccess.open("res://data/names/biomes.json", FileAccess.READ)
 
 func _ready() -> void:
-	print('scene: ', get_tree().root.get_child(3).name)
-	if(get_tree().root.name):
-		pass
 	new_game('test', 'test')
 	call_deferred("_start_game")
 

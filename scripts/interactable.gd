@@ -19,6 +19,8 @@ var used : bool = false
 signal player_entered(interactable)
 signal player_exited(interactable)
 
+signal saved(interactable)
+
 func _ready():
 	add_to_group("interactables")
 	add_to_group("savables")
@@ -92,9 +94,11 @@ func interact(player_inventory, player_stats):
 	print("interacted with ", resource.id)
 	resource.emit_signal(resource.interacted.get_name(), resource)
 	if not resource.persistant : used = true
+	save_data()
 	return true
 
 func save_data() -> Dictionary:
+	saved.emit(name, used)
 	return {}
 
 func load_data(dict):

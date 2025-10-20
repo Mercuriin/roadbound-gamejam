@@ -1,0 +1,55 @@
+[gd_resource type="ShaderMaterial" load_steps=9 format=3 uid="uid://b2e0gsx1n8w26"]
+
+[ext_resource type="Shader" uid="uid://mx6sbpefq1xx" path="res://scripts/shader/water_reflection.gdshader" id="1_q066i"]
+
+[sub_resource type="Gradient" id="Gradient_4blnj"]
+interpolation_mode = 2
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0.838174, 0.896266, 0.925311)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_e7kmf"]
+gradient = SubResource("Gradient_4blnj")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_q066i"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_yp3w8"]
+width = 256
+height = 256
+seamless = true
+seamless_blend_skirt = 0.5
+noise = SubResource("FastNoiseLite_q066i")
+
+[sub_resource type="Gradient" id="Gradient_q066i"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_p5qu5"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_p5qu5"]
+width = 256
+height = 256
+seamless = true
+seamless_blend_skirt = 0.6
+color_ramp = SubResource("Gradient_q066i")
+noise = SubResource("FastNoiseLite_p5qu5")
+
+[resource]
+shader = ExtResource("1_q066i")
+shader_parameter/fade_height = 10.307
+shader_parameter/fade_strength = 2.0
+shader_parameter/fadeRamp = SubResource("GradientTexture1D_e7kmf")
+shader_parameter/offset = 4.0
+shader_parameter/YDistortion = 1.0
+shader_parameter/waterNoise = SubResource("NoiseTexture2D_p5qu5")
+shader_parameter/waterDistortionNoise = SubResource("NoiseTexture2D_yp3w8")
+shader_parameter/waterColor = Color(0, 0, 0, 0)
+shader_parameter/colorCorrection = 0.0
+shader_parameter/distortionForce = 0.01
+shader_parameter/WDBrightness = 1.5
+shader_parameter/WDFreq = 0.9
+shader_parameter/WDSize = 0.9
+shader_parameter/WDSpeed = 4.0
+shader_parameter/tiling = Vector2(4, 32)
+shader_parameter/offsetSpeed = Vector2(0.1, 0.2)
+shader_parameter/backGroundDirX = 0.01
+shader_parameter/backGroundDirY = 0.1
+shader_parameter/world_scale = 0.002

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://kharndh2rfnp"]
+
+[ext_resource type="Texture2D" uid="uid://ddmhy140wwut7" path="res://assets/forest/purple-mushroom-2.png" id="1_5pgay"]
+
+[node name="Mushroom02" type="Node2D"]
+
+[node name="model" type="Node2D" parent="."]
+position = Vector2(0, -5)
+
+[node name="Sprite2D" type="Sprite2D" parent="model"]
+texture = ExtResource("1_5pgay")
