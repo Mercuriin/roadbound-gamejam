@@ -16,7 +16,7 @@ var biome_data = FileAccess.open("res://data/names/biomes.json", FileAccess.READ
 
 func _ready() -> void:
 	new_game('test', 'test')
-	call_deferred("_start_game")
+	call_deferred("_start_scene")
 
 func new_game(name_input: String, seed_input: String = ''):
 	RngManager.initialize(seed_input)
@@ -121,7 +121,7 @@ func generate_towns(num_towns := 10) -> Array:
 		#var id = str(interactables_rng.randi()).pad_zeros(10) + str(i).pad_zeros(str(amount - 1).length())
 		#interactables.get_or_add(id)
 	#return interactables
-func _start_game():
+func _start_scene():
 	var new = load("res://scenes/biomes/plains/plains_s.tscn")
 	#var new_instance = new.instantiate()
 	var new_data = locations[current_location]
@@ -131,7 +131,7 @@ func _start_game():
 
 func load_next_scene():
 	current_location += 1
-	var next = locations[current_location]
+	_start_scene()
+	# var next = locations[current_location]
 	# print("%s, %s, %s" % [next.name, next.biome, next.size])
 	# instantiate new scene
-	pass

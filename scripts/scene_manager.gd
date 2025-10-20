@@ -41,7 +41,7 @@ var data := {
 var scene_save_data := {}
 
 signal saving(save_data: Dictionary)
-signal end_level()
+signal end_level
 
 func _ready():
 	await get_tree().process_frame
@@ -67,6 +67,7 @@ func _ready():
 		connect_to_interactable(interactable)
 	for prop in get_tree().get_nodes_in_group("savables"):
 		connect_to_savable(prop)
+	end_level.connect(GameManager.load_next_scene)
 
 func connect_to_savable(savable: Node2D):
 	if not savable.is_connected("saved", _on_prop_saved):
@@ -140,6 +141,10 @@ func _fade_to_black():
 	color_tween.tween_property(black_fade, "modulate:a", 1.0, 3)
 	color_tween.tween_property(end_note, "modulate:a", 1.0, 3)
 	cutscene_manager.disconnect("cutscene_ended", _fade_to_black)
+	color_tween.finished.connect(send_end_level_signal)
+	#end_level.emit()
+
+func send_end_level_signal():
 	end_level.emit()
 
 func _input(event: InputEvent) -> void:
@@ -167,6 +172,7 @@ func load_level(scene_data: Dictionary):
 
 func setup_areas(scene_size):
 	var scene_size_details = spawn_rules.scene_size.get(scene_size)
+	print(data)
 	var scene_layout: Array = scene_size_details.layout
 	var current_start_coord = 0
 	
