@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3 uid="uid://dkxox2do1l0c7"]
+
+[ext_resource type="Texture2D" uid="uid://teacp82vyeyy" path="res://assets/plains/soil.png" id="1_ceoks"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gur4e"]
+atlas = ExtResource("1_ceoks")
+region = Rect2(0, 0, 32, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_waghn"]
+atlas = ExtResource("1_ceoks")
+region = Rect2(32, 0, 32, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ngry"]
+atlas = ExtResource("1_ceoks")
+region = Rect2(32, 0, 32, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulcws"]
+atlas = ExtResource("1_ceoks")
+region = Rect2(64, 0, 32, 0)
+
+[node name="SoilM" type="Node2D"]
+
+[node name="Model" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Model"]
+position = Vector2(-131, 0)
+texture = SubResource("AtlasTexture_gur4e")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Model"]
+position = Vector2(-112, 0)
+texture = SubResource("AtlasTexture_waghn")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Model"]
+position = Vector2(-80, 0)
+texture = SubResource("AtlasTexture_waghn")
+
+[node name="Sprite2D7" type="Sprite2D" parent="Model"]
+position = Vector2(-48, 0)
+texture = SubResource("AtlasTexture_waghn")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Model"]
+position = Vector2(-16, 0)
+texture = SubResource("AtlasTexture_waghn")
+
+[node name="Sprite2D8" type="Sprite2D" parent="Model"]
+position = Vector2(16, 0)
+texture = SubResource("AtlasTexture_waghn")
+
+[node name="Sprite2D9" type="Sprite2D" parent="Model"]
+position = Vector2(48, 0)
+texture = SubResource("AtlasTexture_waghn")
+
+[node name="Sprite2D10" type="Sprite2D" parent="Model"]
+position = Vector2(80, 0)
+texture = SubResource("AtlasTexture_waghn")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Model"]
+position = Vector2(112, 0)
+texture = SubResource("AtlasTexture_1ngry")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Model"]
+position = Vector2(131, 0)
+texture = SubResource("AtlasTexture_ulcws")

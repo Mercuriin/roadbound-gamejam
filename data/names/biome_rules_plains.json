@@ -7,6 +7,7 @@
 			"building_density": 0.1,
 			"npc_density": 0.2,
 			"prop_density": 1.6,
+			"landscapes": {"min": 0, "max": 0},
 			"spawn_weights_purpose": {
 				"interactable" : 30,
 				"deco": 65,
@@ -62,6 +63,7 @@
 			"building_density": 0.2,
 			"npc_density": 0.3,
 			"prop_density": 1.2,
+			"landscapes": {"min": 0, "max": 0},
 			"spawn_weights_purpose": {
 				"interactable" : 30,
 				"deco": 65,
@@ -108,6 +110,7 @@
 			"building_density": 0.4,
 			"npc_density": 0.5,
 			"prop_density": 1.0,
+			"landscapes": {"min": 0, "max": 0},
 			"spawn_weights_purpose": {
 				"interactable" : 30,
 				"deco": 65,
@@ -155,6 +158,7 @@
 			"building_density": 0.9,
 			"npc_density": 0.8,
 			"prop_density": 0.6,
+			"landscapes": {"min": 0, "max": 0},
 			"spawn_weights_purpose": {
 				"interactable" : 30,
 				"deco": 65,

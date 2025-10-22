@@ -7,6 +7,7 @@
 			"building_density": 0.1,
 			"npc_density": 0.2,
 			"prop_density": 1.6,
+			"landscapes": {"min": 0, "max": 0},
 			"spawn_weights_purpose": {
 				"interactable" : 30,
 				"deco": 65,
@@ -39,7 +40,7 @@
 						{"type" : "Pine", "size": 4, "probability" : 2, "path" : "res://scenes/interactables/pine_small.tscn"}
 					],
 					"medium" : [
-						{"type" : "Hut", "probability" : 1, "path" : "res://scenes/hut.tscn"},
+						{"type" : "Hut", "probability" : 1, "path" : "res://scenes/hut.tscn"}
 					]
 				}
 			},
@@ -69,6 +70,7 @@
 			"building_density": 0.2,
 			"npc_density": 0.3,
 			"prop_density": 1.2,
+			"landscapes": {"min": 0, "max": 0},
 			"spawn_weights_purpose": {
 				"interactable" : 30,
 				"deco": 65,
@@ -84,7 +86,7 @@
 						{"type" : "Shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_01.tscn"},
 						{"type" : "Shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_02.tscn"},
 						{"type" : "Shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_03.tscn"},
-						{"type" : "Shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_04.tscn"},
+						{"type" : "Shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_04.tscn"}
 					],
 					"medium": [
 						{"type" : "Tree", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/tree_01.tscn"},
@@ -113,7 +115,7 @@
 						{"type" : "Rock",  "probability" : 5, "path" : "res://scenes/interactables/rock.tscn"}
 					],
 					"medium": [
-						{"type" : "Tree", "probability" : 5, "path" : "res://scenes/interactables/pine.tscn"},
+						{"type" : "Tree", "probability" : 5, "path" : "res://scenes/interactables/pine.tscn"}
 					]
 				}
 			},
@@ -127,6 +129,7 @@
 			"building_density": 0.4,
 			"npc_density": 0.5,
 			"prop_density": 1.0,
+			"landscapes": {"min": 0, "max": 0},
 			"spawn_weights_purpose": {
 				"interactable" : 30,
 				"deco": 65,
@@ -142,7 +145,7 @@
 						{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_01.tscn"},
 						{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_02.tscn"},
 						{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_03.tscn"},
-						{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_04.tscn"},
+						{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_04.tscn"}
 					],
 					"medium": [
 						{"type" : "Tree", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/tree_01.tscn"},
@@ -186,6 +189,7 @@
 			"building_density": 0.9,
 			"npc_density": 0.8,
 			"prop_density": 0.6,
+			"landscapes": {"min": 0, "max": 0},
 			"spawn_weights_purpose": {
 				"interactable" : 30,
 				"deco": 65,
@@ -201,7 +205,7 @@
 						{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_01.tscn"},
 						{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_02.tscn"},
 						{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_03.tscn"},
-						{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_04.tscn"},
+						{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_04.tscn"}
 					],
 					"medium": [
 						{"type" : "Hay", "size": 4, "probability" : 1, "path" : "res://scenes/interactables/haybales_01.tscn"},
@@ -222,7 +226,7 @@
 						{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_01.tscn"},
 						{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_02.tscn"},
 						{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_03.tscn"},
-						{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_04.tscn"},
+						{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_04.tscn"}
 					],
 					"medium": [
 						{"type" : "Hay", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/haybales_01.tscn"},

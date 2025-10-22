@@ -7,6 +7,7 @@
 			"building_density": 0.1,
 			"npc_density": 0.2,
 			"prop_density": 1.6,
+			"landscapes": {"min": 0, "max": 0},
 			"spawn_weights_purpose": {
 				"interactable" : 30,
 				"deco": 65,
@@ -17,6 +18,7 @@
 				"artificial": 5
 			},
 			"natural": {
+				"landscape":[],
 				"deco": [
 					{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_01.tscn"},
 					{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_02.tscn"},
@@ -62,6 +64,7 @@
 			"building_density": 0.2,
 			"npc_density": 0.3,
 			"prop_density": 1.2,
+			"landscapes": {"min": 0, "max": 0},
 			"spawn_weights_purpose": {
 				"interactable" : 30,
 				"deco": 65,
@@ -72,6 +75,11 @@
 				"artificial": 30
 			},
 			"natural": {	
+				"landscape":
+				[
+					{"type" : "Soil", "size": 64, "probability": 1, "path" : "res://scenes/decoration/soil_s"},
+					{"type" : "Soil", "size": 64, "probability": 1, "path" : "res://scenes/decoration/soil_m"}
+				],
 				"deco": [
 					{"type" : "Shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_01.tscn"},
 					{"type" : "Shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_02.tscn"},
@@ -108,6 +116,7 @@
 			"building_density": 0.4,
 			"npc_density": 0.5,
 			"prop_density": 1.0,
+			"landscapes": {"min": 0, "max": 8},
 			"spawn_weights_purpose": {
 				"interactable" : 30,
 				"deco": 65,
@@ -118,6 +127,12 @@
 				"artificial": 50
 			},
 			"natural": {
+				"landscape":
+				[
+					{"type" : "Soil", "size": 64, "probability": 1, "path" : "res://scenes/decoration/soil_s.tscn"},
+					{"type" : "Soil", "size": 64, "probability": 1, "path" : "res://scenes/decoration/soil_m.tscn"},
+					{"type" : "Soil", "size": 64, "probability": 1, "path" : "res://scenes/decoration/soil_l.tscn"}
+				],
 				"deco": [
 					{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_01.tscn"},
 					{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_02.tscn"},
@@ -156,6 +171,7 @@
 			"building_density": 0.9,
 			"npc_density": 0.8,
 			"prop_density": 0.6,
+			"landscapes": {"min": 0, "max": 0},
 			"spawn_weights_purpose": {
 				"interactable" : 30,
 				"deco": 65,
@@ -166,16 +182,14 @@
 				"artificial": 80
 			},
 			"natural": {
+				"landscape":[],
 				"deco":[
 					{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_01.tscn"},
 					{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_02.tscn"},
 					{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_03.tscn"},
 					{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_04.tscn"},
 					{"type" : "Hay", "size": 4, "probability" : 1, "path" : "res://scenes/interactables/haybales_01.tscn"},
-					{"type" : "Hay", "size": 4, "probability" : 1, "path" : "res://scenes/interactables/haybales_02.tscn"},
-					{"type" : "Wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_01.tscn"},
-					{"type" : "Wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_02.tscn"},
-					{"type" : "Wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_03.tscn"}
+					{"type" : "Hay", "size": 4, "probability" : 1, "path" : "res://scenes/interactables/haybales_02.tscn"}
 				],
 				"interactable":[]
 			},
@@ -217,9 +231,9 @@
 			"layout": [
 				{ "name": "outskirts_far", "fraction": 0.2, "asset_density": 1.5 },
 				{ "name": "outskirts_mid", "fraction": 0.05, "asset_density": 1.2 },
-				{ "name": "outskirts_close", "fraction": 0.2, "asset_density": 1.0 },
+				{ "name": "outskirts_close", "fraction": 0.2, "asset_density": 1.0},
 				{ "name": "settlement", "fraction": 0.3, "asset_density": 0.6 },
-				{ "name": "outskirts_close", "fraction": 0.2, "asset_density": 1.0 },
+				{ "name": "outskirts_close", "fraction": 0.2, "asset_density": 1.0},
 				{ "name": "outskirts_mid", "fraction": 0.05, "asset_density": 1.2 }
 			]
 		},

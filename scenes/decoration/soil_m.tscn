@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://ucqjf7kd2by1"]
+
+[ext_resource type="Texture2D" uid="uid://teacp82vyeyy" path="res://assets/plains/soil.png" id="1_gur4e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gur4e"]
+atlas = ExtResource("1_gur4e")
+region = Rect2(0, 0, 32, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_waghn"]
+atlas = ExtResource("1_gur4e")
+region = Rect2(32, 0, 32, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ngry"]
+atlas = ExtResource("1_gur4e")
+region = Rect2(32, 0, 32, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulcws"]
+atlas = ExtResource("1_gur4e")
+region = Rect2(64, 0, 32, 0)
+
+[node name="SoilM" type="Node2D"]
+
+[node name="Model" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Model"]
+position = Vector2(-51, 0)
+texture = SubResource("AtlasTexture_gur4e")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Model"]
+position = Vector2(-32, 0)
+texture = SubResource("AtlasTexture_waghn")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Model"]
+texture = SubResource("AtlasTexture_waghn")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Model"]
+position = Vector2(32, 0)
+texture = SubResource("AtlasTexture_1ngry")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Model"]
+position = Vector2(51, 0)
+texture = SubResource("AtlasTexture_ulcws")

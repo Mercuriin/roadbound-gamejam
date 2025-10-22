@@ -12,6 +12,7 @@ class_name SceneManager
 @onready var sun: Sun = $SunLayer/Sun
 @onready var player: CharacterBody2D = $Player
 @onready var prop_container: Node2D = $PropContainer
+@onready var landscape_container: Node2D = $LandscapeContainer
 
 var rule_path = "res://data/names/biome_rules_%s.json"
 var props_path = "res://data/names/props.json"
@@ -26,7 +27,9 @@ var label_tween: Tween = null
 var current_time: float = 6.0
 var spawn_rules := {}
 var spawn_grid := []
+var landscape_grid := []
 var props : Dictionary
+var landscapes : Dictionary
 var tile_size := 16
 
 var region_details: Array
@@ -165,6 +168,7 @@ func load_level(scene_data: Dictionary):
 	setup_areas(data.scene_size)
 	
 	for i in range(int(spawn_rules.scene_size.get(data.scene_size).width / tile_size)):
+		landscape_grid.append({})
 		spawn_grid.append({})
 
 	populate()
@@ -202,6 +206,34 @@ func populate():
 	#select region
 	for region in region_details:
 		var region_spawn_rules = spawn_rules.region.get(region.name)
+		
+		# Setup landscapes layer
+		var landscape_count = RngManager.prop_rng.randi_range(
+			region_spawn_rules.landscapes.min,
+			region_spawn_rules.landscapes.max
+		)
+		
+		for i in range(landscape_count):
+			var landscape = generate_landscape(region)
+			var tile = int(landscape.posX / 16)
+			var affected_tile_radius = landscape.size / 16 / 2
+			var can_spawn = true
+			for affected_tile in range(tile - affected_tile_radius, tile + affected_tile_radius):
+				print('affected tiles: ', affected_tile)
+				if not landscape_grid[affected_tile].is_empty():
+					can_spawn = false
+					break
+			if can_spawn:
+				landscape_grid[tile].get_or_add(landscape.posX, landscape)
+				landscapes.get_or_add(landscape.id, {"posX": landscape.posX, "type": landscape.landscape_type})
+			else:
+				if not check_collision(landscapes, landscape_grid[tile]):
+					landscape_grid[tile].get_or_add(landscapes.posX, landscapes)
+					landscapes.get_or_add(landscapes.id, {"posX": landscapes.posX, "type": landscapes.landscape_type})
+				else:
+					Debug.log('Collision at tile %d' % tile, self)
+					
+		# Setup default prop spawn layer
 		var base_asset_count = RngManager.prop_rng.randi_range(
 			scene_size_configs.assets_per_region_base.min, 
 			scene_size_configs.assets_per_region_base.max
@@ -224,6 +256,7 @@ func populate():
 			#props.get_or_add(prop.id, {"posX": prop.posX, "type": prop.prop_type})
 	Debug.log('final prop count placed: %d' % props.keys().size(), self)
 	#Debug.log(JSON.stringify(props, "\t", false), self)
+	spawn_landscapes(landscapes)
 	spawn_props(props)
 
 func check_collision(prop, collisionTile):
@@ -231,6 +264,18 @@ func check_collision(prop, collisionTile):
 		if abs(prop.posX - collision.posX) < (prop.size + collision.size) * .5:
 			return true
 		return false
+
+func spawn_landscapes(landscapes : Dictionary):
+	for landscape in landscapes.keys():
+		var asset : PackedScene = load(landscapes[landscape].type)
+		#var asset : PackedScene = load("res://scenes/pine.tscn")
+		if(asset):
+			var instance : Node2D = asset.instantiate()
+			instance.global_position.x = landscapes[landscape].posX
+			instance.name = landscape
+			landscape_container.add_child(instance)
+		else:
+			Debug.log(landscape, self)
 
 func spawn_props(props : Dictionary):
 	for prop in props.keys():
@@ -261,8 +306,37 @@ func save_data():
 		pass
 	#add playerdata to savedata
 
+func generate_landscape(region) -> Dictionary:
+	var id = str(RngManager.prop_rng.randi()).pad_zeros(10)
+	var posX = floor(RngManager.prop_rng.randf_range(region.start, region.end))
+	var landscape_type = generate_landscape_type(region)
+	
+	# TODO: 
+	# region.start + half_width
+	# region.end - half_width
+	var prop_data = {
+		"id": id,
+		"posX": posX,
+		"landscape_type": landscape_type.path,
+		"size": landscape_type.size
+	}
+	return prop_data
+
+func generate_landscape_type(region):
+	var landscape_type = ""
+	var region_rules = spawn_rules.region.get(region.name)
+	var categories = region_rules.spawn_weights_type
+	var selected_category = weighted_roll(categories)
+	
+	var types = region_rules.natural.landscape as Array
+	landscape_type = weighted_roll(types, 'probability')
+	return landscape_type
+
 func generate_prop(region) -> Dictionary:
 	var id = str(RngManager.prop_rng.randi()).pad_zeros(10)
+	# TODO: 
+	# region.start + half_width
+	# region.end - half_width
 	var posX = floor(RngManager.prop_rng.randf_range(region.start, region.end))# * spawn_rules.scene_size.get(data.scene_size).width
 	var prop_type = generate_prop_type(region)
 	

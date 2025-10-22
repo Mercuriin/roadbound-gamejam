@@ -8,13 +8,23 @@
 		"town_house": {
 			"path": "house.tscn",
 			"size": 32,
-			"layer": "deco",
+			"layer": "deco"
 		},
 		"town_blacksmith": {
 			"path": "house.tscn",
 			"size": 32,
-			"layer": "deco",
+			"layer": "deco"
 		},
+		"soil": {
+			"path": "soil_m.tscn",
+			"size": 120,
+			"layer": "deco",
+			"variants": [
+				{"path": "soil_s.tscn", "size": 82},
+				{"path": "soil_l.tscn", "size": 184},
+				{"path": "soil_xl.tscn", "size": 280}
+			]
+		}
 	},
 	"interactable" : {
 		"wheatfield": {
@@ -33,6 +43,6 @@
 			"size": 32,
 			"layer": "interactable",
 			"variants": ["market_stand_02"]
-		},
+		}
 	}
 }
