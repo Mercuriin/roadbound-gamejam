@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3nsbl1yms5sy"]
+
+[ext_resource type="Texture2D" uid="uid://teacp82vyeyy" path="res://assets/plains/soil.png" id="1_7v2mo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_waghn"]
+atlas = ExtResource("1_7v2mo")
+region = Rect2(0, 0, 32, 0)
+
+[node name="SoilMid" type="Node2D"]
+
+[node name="Model" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Model"]
+position = Vector2(-16, 0)
+texture = SubResource("AtlasTexture_waghn")

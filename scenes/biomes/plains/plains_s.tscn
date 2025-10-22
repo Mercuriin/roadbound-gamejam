@@ -587,6 +587,7 @@ fill_to = Vector2(1, 1)
 script = ExtResource("1_xr13d")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
+visible = false
 color = Color(0.14902, 0.215686, 0.415686, 1)
 
 [node name="SountrackPlayer" type="AudioStreamPlayer" parent="."]

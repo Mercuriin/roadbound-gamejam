@@ -133,7 +133,7 @@ func _end_level():
 	cutscene_active = true
 	cutscene_manager.start_outro_sequence()
 	cutscene_manager.connect("cutscene_ended", _fade_to_black)
-	#save_data()
+	save_data()
 
 func _fade_to_black():
 	print("fading to black")
@@ -250,8 +250,16 @@ func load_data(saved_data):
 		Debug.log("no savedata existing", self)
 		return
 
-func save_data(data_to_save):
-	pass
+func save_data():
+	for node in get_tree().get_nodes_in_group("interactables") as Array[Interactable]:
+		if node.used:
+			print('saved', node.name)
+			#add to savedata
+	for node in get_tree().get_nodes_in_group("quests") as Array[Quest]:
+		#if quest state != hidden or available
+		#add to savedata
+		pass
+	#add playerdata to savedata
 
 func generate_prop(region) -> Dictionary:
 	var id = str(RngManager.prop_rng.randi()).pad_zeros(10)
