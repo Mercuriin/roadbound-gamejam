@@ -20,43 +20,43 @@
 			"natural": {
 				"landscape":[],
 				"deco": [
-					{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_01.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_02.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_03.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_04.tscn"},
-					{"type" : "Tree", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/tree_01.tscn"},
-					{"type" : "Tree", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/tree_02.tscn"},
-					{"type" : "Pine", "size": 4, "probability" : 4, "path" : "res://scenes/interactables/pine_tall.tscn"},
-					{"type" : "Pine", "size": 4, "probability" : 4, "path" : "res://scenes/interactables/pine_mid.tscn"},
-					{"type" : "Pine", "size": 4, "probability" : 4, "path" : "res://scenes/interactables/pine_small.tscn"},
-					{"type" : "Mushroom", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/mushroom_01.tscn"},
-					{"type" : "Mushroom", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/mushroom_02.tscn"},
-					{"type" : "Mushroom", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/mushroom_03.tscn"},
-					{"type" : "Mushroom", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/mushroom_04.tscn"},
-					{"type" : "Mushroom", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/mushroom_05.tscn"},
-					{"type" : "Mushroom", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/toadstool_01.tscn"},
-					{"type" : "Mushroom", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/toadstool_02.tscn"}
+					{"type" : "shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_01.tscn"},
+					{"type" : "shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_02.tscn"},
+					{"type" : "shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_03.tscn"},
+					{"type" : "shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_04.tscn"},
+					{"type" : "tree", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/tree_01.tscn"},
+					{"type" : "tree", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/tree_02.tscn"},
+					{"type" : "pine", "size": 4, "probability" : 4, "path" : "res://scenes/interactables/pine_tall.tscn"},
+					{"type" : "pine", "size": 4, "probability" : 4, "path" : "res://scenes/interactables/pine_mid.tscn"},
+					{"type" : "pine", "size": 4, "probability" : 4, "path" : "res://scenes/interactables/pine_small.tscn"},
+					{"type" : "mushroom", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/mushroom_01.tscn"},
+					{"type" : "mushroom", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/mushroom_02.tscn"},
+					{"type" : "mushroom", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/mushroom_03.tscn"},
+					{"type" : "mushroom", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/mushroom_04.tscn"},
+					{"type" : "mushroom", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/mushroom_05.tscn"},
+					{"type" : "mushroom", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/toadstool_01.tscn"},
+					{"type" : "mushroom", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/toadstool_02.tscn"}
 				],
 				"interactable": [
-					{"type" : "Hut", "probability" : 1, "path" : "res://scenes/hut.tscn"},
-					{"type" : "Pine", "size": 4, "probability" : 2, "path" : "res://scenes/interactables/pine_tall.tscn"},
-					{"type" : "Pine", "size": 4, "probability" : 2, "path" : "res://scenes/interactables/pine_mid.tscn"},
-					{"type" : "Pine", "size": 4, "probability" : 2, "path" : "res://scenes/interactables/pine_small.tscn"}
+					{"type" : "hut", "probability" : 1, "path" : "res://scenes/hut.tscn"},
+					{"type" : "pine", "size": 4, "probability" : 2, "path" : "res://scenes/interactables/pine_tall.tscn"},
+					{"type" : "pine", "size": 4, "probability" : 2, "path" : "res://scenes/interactables/pine_mid.tscn"},
+					{"type" : "pine", "size": 4, "probability" : 2, "path" : "res://scenes/interactables/pine_small.tscn"}
 				]
 			},
 			"artificial": {
 				"deco": [
-					{"type" : "Tree", "size": 4, "probability" : 5, "path" : "res://scenes/interactables/pine.tscn"},
-					{"type" : "BerryShrub", "size": 4, "probability" : 5, "path" : "res://scenes/interactables/berry_shrub.tscn"},
-					{"type" : "Herbs", "size": 4, "probability" : 5, "path" : "res://scenes/interactables/herbs.tscn"},
-					{"type" : "Rock", "size": 4, "probability" : 5, "path" : "res://scenes/interactables/rock.tscn"}
+					{"type" : "tree", "size": 4, "probability" : 5, "path" : "res://scenes/interactables/pine.tscn"},
+					{"type" : "berryshrub", "size": 4, "probability" : 5, "path" : "res://scenes/interactables/berry_shrub.tscn"},
+					{"type" : "herbs", "size": 4, "probability" : 5, "path" : "res://scenes/interactables/herbs.tscn"},
+					{"type" : "rock", "size": 4, "probability" : 5, "path" : "res://scenes/interactables/rock.tscn"}
 				],
 				"interactable": []
 			},
 			"npc": [
-				{"type" : "Ranger", "probability" : 5, "path" : "res://scenes/npcs/ranger.tscn"},
-				{"type" : "Lumberjack", "probability" : 5, "path" : "res://scenes/npcs/ranger.tscn"},
-				{"type" : "Lost", "probability" : 0.1, "path" : "res://scenes/npcs/Lost.tscn"}
+				{"type" : "ranger", "probability" : 5, "path" : "res://scenes/npcs/ranger.tscn"},
+				{"type" : "lumberjack", "probability" : 5, "path" : "res://scenes/npcs/ranger.tscn"},
+				{"type" : "lost", "probability" : 0.1, "path" : "res://scenes/npcs/lost.tscn"}
 			]
 		},
 		"outskirts_mid": {
@@ -77,22 +77,22 @@
 			"natural": {	
 				"landscape":
 				[
-					{"type" : "Soil", "size": 64, "probability": 1, "path" : "res://scenes/decoration/soil_s"},
-					{"type" : "Soil", "size": 64, "probability": 1, "path" : "res://scenes/decoration/soil_m"}
+					{"type" : "soil", "size": 64, "probability": 1, "path" : "res://scenes/decoration/soil_s"},
+					{"type" : "soil", "size": 64, "probability": 1, "path" : "res://scenes/decoration/soil_m"}
 				],
 				"deco": [
-					{"type" : "Shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_01.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_02.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_03.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_04.tscn"},
-					{"type" : "Tree", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/tree_01.tscn"},
-					{"type" : "Tree", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/tree_02.tscn"},
-					{"type" : "Pine", "size": 4, "probability" : 1, "path" : "res://scenes/interactables/pine_tall.tscn"},
-					{"type" : "Pine", "size": 4, "probability" : 1, "path" : "res://scenes/interactables/pine_mid.tscn"},
-					{"type" : "Pine", "size": 4, "probability" : 1, "path" : "res://scenes/interactables/pine_small.tscn"}
+					{"type" : "shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_01.tscn"},
+					{"type" : "shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_02.tscn"},
+					{"type" : "shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_03.tscn"},
+					{"type" : "shrub", "size": 4, "probability" : 6, "path" : "res://scenes/decoration/bush_04.tscn"},
+					{"type" : "tree", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/tree_01.tscn"},
+					{"type" : "tree", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/tree_02.tscn"},
+					{"type" : "pine", "size": 4, "probability" : 1, "path" : "res://scenes/interactables/pine_tall.tscn"},
+					{"type" : "pine", "size": 4, "probability" : 1, "path" : "res://scenes/interactables/pine_mid.tscn"},
+					{"type" : "pine", "size": 4, "probability" : 1, "path" : "res://scenes/interactables/pine_small.tscn"}
 				],
 				"interactable": [
-					{"type" : "Hut", "probability" : 1, "path" : "res://scenes/hut.tscn"}
+					{"type" : "hut", "probability" : 1, "path" : "res://scenes/hut.tscn"}
 				]
 			},
 			"artificial": {
@@ -100,15 +100,15 @@
 					
 				],
 				"interactable": [
-					{"type" : "Tree", "probability" : 5, "path" : "res://scenes/interactables/pine.tscn"},
-					{"type" : "BerryShrub", "probability" : 5, "path" : "res://scenes/interactables/berry_shrub.tscn"},
-					{"type" : "Herbs", "probability" : 5, "path" : "res://scenes/interactables/herbs.tscn"},
-					{"type" : "Rock",  "probability" : 5, "path" : "res://scenes/interactables/rock.tscn"}
+					{"type" : "tree", "probability" : 5, "path" : "res://scenes/interactables/pine.tscn"},
+					{"type" : "berryshrub", "probability" : 5, "path" : "res://scenes/interactables/berry_shrub.tscn"},
+					{"type" : "herbs", "probability" : 5, "path" : "res://scenes/interactables/herbs.tscn"},
+					{"type" : "rock",  "probability" : 5, "path" : "res://scenes/interactables/rock.tscn"}
 				]
 			},
 			"npc": [
-				{"type" : "Ranger", "probability" : 5, "path" : "res://scenes/npcs/ranger.tscn"},
-				{"type" : "Lumberjack", "probability" : 5, "path" : "res://scenes/npcs/ranger.tscn"}
+				{"type" : "ranger", "probability" : 5, "path" : "res://scenes/npcs/ranger.tscn"},
+				{"type" : "lumberjack", "probability" : 5, "path" : "res://scenes/npcs/ranger.tscn"}
 			]
 		},
 		"outskirts_close": {
@@ -116,7 +116,7 @@
 			"building_density": 0.4,
 			"npc_density": 0.5,
 			"prop_density": 1.0,
-			"landscapes": {"min": 0, "max": 8},
+			"landscapes": {"min": 1, "max": 8},
 			"spawn_weights_purpose": {
 				"interactable" : 30,
 				"deco": 65,
@@ -129,41 +129,40 @@
 			"natural": {
 				"landscape":
 				[
-					{"type" : "Soil", "size": 64, "probability": 1, "path" : "res://scenes/decoration/soil_s.tscn"},
-					{"type" : "Soil", "size": 64, "probability": 1, "path" : "res://scenes/decoration/soil_m.tscn"},
-					{"type" : "Soil", "size": 64, "probability": 1, "path" : "res://scenes/decoration/soil_l.tscn"}
+					{"type" : "soil", "size": 184, "probability": 1, "path" : "res://scenes/decoration/soil_l.tscn"},
+					{"type" : "soil", "size": 262, "probability": 1, "path" : "res://scenes/decoration/soil_xl.tscn"}
 				],
 				"deco": [
-					{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_01.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_02.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_03.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_04.tscn"},
-					{"type" : "Tree", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/tree_01.tscn"},
-					{"type" : "Tree", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/tree_02.tscn"},
-					{"type" : "Wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_01.tscn"},
-					{"type" : "Wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_02.tscn"},
-					{"type" : "Wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_03.tscn"},
-					{"type" : "Pumpkin", "size": 8, "probability" : 3, "path" : "res://scenes/interactables/pumpkin.tscn"}
-					
+					{"type" : "shrub", "size": 4, "extends": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_01.tscn"},
+					{"type" : "shrub", "size": 4, "extends": 4, "probability" : 4, "path" : "res://scenes/decoration/bush_02.tscn"},
+					{"type" : "shrub", "size": 4, "extends": 4,  "probability" : 4, "path" : "res://scenes/decoration/bush_03.tscn"},
+					{"type" : "shrub", "size": 4, "extends": 4,  "probability" : 4, "path" : "res://scenes/decoration/bush_04.tscn"},
+					{"type" : "tree", "size": 4, "extends": 4,  "probability" : 1, "path" : "res://scenes/decoration/tree_01.tscn"},
+					{"type" : "tree", "size": 4, "extends": 4,  "probability" : 1, "path" : "res://scenes/decoration/tree_02.tscn"},
+					{"type" : "wheat", "size": 4, "extends": 16, "probability" : 2, "requires" : "soil", "path" : "res://scenes/interactables/wheat_01.tscn"},
+					{"type" : "wheat", "size": 4, "extends": 64, "probability" : 3, "requires" : "soil", "path" : "res://scenes/interactables/wheat_02.tscn"},
+					{"type" : "wheat", "size": 4, "extends": 128, "probability" : 2, "requires" : "soil", "path" : "res://scenes/interactables/wheat_03.tscn"},
+					{"type" : "wheat", "size": 4, "extends": 160, "probability" : 1, "requires" : "soil", "path" : "res://scenes/interactables/wheat_04.tscn"},
+					{"type" : "pumpkin", "size": 8, "extends": 4,  "probability" : 2, "requires" : "soil", "path" : "res://scenes/interactables/pumpkin.tscn"}
 				],
 				"interactable": [
-					{"type" : "Rock", "probability" : 3, "path" : "res://scenes/decoration/rock.tscn"},
-					{"type" : "Tree", "probability" : 5, "path" : "res://scenes/interactables/pine.tscn"},
-					{"type" : "BerryShrub", "probability" : 5, "path" : "res://scenes/interactables/berry_shrub.tscn"}
+					{"type" : "rock", "probability" : 3, "path" : "res://scenes/decoration/rock.tscn"},
+					{"type" : "tree", "probability" : 5, "path" : "res://scenes/interactables/pine.tscn"},
+					{"type" : "berryshrub", "probability" : 5, "path" : "res://scenes/interactables/berry_shrub.tscn"}
 				]
 			},
 			"artificial": {
 				"deco": [
-					{"type" : "Fence", "probability" : 1, "path" : "res://scenes/decoration/fence.tscn"},
-					{"type" : "Lantern", "probability" : 1, "path" : "res://scenes/decoration/lantern.tscn"}
+					{"type" : "fence", "probability" : 1, "path" : "res://scenes/decoration/fence.tscn"},
+					{"type" : "lantern", "probability" : 1, "path" : "res://scenes/decoration/lantern.tscn"}
 				],
 				"interactable": [
-					{"type" : "Rock", "probability" : 5, "path" : "res://scenes/interactables/rock.tscn"} 
+					{"type" : "rock", "probability" : 5, "path" : "res://scenes/interactables/rock.tscn"} 
 				]
 			},
 			"npc": [
-				{"type" : "Ranger", "probability" : 5, "path" : "res://scenes/npcs/ranger.tscn"},
-				{"type" : "Lumberjack", "probability" : 5, "path" : "res://scenes/npcs/lumberjack.tscn"}
+				{"type" : "ranger", "probability" : 5, "path" : "res://scenes/npcs/ranger.tscn"},
+				{"type" : "lumberjack", "probability" : 5, "path" : "res://scenes/npcs/lumberjack.tscn"}
 			]
 		},
 		"settlement": {
@@ -184,36 +183,36 @@
 			"natural": {
 				"landscape":[],
 				"deco":[
-					{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_01.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_02.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_03.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_04.tscn"},
-					{"type" : "Hay", "size": 4, "probability" : 1, "path" : "res://scenes/interactables/haybales_01.tscn"},
-					{"type" : "Hay", "size": 4, "probability" : 1, "path" : "res://scenes/interactables/haybales_02.tscn"}
+					{"type" : "shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_01.tscn"},
+					{"type" : "shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_02.tscn"},
+					{"type" : "shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_03.tscn"},
+					{"type" : "shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_04.tscn"},
+					{"type" : "hay", "size": 4, "probability" : 1, "path" : "res://scenes/interactables/haybales_01.tscn"},
+					{"type" : "hay", "size": 4, "probability" : 1, "path" : "res://scenes/interactables/haybales_02.tscn"}
 				],
 				"interactable":[]
 			},
 			"artificial": {
 				"deco":[
-					{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_01.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_02.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_03.tscn"},
-					{"type" : "Shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_04.tscn"},
-					{"type" : "Hay", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/haybales_01.tscn"},
-					{"type" : "Hay", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/haybales_02.tscn"},
-					{"type" : "Wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_01.tscn"},
-					{"type" : "Wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_02.tscn"},
-					{"type" : "Wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_03.tscn"}
+					{"type" : "shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_01.tscn"},
+					{"type" : "shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_02.tscn"},
+					{"type" : "shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_03.tscn"},
+					{"type" : "shrub", "size": 4, "probability" : 2, "path" : "res://scenes/decoration/bush_04.tscn"},
+					{"type" : "hay", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/haybales_01.tscn"},
+					{"type" : "hay", "size": 4, "probability" : 1, "path" : "res://scenes/decoration/haybales_02.tscn"},
+					{"type" : "wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_01.tscn"},
+					{"type" : "wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_02.tscn"},
+					{"type" : "wheat", "size": 4, "probability" : 3, "path" : "res://scenes/interactables/wheat_03.tscn"}
 				],
 				"interactable":[
-					{"type" : "Shop", "probability" : 0.1, "path" : "res://scenes/npcs/shop.tscn"}, 
-					{"type" : "Noticeboard", "probability" : 1, "max_instances": 1, "path" : "res://scenes/npcs/noticeboard.tscn"},
-					{"type" : "Clothing_Rack", "probability" : 1, "path" : "res://scenes/npcs/clothing_rack.tscn"}
+					{"type" : "shop", "probability" : 0.1, "path" : "res://scenes/npcs/shop.tscn"}, 
+					{"type" : "noticeboard", "probability" : 1, "max_instances": 1, "path" : "res://scenes/npcs/noticeboard.tscn"},
+					{"type" : "clothing_rack", "probability" : 1, "path" : "res://scenes/npcs/clothing_rack.tscn"}
 				]
 			},
 			"npc": [
-				{"type" : "Blacksmith", "probability" : 0.1, "path" : "res://scenes/npcs/blacksmith.tscn"},
-				{"type" : "Guard", "probability" : 0.1, "path" : "res://scenes/npcs/guard.tscn"}
+				{"type" : "blacksmith", "probability" : 0.1, "path" : "res://scenes/npcs/blacksmith.tscn"},
+				{"type" : "guard", "probability" : 0.1, "path" : "res://scenes/npcs/guard.tscn"}
 			]
 		}
 	},

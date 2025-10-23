@@ -1,16 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://4totbs5jodxm"]
+[gd_scene load_steps=5 format=3 uid="uid://4totbs5jodxm"]
 
-[ext_resource type="Texture2D" uid="uid://teacp82vyeyy" path="res://assets/plains/soil.png" id="1_nmdd8"]
+[ext_resource type="Texture2D" uid="uid://dupwpincqvfng" path="res://assets/plains/soil_onGrass.png" id="1_nmdd8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gur4e"]
 atlas = ExtResource("1_nmdd8")
 region = Rect2(0, 0, 32, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_waghn"]
-atlas = ExtResource("1_nmdd8")
-region = Rect2(32, 0, 32, 0)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1ngry"]
 atlas = ExtResource("1_nmdd8")
 region = Rect2(32, 0, 32, 0)
 
@@ -41,9 +37,9 @@ texture = SubResource("AtlasTexture_waghn")
 position = Vector2(32, 0)
 texture = SubResource("AtlasTexture_waghn")
 
-[node name="Sprite2D3" type="Sprite2D" parent="Model"]
+[node name="Sprite2D8" type="Sprite2D" parent="Model"]
 position = Vector2(64, 0)
-texture = SubResource("AtlasTexture_1ngry")
+texture = SubResource("AtlasTexture_waghn")
 
 [node name="Sprite2D4" type="Sprite2D" parent="Model"]
 position = Vector2(83, 0)

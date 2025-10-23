@@ -3586,6 +3586,7 @@ scroll_scale = Vector2(0, 1)
 scroll_offset = Vector2(0, 32)
 
 [node name="Water" type="Sprite2D" parent="WaterLayer"]
+z_index = 10
 z_as_relative = false
 material = ExtResource("17_yp3w8")
 texture = SubResource("NoiseTexture2D_yp3w8")

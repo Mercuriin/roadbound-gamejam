@@ -1,9 +1,12 @@
-[gd_scene load_steps=3 format=3 uid="uid://bmsowrtmp02ua"]
+[gd_scene load_steps=4 format=3 uid="uid://bmsowrtmp02ua"]
 
 [ext_resource type="PackedScene" uid="uid://mo6dtaevx6t5" path="res://scenes/interactable.tscn" id="1_1oosx"]
+[ext_resource type="Resource" uid="uid://dxe8hegfmxohk" path="res://resources/interactables/wheatfield.tres" id="2_asqh7"]
 [ext_resource type="Texture2D" uid="uid://br1vlk3kds5fh" path="res://assets/game/tilesets/TX Village Props.png" id="2_b2rl5"]
 
-[node name="Wheat_04" instance=ExtResource("1_1oosx")]
+[node name="Wheat_04" node_paths=PackedStringArray("intact_model") instance=ExtResource("1_1oosx")]
+resource = ExtResource("2_asqh7")
+intact_model = NodePath("model")
 
 [node name="model" type="CanvasGroup" parent="." index="1"]
 z_index = 1
