@@ -40,12 +40,13 @@ A quiet, reflective game about **emergent morality, legacy, and consequence** �
 2. **Accept or Ignore Quests**
    - Choose whether to help, exploit, or betray others.
    - Every action consumes *time*, your most valuable resource.
+   - Each town can only be explored for a single day's worth of time.
 
 3. **Complete, Fail, or Twist Quests**
    - Outcomes affect the town’s disposition and your legacy.
 
 4. **Travel Onward or Die**
-   - Leaving advances your journey; death ends the run.
+   - Leaving advances your journey and resets the day; death ends the run.
    - A Chronicle records your actions and reputation.
    - Descendants inherit fragments of past runs.
 
@@ -206,7 +207,7 @@ Deliver a **vertical slice** showcasing:
 ## 10. Design Pillars
 
 1. **Minimalism with Depth**  
-   → Simple systems; complex consequences.
+   → Simple systems; lasting consequences.
 
 2. **Player-Driven Morality**  
    → No explicit “good/evil” alignment — morality emerges through results.
@@ -225,10 +226,17 @@ Deliver a **vertical slice** showcasing:
 - **Language:** GDScript  
 - **Data Structure:** Quests and tasks as external `.tres` or `.res` files for modularity.  
 - **Scene Structure:**
-  - `Town` → holds NPCs, interactables, environment layers.  
+  - `SceneManager` → holds the Scene 'Canvas', NPCs, interactables, environment layers.  
   - `Player` → persistent object carrying inventory, morality, and state.  
   - `GameManager` → singleton for state tracking and saving.  
-  - `CutsceneManager` → handles intro/outro and transitions.  
+  - `CutsceneManager` → handles intro/outro and transitions.
+  - `RNGManager` → holds and provides all rng-instances. RNG is divided into global, scene-level and category-levels
+- **RNG Structure:**
+  - `Global` → Top-level RNG to create location-names and the order they are visited in
+  - `Local` → Scene-level RNG assignes the locations meta-data, like biome and size
+  - `Prop` → Prop-level RNG defines how the scene-layout is generated
+  - `Combat` → tbd
+  - `Loot` → tbd
 
 **Persistence Plan:**
 - Save System stores:
